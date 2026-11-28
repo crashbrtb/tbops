@@ -7682,3 +7682,11 @@ msgstr "Посмотреть роль"
 #: ./src/Controller/AppController.php
 msgid "Only administrators and bankers can do this."
 msgstr "Это могут делать только администраторы и банкиры."
+
+#: ./templates/CollectedChests/score.php
+msgid "Monster Chests History"
+msgstr "История сундуков монстров"
+
+#: ./templates/CollectedChests/score.php
+msgid "Score & Chest Breakdown"
+msgstr "Разбивка очков и сундуков"

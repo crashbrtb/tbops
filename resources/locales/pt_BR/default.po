@@ -7783,3 +7783,11 @@ msgstr "Ver papel"
 #: ./src/Controller/AppController.php
 msgid "Only administrators and bankers can do this."
 msgstr "Somente administradores e banqueiros podem fazer isso."
+
+#: ./templates/CollectedChests/score.php
+msgid "Monster Chests History"
+msgstr "Histórico de Baús de Monstro"
+
+#: ./templates/CollectedChests/score.php
+msgid "Score & Chest Breakdown"
+msgstr "Detalhamento de pontuação e baús"

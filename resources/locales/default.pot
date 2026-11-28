@@ -5873,3 +5873,11 @@ msgstr ""
 #: ./templates/plugin/CakeLte/element/header/leftmenu.php
 msgid "Clan Data"
 msgstr ""
+
+#: ./templates/CollectedChests/score.php
+msgid "Monster Chests History"
+msgstr ""
+
+#: ./templates/CollectedChests/score.php
+msgid "Score & Chest Breakdown"
+msgstr ""

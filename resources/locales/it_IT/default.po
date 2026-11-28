@@ -7682,3 +7682,11 @@ msgstr "Vedi ruolo"
 #: ./src/Controller/AppController.php
 msgid "Only administrators and bankers can do this."
 msgstr "Solo gli amministratori e i banchieri possono farlo."
+
+#: ./templates/CollectedChests/score.php
+msgid "Monster Chests History"
+msgstr "Cronologia dei Forzieri di Mostri"
+
+#: ./templates/CollectedChests/score.php
+msgid "Score & Chest Breakdown"
+msgstr "Dettaglio di punteggio e forzieri"

@@ -7682,3 +7682,11 @@ msgstr "Ver rol"
 #: ./src/Controller/AppController.php
 msgid "Only administrators and bankers can do this."
 msgstr "Solo los administradores y banqueros pueden hacer esto."
+
+#: ./templates/CollectedChests/score.php
+msgid "Monster Chests History"
+msgstr "Historial de Cofres de Monstruo"
+
+#: ./templates/CollectedChests/score.php
+msgid "Score & Chest Breakdown"
+msgstr "Desglose de puntuación y cofres"

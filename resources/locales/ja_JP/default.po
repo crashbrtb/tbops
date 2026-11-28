@@ -7682,3 +7682,11 @@ msgstr "ロールを見る"
 #: ./src/Controller/AppController.php
 msgid "Only administrators and bankers can do this."
 msgstr "この操作は管理者と銀行担当者のみが行えます。"
+
+#: ./templates/CollectedChests/score.php
+msgid "Monster Chests History"
+msgstr "モンスター宝箱の履歴"
+
+#: ./templates/CollectedChests/score.php
+msgid "Score & Chest Breakdown"
+msgstr "スコアと宝箱の内訳"

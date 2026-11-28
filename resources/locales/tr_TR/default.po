@@ -7682,3 +7682,11 @@ msgstr "Rolü gör"
 #: ./src/Controller/AppController.php
 msgid "Only administrators and bankers can do this."
 msgstr "Bunu yalnızca yöneticiler ve bankacılar yapabilir."
+
+#: ./templates/CollectedChests/score.php
+msgid "Monster Chests History"
+msgstr "Canavar Sandıkları Geçmişi"
+
+#: ./templates/CollectedChests/score.php
+msgid "Score & Chest Breakdown"
+msgstr "Puan ve Sandık Dökümü"
