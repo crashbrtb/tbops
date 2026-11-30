@@ -7682,3 +7682,122 @@ msgstr "查看角色"
 #: ./src/Controller/AppController.php
 msgid "Only administrators and bankers can do this."
 msgstr "只有管理员和银行管理员可以执行此操作。"
+
+#: ./templates/CollectedChests/score.php
+msgid "Monster Chests History"
+msgstr "怪物宝箱记录"
+
+#: ./templates/CollectedChests/score.php
+msgid "Score & Chest Breakdown"
+msgstr "积分与宝箱明细"
+
+msgid "Choose how the player is fined."
+msgstr "请选择罚款方式。"
+
+msgid "The reason takes at most {0} characters."
+msgstr "原因最多 {0} 个字符。"
+
+msgid "The fine takes a whole number of millions of Silver, at least 1."
+msgstr "罚款为百万银币的整数，至少为 1。"
+
+msgid "Choose the player to fine."
+msgstr "请选择要罚款的玩家。"
+
+msgid "{0} is neither a member of the clan nor in the result of this event."
+msgstr "{0} 既不是联盟成员，也不在本活动的结果中。"
+
+msgid "left the clan"
+msgstr "已离开联盟"
+
+msgid "Fine: {0} - {1}"
+msgstr "罚款：{0} - {1}"
+
+msgid "{0} is fined {1}. Charge it to debit the clan bank."
+msgstr "{0} 被罚款 {1}。收取后将从联盟银行扣除。"
+
+msgid "The fine of {0} was removed."
+msgstr "已删除 {0} 的罚款。"
+
+msgid "Only a manual fine not yet charged can be removed."
+msgstr "只能删除尚未收取的手动罚款。"
+
+msgid "Fine a player"
+msgstr "罚款玩家"
+
+msgid "Lists the pending fines again from the result and the tournament's current rule. The fines given by hand stay."
+msgstr "根据结果和锦标赛当前规则重新列出待处理罚款。手动罚款保留。"
+
+msgid "Choose..."
+msgstr "请选择..."
+
+msgid "Fine in"
+msgstr "罚款类型"
+
+msgid "Millions of Silver"
+msgstr "百万银币"
+
+msgid "Goal increase (%)"
+msgstr "目标提高 (%)"
+
+msgid "Nobody is fined in this event."
+msgstr "本活动中无人被罚款。"
+
+msgid "Given by an administrator"
+msgstr "由管理员开出"
+
+msgid "manual"
+msgstr "手动"
+
+msgid "Remove this fine of {0}?"
+msgstr "删除 {0} 的这笔罚款？"
+
+msgid "{0} member(s) in the clan during the event"
+msgstr "活动期间联盟成员 {0} 人"
+
+msgid "Did not score"
+msgstr "未得分"
+
+msgid "Joined the clan while the event ran"
+msgstr "活动期间加入联盟"
+
+msgid "joined"
+msgstr "加入"
+
+msgid "Left the clan while the event ran"
+msgstr "活动期间离开联盟"
+
+msgid "left"
+msgstr "离开"
+
+msgid "Choose the chest goal the fine raises."
+msgstr "请选择罚款提高的宝箱目标。"
+
+msgid "The chest cycle is not set up in the configs, so there is no next cycle to fine."
+msgstr "未配置宝箱周期，因此没有可罚款的下一个周期。"
+
+msgid "{0} is fined: +{1}% on the weekly chest goal of the cycle starting {2}."
+msgstr "{0} 被罚款：{2} 开始的周期的每周宝箱目标 +{1}%。"
+
+msgid "Weekly chest goal fine"
+msgstr "每周宝箱目标罚款"
+
+msgid "Weekly chest goal (%)"
+msgstr "每周宝箱目标 (%)"
+
+msgid "Weekly goal"
+msgstr "每周目标"
+
+msgid "Added to the player's weekly chest goal in the next cycle, not in the one running now."
+msgstr "加到玩家下一个周期的每周宝箱目标上，而不是当前周期。"
+
+msgid "Fines add up: a player can be fined several times in the same event, in Silver and in chests. A chest fine raises the player's weekly chest goal in the next cycle, never in the one running now, and the player sees its reason."
+msgstr "罚款可叠加：同一活动中可对一名玩家多次罚款，银币和宝箱均可。宝箱罚款提高玩家下一个周期的每周宝箱目标，绝不影响当前周期，玩家可以看到原因。"
+
+msgid "Next cycle: {0}."
+msgstr "下一个周期：{0}。"
+
+msgid "Cycle of {0}"
+msgstr "{0} 周期"
+
+msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
+msgstr "同一周期内一名玩家可有多个手动惩罚：它们会叠加，玩家可以看到每个原因。"

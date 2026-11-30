@@ -52,6 +52,13 @@ use Cake\ORM\Locator\LocatorAwareTrait;
  *
  * The amount of each fine is fixed when it is listed: changing the rule later
  * does not change past events, unless their fines are listed again.
+ *
+ * An administrator can also fine a player by hand, in any event, with a reason
+ * (addManual): in Silver, charged like the others, or in chests - a percentage
+ * added to the player's weekly chest goal in the next cycle (ChestFineService),
+ * which never goes through the bank. Fines add up: a player can have the automatic
+ * fine and any number of manual ones in the same event. Listing the fines again
+ * only touches the automatic ones.
  */
 class TournamentFineService
 {
@@ -264,7 +271,7 @@ class TournamentFineService
     public function propose(Event $event): int
     {
         $fines = $this->fetchTable('EventFines');
-        $fines->deleteAll(['event_id' => $event->id, 'status' => EventFine::STATUS_PENDING]);
+        $fines->deleteAll(['event_id' => $event->id, 'status' => EventFine::STATUS_PENDING, 'manual' => false]);
         if ($event->get('published_at') === null) {
             return 0;
         }
@@ -272,7 +279,7 @@ class TournamentFineService
         if ($mode === self::MODE_NONE) {
             return 0;
         }
-        $kept = $fines->find()->select(['player'])->where(['event_id' => $event->id])
+        $kept = $fines->find()->select(['player'])->where(['event_id' => $event->id, 'manual' => false])
             ->disableHydration()->all()->extract('player')->map(fn ($p): string => mb_strtolower((string)$p))->toList();
 
         $standings = $this->fetchTable('EventStandings')->find()
@@ -291,6 +298,8 @@ class TournamentFineService
                 'event_id' => $event->id,
                 'member_id' => $standing->get('member_id'),
                 'player' => $player,
+                'kind' => EventFine::KIND_SILVER,
+                'manual' => false,
                 'points' => (int)$standing->get('points'),
                 'goal' => (int)$standing->get('goal'),
                 'amount' => $owed,
@@ -322,6 +331,172 @@ class TournamentFineService
     }
 
     /**
+     * Fines a player by hand, with a reason: Silver (`amount`, millions) or a
+     * weekly chest goal increase (`percent` on `target`) for the next cycle.
+     *
+     * The player is a member of the clan (`member_id`) or, in a game tournament,
+     * a name of its result. Their points and goal in the event are kept with the
+     * fine for the record.
+     *
+     * @param \App\Model\Entity\Event $event Event.
+     * @param array<string, mixed> $data `member_id` or `player`, `kind`, `amount`, `percent`, `target`, `reason`.
+     * @param int $userId Administrator.
+     * @return \App\Model\Entity\EventFine
+     * @throws \InvalidArgumentException With what is wrong, ready to show.
+     */
+    public function addManual(Event $event, array $data, int $userId): EventFine
+    {
+        $kind = (string)($data['kind'] ?? '');
+        if (!array_key_exists($kind, EventFine::kindOptions())) {
+            throw new \InvalidArgumentException(__('Choose how the player is fined.'));
+        }
+        $reason = trim((string)($data['reason'] ?? ''));
+        if ($reason === '') {
+            throw new \InvalidArgumentException(__('The reason is required.'));
+        }
+        if (mb_strlen($reason) > EventFine::MAX_REASON) {
+            throw new \InvalidArgumentException(__('The reason takes at most {0} characters.', EventFine::MAX_REASON));
+        }
+
+        $amount = 0;
+        $percent = null;
+        if ($kind === EventFine::KIND_SILVER) {
+            $value = trim(str_replace(['.', ',', ' '], '', (string)($data['amount'] ?? '')));
+            if (!preg_match('/^\d{1,12}$/', $value) || (int)$value <= 0) {
+                throw new \InvalidArgumentException(__('The fine takes a whole number of millions of Silver, at least 1.'));
+            }
+            $amount = (int)$value;
+        } else {
+            $value = str_replace(',', '.', trim((string)($data['percent'] ?? '')));
+            if (!is_numeric($value) || (float)$value <= 0 || (float)$value > EventFine::MAX_PERCENT
+                || round((float)$value, 2) != (float)$value) {
+                throw new \InvalidArgumentException(__('The increase must be above 0 and at most {0}%.', EventFine::MAX_PERCENT));
+            }
+            $percent = round((float)$value, 2);
+        }
+
+        [$memberId, $player] = $this->playerOf($event, $data);
+        $standing = $this->fetchTable('EventStandings')->find()
+            ->where(['event_id' => $event->id])
+            ->where($memberId !== null ? ['OR' => ['member_id' => $memberId, 'player' => $player]] : ['player' => $player])
+            ->first();
+
+        $fines = $this->fetchTable('EventFines');
+        $fine = $fines->newEmptyEntity();
+        $fine->set([
+            'event_id' => $event->id,
+            'member_id' => $memberId,
+            'player' => $player,
+            'kind' => $kind,
+            'manual' => true,
+            'reason' => $reason,
+            'percent' => $percent,
+            'points' => (int)($standing?->get('points') ?? 0),
+            'goal' => (int)($standing?->get('goal') ?? 0),
+            'amount' => $amount,
+            'status' => EventFine::STATUS_PENDING,
+            'user_id' => $userId,
+            'note' => $kind === EventFine::KIND_SILVER && $memberId === null ? __('Not a member of the clan bank') : null,
+        ], ['guard' => false]);
+        $fines->getConnection()->transactional(function () use ($fines, $fine, $kind, $event, $data, $userId): void {
+            if ($kind === EventFine::KIND_CHESTS) {
+                $this->chests()->prepare($fine, $event, (string)($data['target'] ?? ''), $userId);
+            }
+            $fines->saveOrFail($fine);
+        });
+
+        return $fine;
+    }
+
+    /**
+     * The member and name a manual fine is for.
+     *
+     * @param \App\Model\Entity\Event $event Event.
+     * @param array<string, mixed> $data `member_id` or `player`.
+     * @return array{0: int|null, 1: string}
+     * @throws \InvalidArgumentException When nobody is chosen or the name is unknown.
+     */
+    private function playerOf(Event $event, array $data): array
+    {
+        $memberId = (int)($data['member_id'] ?? 0);
+        if ($memberId > 0) {
+            $member = $this->fetchTable('Members')->find()->select(['id', 'player'])->where(['id' => $memberId])->first();
+            if ($member === null) {
+                throw new \InvalidArgumentException(__('Choose the player to fine.'));
+            }
+
+            return [(int)$member->id, (string)$member->player];
+        }
+        $player = trim((string)($data['player'] ?? ''));
+        if ($player === '') {
+            throw new \InvalidArgumentException(__('Choose the player to fine.'));
+        }
+        $member = $this->fetchTable('Members')->find()->select(['id', 'player'])->where(['player' => $player])->first();
+        if ($member !== null) {
+            return [(int)$member->id, (string)$member->player];
+        }
+        $standing = $this->fetchTable('EventStandings')->find()->select(['player'])
+            ->where(['event_id' => $event->id, 'player' => $player])->first();
+        if ($standing === null) {
+            throw new \InvalidArgumentException(__('{0} is neither a member of the clan nor in the result of this event.', $player));
+        }
+
+        return [null, (string)$standing->get('player')];
+    }
+
+    /**
+     * Removes a manual fine given by mistake, while it is pending or waived.
+     *
+     * @param \App\Model\Entity\EventFine $fine Fine.
+     * @return bool Whether it was removed.
+     */
+    public function deleteManual(EventFine $fine): bool
+    {
+        if (!$fine->manual || !in_array($fine->status, [EventFine::STATUS_PENDING, EventFine::STATUS_WAIVED], true)) {
+            return false;
+        }
+        if ($fine->isChests()) {
+            $this->chests()->lift($fine);
+        }
+
+        return $this->fetchTable('EventFines')->delete($fine);
+    }
+
+    /**
+     * @return \App\Service\ChestFineService
+     */
+    private function chests(): ChestFineService
+    {
+        return new ChestFineService();
+    }
+
+    /**
+     * The players a manual fine can be given to in this event: the members of
+     * the clan, and the names of its result that are no member.
+     *
+     * @param \App\Model\Entity\Event $event Event.
+     * @return array<string, string> `m<member id>` or `p<name>` => name.
+     */
+    public function finablePlayers(Event $event): array
+    {
+        $out = [];
+        $names = [];
+        foreach ($this->fetchTable('Members')->find()->select(['id', 'player', 'active'])
+            ->orderBy(['active' => 'DESC', 'player' => 'ASC'])->disableHydration()->all() as $row) {
+            $out['m' . $row['id']] = (string)$row['player'] . ((int)$row['active'] === 1 ? '' : ' (' . __('left the clan') . ')');
+            $names[mb_strtolower((string)$row['player'])] = true;
+        }
+        foreach ($this->fetchTable('EventStandings')->find()->select(['player'])->where(['event_id' => $event->id])
+            ->disableHydration()->all() as $row) {
+            if (!isset($names[mb_strtolower((string)$row['player'])])) {
+                $out['p' . $row['player']] = (string)$row['player'];
+            }
+        }
+
+        return $out;
+    }
+
+    /**
      * Charges every pending fine of the event that has a member: one approved
      * withdrawal each in the clan bank.
      *
@@ -333,7 +508,7 @@ class TournamentFineService
     {
         $out = ['charged' => 0, 'total' => 0, 'no_member' => 0];
         $fines = $this->fetchTable('EventFines');
-        $pending = $fines->find()->where(['event_id' => $event->id, 'status' => EventFine::STATUS_PENDING])->all();
+        $pending = $fines->find()->where(['event_id' => $event->id, 'status' => EventFine::STATUS_PENDING, 'kind' => EventFine::KIND_SILVER])->all();
         foreach ($pending as $fine) {
             /** @var \App\Model\Entity\EventFine $fine */
             if (!$fine->member_id) {
@@ -369,8 +544,10 @@ class TournamentFineService
                 'amount' => 0,
                 'fee' => $fine->amount,
                 'final_amount' => $fine->amount,
-                'description' => mb_substr(__('Tournament fine: {0} - {1} of {2} points ({3}%)', (string)$event->name,
-                    number_format($fine->points), number_format($fine->goal), $fine->reachedPercent()), 0, 512),
+                'description' => mb_substr($fine->manual
+                    ? __('Fine: {0} - {1}', (string)$event->name, (string)$fine->reason)
+                    : __('Tournament fine: {0} - {1} of {2} points ({3}%)', (string)$event->name,
+                        number_format($fine->points), number_format($fine->goal), $fine->reachedPercent()), 0, 512),
                 'status' => BankTransactionsTable::STATUS_APPROVED,
             ], ['guard' => false]);
             $transactions->saveOrFail($transaction);
@@ -399,7 +576,18 @@ class TournamentFineService
             return false;
         }
         $fine->set(['status' => $waive ? EventFine::STATUS_WAIVED : EventFine::STATUS_PENDING, 'user_id' => $userId], ['guard' => false]);
-        $this->fetchTable('EventFines')->saveOrFail($fine);
+        $fines = $this->fetchTable('EventFines');
+        $fines->getConnection()->transactional(function () use ($fines, $fine, $waive, $userId): void {
+            // A chest fine raises the weekly goal while it stands, and only then.
+            if ($fine->isChests()) {
+                if ($waive) {
+                    $this->chests()->lift($fine);
+                } else {
+                    $this->chests()->apply($fine, $this->fetchTable('Events')->get($fine->event_id), $userId);
+                }
+            }
+            $fines->saveOrFail($fine);
+        });
 
         return true;
     }
@@ -414,7 +602,7 @@ class TournamentFineService
      */
     public function refund(EventFine $fine, int $userId): bool
     {
-        if ($fine->status !== EventFine::STATUS_CHARGED || !$fine->member_id) {
+        if ($fine->status !== EventFine::STATUS_CHARGED || !$fine->member_id || $fine->isChests()) {
             return false;
         }
         $fines = $this->fetchTable('EventFines');
@@ -467,7 +655,7 @@ class TournamentFineService
     }
 
     /**
-     * The total of the fines in each status, and how much of it was given up.
+     * The total of the Silver fines in each status, and how much of it was given up.
      *
      * @return array<string, array{count: int, amount: int}>
      */
@@ -479,6 +667,7 @@ class TournamentFineService
         }
         $rows = $this->fetchTable('EventFines')->find()
             ->select(['status', 'count' => 'COUNT(*)', 'amount' => 'SUM(amount)', 'lost' => 'SUM(COALESCE(lost_amount, 0))'])
+            ->where(['kind' => EventFine::KIND_SILVER])
             ->groupBy(['status'])
             ->disableHydration()
             ->all();
@@ -502,7 +691,7 @@ class TournamentFineService
     {
         $fines = $this->fetchTable('EventFines')->find()
             ->contain(['Members' => ['fields' => ['Members.id', 'Members.player', 'Members.active']]])
-            ->where(['EventFines.status IN' => [EventFine::STATUS_PENDING, EventFine::STATUS_CHARGED]])
+            ->where(['EventFines.status IN' => [EventFine::STATUS_PENDING, EventFine::STATUS_CHARGED], 'EventFines.kind' => EventFine::KIND_SILVER])
             ->all();
         $players = [];
         foreach ($fines as $fine) {
@@ -578,7 +767,7 @@ class TournamentFineService
                 ? ['EventFines.member_id' => $owing['member_id']]
                 : ['EventFines.member_id IS' => null, 'EventFines.player' => $owing['player']];
 
-            foreach ($fines->find()->where($where + ['EventFines.status' => EventFine::STATUS_PENDING])->all() as $fine) {
+            foreach ($fines->find()->where($where + ['EventFines.status' => EventFine::STATUS_PENDING, 'EventFines.kind' => EventFine::KIND_SILVER])->all() as $fine) {
                 $fine->set(['status' => EventFine::STATUS_LOST, 'lost_amount' => $fine->amount, 'user_id' => $userId], ['guard' => false]);
                 $fines->saveOrFail($fine);
                 $lost += (int)$fine->amount;
@@ -637,7 +826,8 @@ class TournamentFineService
     }
 
     /**
-     * When an event's result is withdrawn, the fines not charged go with it.
+     * When an event's result is withdrawn, the automatic fines not charged go
+     * with it. The manual ones stay: an administrator gave them.
      *
      * @param \App\Model\Entity\Event $event Event.
      * @return void
@@ -647,6 +837,7 @@ class TournamentFineService
         $this->fetchTable('EventFines')->deleteAll([
             'event_id' => $event->id,
             'status IN' => [EventFine::STATUS_PENDING, EventFine::STATUS_WAIVED],
+            'manual' => false,
         ]);
     }
 }

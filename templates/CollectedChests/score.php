@@ -1849,7 +1849,7 @@ function showEpicMonsterDetails(playerName) {
     var title = document.getElementById('appModalTitle');
     var body = document.getElementById('appModalBody');
 
-    title.innerHTML = '<i class="fas fa-dragon text-danger mr-2"></i>' + escapeHtml(playerName) + ' — Monster Chests History';
+    title.innerHTML = '<i class="fas fa-dragon text-danger mr-2"></i>' + escapeHtml(playerName) + ' — ' + escapeHtml(<?= json_encode(__('Monster Chests History'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS) ?>);
 
     var data = epicMonsterData[playerName];
     if (!data || data.length === 0) {
@@ -1888,13 +1888,13 @@ function showPlayerSummaryModal(playerName) {
         return;
     }
 
-    title.innerHTML = '<i class="fas fa-user text-primary mr-2"></i>' + escapeHtml(playerName) + ' — Score & Chest Breakdown';
+    title.innerHTML = '<i class="fas fa-user text-primary mr-2"></i>' + escapeHtml(playerName) + ' — ' + escapeHtml(<?= json_encode(__('Score & Chest Breakdown'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS) ?>);
 
     var html = '<div style="margin-bottom: 16px; display: flex; gap: 10px; flex-wrap: wrap;">';
-    html += '<div class="goal-pill"><i class="fas fa-star text-warning"></i> Final Score: <strong>' + p.final_score.toLocaleString() + '</strong></div>';
-    html += '<div class="goal-pill"><i class="fas fa-box text-primary"></i> Total Chests: <strong>' + p.total_chests.toLocaleString() + '</strong></div>';
-    html += '<div class="goal-pill epic"><i class="fas fa-gem"></i> Epic Crypts: <strong>' + p.epic_crypt_score.toLocaleString() + '</strong></div>';
-    html += '<div class="goal-pill" style="border-color:#fecaca; color:#991b1b;"><i class="fas fa-dragon text-danger"></i> Monsters: <strong>' + p.monster_chests.toLocaleString() + '</strong></div>';
+    html += '<div class="goal-pill"><i class="fas fa-star text-warning"></i> ' + escapeHtml(<?= json_encode(__('Final Score'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS) ?>) + ': <strong>' + p.final_score.toLocaleString() + '</strong></div>';
+    html += '<div class="goal-pill"><i class="fas fa-box text-primary"></i> ' + escapeHtml(<?= json_encode(__('Total Chests'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS) ?>) + ': <strong>' + p.total_chests.toLocaleString() + '</strong></div>';
+    html += '<div class="goal-pill epic"><i class="fas fa-gem"></i> ' + escapeHtml(<?= json_encode(__('Epic Crypt Score'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS) ?>) + ': <strong>' + p.epic_crypt_score.toLocaleString() + '</strong></div>';
+    html += '<div class="goal-pill" style="border-color:#fecaca; color:#991b1b;"><i class="fas fa-dragon text-danger"></i> ' + escapeHtml(<?= json_encode(__('Monsters'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS) ?>) + ': <strong>' + p.monster_chests.toLocaleString() + '</strong></div>';
     if (penaltyTooltips[playerName]) {
         html += '<div class="goal-pill penalty"><i class="fas fa-arrow-up"></i> ' + escapeHtml(penaltyTooltips[playerName]) + '</div>';
     }
@@ -2031,7 +2031,7 @@ function openPenaltyPopover(badge) {
 
     var html = '<div class="penalty-popover-goal"><i class="fas fa-arrow-up mr-1"></i>' + escapeHtml(info.goal) + '</div>';
     if (info.reasons && info.reasons.length) {
-        html += '<div class="penalty-popover-label"><?= h(__('Reason')) ?>:</div><ul>';
+        html += '<div class="penalty-popover-label">' + escapeHtml(<?= json_encode(__('Reason'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS) ?>) + ':</div><ul>';
         for (var i = 0; i < info.reasons.length; i++) {
             html += '<li>' + escapeHtml(info.reasons[i]) + '</li>';
         }

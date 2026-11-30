@@ -11,7 +11,7 @@
  * @var array<string, array<string, int>> $currentScores Player => target => score so far in the cycle
  * @var array<string, \App\Model\Entity\GoalPenaltyWaiver> $waivers
  * @var array<string, array{goals: array<string, int>, percent: float, automatic_reason: ?string, manual_reason: ?string}> $penalties Player => raised goals in this cycle, automatic and manual together
- * @var array<string, \App\Model\Entity\ManualGoalPenalty> $manualPenalties
+ * @var list<\App\Model\Entity\ManualGoalPenalty> $manualPenalties Several per player add up
  * @var list<string> $manualTargets Goals a manual penalty can raise
  * @var list<string> $playerOptions
  */
@@ -237,6 +237,7 @@ $reasonMaxLength = GoalPenaltyService::REASON_MAX_LENGTH;
             <div class="card-body border-bottom">
                 <p class="text-muted mb-2">
                     <?= __('A manual penalty raises a player\'s goal in this cycle by the percentage you set. It works even while the automatic penalty is off, and adds to it when the player already has one.') ?>
+                    <?= __('A player can have several manual penalties in the same cycle: they add up, and the player sees every reason.') ?>
                 </p>
                 <?php if (!$manualTargets): ?>
                     <div class="text-muted"><?= __('The goal the penalty watches is 0 in the configs, so nobody can miss it.') ?></div>
@@ -306,7 +307,8 @@ $reasonMaxLength = GoalPenaltyService::REASON_MAX_LENGTH;
                             </tr>
                         </thead>
                         <tbody>
-                            <?php foreach ($manualPenalties as $player => $manualPenalty): ?>
+                            <?php foreach ($manualPenalties as $manualPenalty): ?>
+                                <?php $player = (string)$manualPenalty->player_name; ?>
                                 <tr>
                                     <td class="align-middle">
                                         <?= $this->Html->link($manualPenalty->player_name, ['controller' => 'PlayerCycleSummaries', 'action' => 'playerHistory', urlencode($manualPenalty->player_name)]) ?>

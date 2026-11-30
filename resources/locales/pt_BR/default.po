@@ -7783,3 +7783,122 @@ msgstr "Ver papel"
 #: ./src/Controller/AppController.php
 msgid "Only administrators and bankers can do this."
 msgstr "Somente administradores e banqueiros podem fazer isso."
+
+#: ./templates/CollectedChests/score.php
+msgid "Monster Chests History"
+msgstr "Histórico de Baús de Monstro"
+
+#: ./templates/CollectedChests/score.php
+msgid "Score & Chest Breakdown"
+msgstr "Detalhamento de pontuação e baús"
+
+msgid "Choose how the player is fined."
+msgstr "Escolha como o jogador será multado."
+
+msgid "The reason takes at most {0} characters."
+msgstr "O motivo aceita no máximo {0} caracteres."
+
+msgid "The fine takes a whole number of millions of Silver, at least 1."
+msgstr "A multa é um número inteiro de milhões de Prata, no mínimo 1."
+
+msgid "Choose the player to fine."
+msgstr "Escolha o jogador a multar."
+
+msgid "{0} is neither a member of the clan nor in the result of this event."
+msgstr "{0} não é membro do clã nem está no resultado deste evento."
+
+msgid "left the clan"
+msgstr "saiu do clã"
+
+msgid "Fine: {0} - {1}"
+msgstr "Multa: {0} - {1}"
+
+msgid "{0} is fined {1}. Charge it to debit the clan bank."
+msgstr "{0} foi multado em {1}. Cobre para debitar no banco do clã."
+
+msgid "The fine of {0} was removed."
+msgstr "A multa de {0} foi removida."
+
+msgid "Only a manual fine not yet charged can be removed."
+msgstr "Só é possível remover uma multa manual ainda não cobrada."
+
+msgid "Fine a player"
+msgstr "Multar jogador"
+
+msgid "Lists the pending fines again from the result and the tournament's current rule. The fines given by hand stay."
+msgstr "Lista de novo as multas pendentes a partir do resultado e da regra atual do torneio. As multas dadas manualmente permanecem."
+
+msgid "Choose..."
+msgstr "Escolha..."
+
+msgid "Fine in"
+msgstr "Multa em"
+
+msgid "Millions of Silver"
+msgstr "Milhões de Prata"
+
+msgid "Goal increase (%)"
+msgstr "Aumento da meta (%)"
+
+msgid "Nobody is fined in this event."
+msgstr "Ninguém foi multado neste evento."
+
+msgid "Given by an administrator"
+msgstr "Dada por um administrador"
+
+msgid "manual"
+msgstr "manual"
+
+msgid "Remove this fine of {0}?"
+msgstr "Remover esta multa de {0}?"
+
+msgid "{0} member(s) in the clan during the event"
+msgstr "{0} membro(s) no clã durante o evento"
+
+msgid "Did not score"
+msgstr "Não pontuou"
+
+msgid "Joined the clan while the event ran"
+msgstr "Entrou no clã durante o evento"
+
+msgid "joined"
+msgstr "entrou"
+
+msgid "Left the clan while the event ran"
+msgstr "Saiu do clã durante o evento"
+
+msgid "left"
+msgstr "saiu"
+
+msgid "Choose the chest goal the fine raises."
+msgstr "Escolha qual meta de baús a multa aumenta."
+
+msgid "The chest cycle is not set up in the configs, so there is no next cycle to fine."
+msgstr "O ciclo de baús não está configurado, então não há próximo ciclo para multar."
+
+msgid "{0} is fined: +{1}% on the weekly chest goal of the cycle starting {2}."
+msgstr "{0} foi multado: +{1}% na meta semanal de baús do ciclo que começa em {2}."
+
+msgid "Weekly chest goal fine"
+msgstr "Multa na meta semanal de baús"
+
+msgid "Weekly chest goal (%)"
+msgstr "Meta semanal de baús (%)"
+
+msgid "Weekly goal"
+msgstr "Meta semanal"
+
+msgid "Added to the player's weekly chest goal in the next cycle, not in the one running now."
+msgstr "Somado à meta semanal de baús do jogador no próximo ciclo, não no ciclo atual."
+
+msgid "Fines add up: a player can be fined several times in the same event, in Silver and in chests. A chest fine raises the player's weekly chest goal in the next cycle, never in the one running now, and the player sees its reason."
+msgstr "As multas se somam: um jogador pode ser multado várias vezes no mesmo evento, em Prata e em baús. A multa de baús aumenta a meta semanal de baús do jogador no próximo ciclo, nunca no atual, e o jogador vê o motivo."
+
+msgid "Next cycle: {0}."
+msgstr "Próximo ciclo: {0}."
+
+msgid "Cycle of {0}"
+msgstr "Ciclo de {0}"
+
+msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
+msgstr "Um jogador pode ter várias penalidades manuais no mesmo ciclo: elas se somam, e o jogador vê todos os motivos."

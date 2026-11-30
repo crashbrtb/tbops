@@ -7682,3 +7682,122 @@ msgstr "ロールを見る"
 #: ./src/Controller/AppController.php
 msgid "Only administrators and bankers can do this."
 msgstr "この操作は管理者と銀行担当者のみが行えます。"
+
+#: ./templates/CollectedChests/score.php
+msgid "Monster Chests History"
+msgstr "モンスター宝箱の履歴"
+
+#: ./templates/CollectedChests/score.php
+msgid "Score & Chest Breakdown"
+msgstr "スコアと宝箱の内訳"
+
+msgid "Choose how the player is fined."
+msgstr "罰金の種類を選んでください。"
+
+msgid "The reason takes at most {0} characters."
+msgstr "理由は最大{0}文字までです。"
+
+msgid "The fine takes a whole number of millions of Silver, at least 1."
+msgstr "罰金は百万シルバー単位の整数で、1以上です。"
+
+msgid "Choose the player to fine."
+msgstr "罰金を科すプレイヤーを選んでください。"
+
+msgid "{0} is neither a member of the clan nor in the result of this event."
+msgstr "{0}はクランメンバーでも、このイベントの結果にもいません。"
+
+msgid "left the clan"
+msgstr "クラン脱退"
+
+msgid "Fine: {0} - {1}"
+msgstr "罰金: {0} - {1}"
+
+msgid "{0} is fined {1}. Charge it to debit the clan bank."
+msgstr "{0}に{1}の罰金。徴収するとクラン銀行から引き落とされます。"
+
+msgid "The fine of {0} was removed."
+msgstr "{0}の罰金を削除しました。"
+
+msgid "Only a manual fine not yet charged can be removed."
+msgstr "削除できるのは未徴収の手動罰金のみです。"
+
+msgid "Fine a player"
+msgstr "プレイヤーに罰金"
+
+msgid "Lists the pending fines again from the result and the tournament's current rule. The fines given by hand stay."
+msgstr "結果とトーナメントの現在のルールから保留中の罰金を再作成します。手動の罰金はそのまま残ります。"
+
+msgid "Choose..."
+msgstr "選択..."
+
+msgid "Fine in"
+msgstr "罰金の種類"
+
+msgid "Millions of Silver"
+msgstr "百万シルバー"
+
+msgid "Goal increase (%)"
+msgstr "目標の引き上げ (%)"
+
+msgid "Nobody is fined in this event."
+msgstr "このイベントで罰金を科されたプレイヤーはいません。"
+
+msgid "Given by an administrator"
+msgstr "管理者による罰金"
+
+msgid "manual"
+msgstr "手動"
+
+msgid "Remove this fine of {0}?"
+msgstr "{0}のこの罰金を削除しますか？"
+
+msgid "{0} member(s) in the clan during the event"
+msgstr "イベント期間中のクランメンバー {0}人"
+
+msgid "Did not score"
+msgstr "未獲得"
+
+msgid "Joined the clan while the event ran"
+msgstr "イベント期間中にクランに加入"
+
+msgid "joined"
+msgstr "加入"
+
+msgid "Left the clan while the event ran"
+msgstr "イベント期間中にクランを脱退"
+
+msgid "left"
+msgstr "脱退"
+
+msgid "Choose the chest goal the fine raises."
+msgstr "罰金で引き上げる宝箱目標を選んでください。"
+
+msgid "The chest cycle is not set up in the configs, so there is no next cycle to fine."
+msgstr "宝箱サイクルが設定されていないため、罰金を科す次のサイクルがありません。"
+
+msgid "{0} is fined: +{1}% on the weekly chest goal of the cycle starting {2}."
+msgstr "{0}に罰金: {2}開始のサイクルの週間宝箱目標 +{1}%。"
+
+msgid "Weekly chest goal fine"
+msgstr "週間宝箱目標の罰金"
+
+msgid "Weekly chest goal (%)"
+msgstr "週間宝箱目標 (%)"
+
+msgid "Weekly goal"
+msgstr "週間目標"
+
+msgid "Added to the player's weekly chest goal in the next cycle, not in the one running now."
+msgstr "現在のサイクルではなく、次のサイクルでプレイヤーの週間宝箱目標に加算されます。"
+
+msgid "Fines add up: a player can be fined several times in the same event, in Silver and in chests. A chest fine raises the player's weekly chest goal in the next cycle, never in the one running now, and the player sees its reason."
+msgstr "罰金は加算されます。同じイベントで同じプレイヤーにシルバーと宝箱の罰金を何度でも科せます。宝箱の罰金は現在のサイクルではなく次のサイクルの週間宝箱目標を引き上げ、プレイヤーには理由が表示されます。"
+
+msgid "Next cycle: {0}."
+msgstr "次のサイクル: {0}。"
+
+msgid "Cycle of {0}"
+msgstr "{0}のサイクル"
+
+msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
+msgstr "同じサイクルで1人のプレイヤーに複数の手動ペナルティを科せます。加算され、プレイヤーにはすべての理由が表示されます。"

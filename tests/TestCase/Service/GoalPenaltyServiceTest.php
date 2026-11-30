@@ -297,6 +297,22 @@ class GoalPenaltyServiceTest extends TestCase
         $this->assertSame('Skipped the clan war', $penalties['Punished']['manual_reason']);
     }
 
+    public function testSeveralManualPenaltiesInACycleAddUpWithEveryReason(): void
+    {
+        $this->configure();
+        $this->veteran('Player');
+        $this->summary('Player', self::PREVIOUS, 100, 0);
+        $this->manual('Player', '2026-01-15', 'total', 5, 'Missed event A');
+        $this->manual('Player', '2026-01-15', 'both', 10, 'Missed event B');
+
+        $penalty = (new GoalPenaltyService())->penaltiesForCycle(new FrozenTime(self::CYCLE))['Player'];
+
+        // total: +10% automatic, +5% and +10% manual; epic: +10% manual
+        $this->assertSame(['total' => 18750, 'epic' => 6600], $penalty['goals']);
+        $this->assertSame(['Previous goal not reached (0%)', 'Missed event A', 'Missed event B'], GoalPenaltyService::reasonsOf($penalty));
+        $this->assertSame(['total' => 18750], (new GoalPenaltyService())->evaluateCycle(new FrozenTime(self::CYCLE))['Player']['goals']);
+    }
+
     public function testManualPenaltyAddsToTheAutomaticOne(): void
     {
         $this->configure();

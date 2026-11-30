@@ -7682,3 +7682,122 @@ msgstr "Voir le rôle"
 #: ./src/Controller/AppController.php
 msgid "Only administrators and bankers can do this."
 msgstr "Seuls les administrateurs et les banquiers peuvent faire cela."
+
+#: ./templates/CollectedChests/score.php
+msgid "Monster Chests History"
+msgstr "Historique des coffres de monstres"
+
+#: ./templates/CollectedChests/score.php
+msgid "Score & Chest Breakdown"
+msgstr "Détail du score et des coffres"
+
+msgid "Choose how the player is fined."
+msgstr "Choisissez comment le joueur est sanctionné."
+
+msgid "The reason takes at most {0} characters."
+msgstr "Le motif accepte au plus {0} caractères."
+
+msgid "The fine takes a whole number of millions of Silver, at least 1."
+msgstr "L'amende est un nombre entier de millions d'Argent, au moins 1."
+
+msgid "Choose the player to fine."
+msgstr "Choisissez le joueur à sanctionner."
+
+msgid "{0} is neither a member of the clan nor in the result of this event."
+msgstr "{0} n'est ni membre du clan ni dans le résultat de cet événement."
+
+msgid "left the clan"
+msgstr "a quitté le clan"
+
+msgid "Fine: {0} - {1}"
+msgstr "Amende : {0} - {1}"
+
+msgid "{0} is fined {1}. Charge it to debit the clan bank."
+msgstr "{0} est sanctionné de {1}. Encaissez-la pour la débiter de la banque du clan."
+
+msgid "The fine of {0} was removed."
+msgstr "L'amende de {0} a été supprimée."
+
+msgid "Only a manual fine not yet charged can be removed."
+msgstr "Seule une amende manuelle pas encore encaissée peut être supprimée."
+
+msgid "Fine a player"
+msgstr "Sanctionner un joueur"
+
+msgid "Lists the pending fines again from the result and the tournament's current rule. The fines given by hand stay."
+msgstr "Liste à nouveau les amendes en attente à partir du résultat et de la règle actuelle du tournoi. Les amendes données à la main restent."
+
+msgid "Choose..."
+msgstr "Choisir..."
+
+msgid "Fine in"
+msgstr "Amende en"
+
+msgid "Millions of Silver"
+msgstr "Millions d'Argent"
+
+msgid "Goal increase (%)"
+msgstr "Hausse de l'objectif (%)"
+
+msgid "Nobody is fined in this event."
+msgstr "Personne n'est sanctionné dans cet événement."
+
+msgid "Given by an administrator"
+msgstr "Donnée par un administrateur"
+
+msgid "manual"
+msgstr "manuelle"
+
+msgid "Remove this fine of {0}?"
+msgstr "Supprimer cette amende de {0} ?"
+
+msgid "{0} member(s) in the clan during the event"
+msgstr "{0} membre(s) dans le clan pendant l'événement"
+
+msgid "Did not score"
+msgstr "N'a pas marqué"
+
+msgid "Joined the clan while the event ran"
+msgstr "A rejoint le clan pendant l'événement"
+
+msgid "joined"
+msgstr "arrivé"
+
+msgid "Left the clan while the event ran"
+msgstr "A quitté le clan pendant l'événement"
+
+msgid "left"
+msgstr "parti"
+
+msgid "Choose the chest goal the fine raises."
+msgstr "Choisissez l'objectif de coffres que l'amende augmente."
+
+msgid "The chest cycle is not set up in the configs, so there is no next cycle to fine."
+msgstr "Le cycle de coffres n'est pas configuré : il n'y a pas de prochain cycle à sanctionner."
+
+msgid "{0} is fined: +{1}% on the weekly chest goal of the cycle starting {2}."
+msgstr "{0} est sanctionné : +{1}% sur l'objectif hebdomadaire de coffres du cycle commençant le {2}."
+
+msgid "Weekly chest goal fine"
+msgstr "Amende sur l'objectif hebdomadaire de coffres"
+
+msgid "Weekly chest goal (%)"
+msgstr "Objectif hebdomadaire de coffres (%)"
+
+msgid "Weekly goal"
+msgstr "Objectif hebdomadaire"
+
+msgid "Added to the player's weekly chest goal in the next cycle, not in the one running now."
+msgstr "Ajouté à l'objectif hebdomadaire de coffres du joueur au prochain cycle, pas au cycle en cours."
+
+msgid "Fines add up: a player can be fined several times in the same event, in Silver and in chests. A chest fine raises the player's weekly chest goal in the next cycle, never in the one running now, and the player sees its reason."
+msgstr "Les amendes s'additionnent : un joueur peut être sanctionné plusieurs fois dans le même événement, en Argent et en coffres. Une amende en coffres augmente l'objectif hebdomadaire de coffres du joueur au prochain cycle, jamais au cycle en cours, et le joueur en voit le motif."
+
+msgid "Next cycle: {0}."
+msgstr "Prochain cycle : {0}."
+
+msgid "Cycle of {0}"
+msgstr "Cycle du {0}"
+
+msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
+msgstr "Un joueur peut avoir plusieurs pénalités manuelles dans le même cycle : elles s'additionnent, et le joueur voit chaque motif."

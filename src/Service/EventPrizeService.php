@@ -122,13 +122,15 @@ class EventPrizeService
             ->all()
             ->toList();
 
+        // A clan event lists the members who did not score: they take no reward.
+        $chestEvent = $event->criteria !== Event::CRITERIA_IMPORTED;
         $players = array_map(fn ($standing): array => [
             'key' => (int)$standing->id,
             'position' => (int)$standing->position,
             'points' => (int)$standing->points,
             'eligible' => (bool)$standing->eligible,
             'guard_level' => (int)$standing->guard_level,
-        ], $standings);
+        ] + ($chestEvent && (int)$standing->points <= 0 ? ['qualified' => false] : []), $standings);
 
         $problems = $this->problems($event, $players);
         if ($problems) {
@@ -214,7 +216,7 @@ class EventPrizeService
      * and whether that lets them take part in the rewards.
      *
      * @param \App\Service\EventGoal $goal The event goal.
-     * @param list<array{key: int|string, position: int, points: int, eligible: bool, guard_level: int}> $players Ranking.
+     * @param list<array{key: int|string, position: int, points: int, eligible: bool, guard_level: int, qualified?: bool}> $players Ranking; `qualified` false keeps a player out of the rewards whatever the goal.
      * @return list<array{key: int|string, position: int, points: int, eligible: bool, guard_level: int, goal: int|null, goal_met: bool|null, qualified: bool}>
      */
     private function qualify(EventGoal $goal, array $players): array

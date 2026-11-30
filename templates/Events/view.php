@@ -6,6 +6,8 @@
  * @var \App\Model\Entity\Event $event
  * @var array $results
  * @var \App\Model\Entity\Event|null $runningEvent
+ * @var bool $canManageBank
+ * @var list<\App\Model\Entity\EventFine>|null $fines
  */
 
 use App\Model\Entity\Event;
@@ -230,6 +232,9 @@ if ($identity !== null) {
             <div class="event-stat-value"><?= $this->Number->format($results['participants']) ?></div>
             <div class="event-stat-note">
                 <?= __('Average: {0} pts', $this->Number->format($results['average_points'], ['places' => 1])) ?>
+                <?php if (($results['members'] ?? 0) > $results['participants']): ?>
+                    <br><?= __('{0} member(s) in the clan during the event', $this->Number->format($results['members'])) ?>
+                <?php endif; ?>
             </div>
         </div>
     </div>
@@ -338,13 +343,14 @@ if ($identity !== null) {
                         <?php foreach ($rows as $row): ?>
                             <?php
                             $position = (int)$row['position'];
-                            $rowClass = match ($position) {
+                            $rowClass = (int)$row['points'] <= 0 ? '' : match ($position) {
                                 1 => 'is-first',
                                 2 => 'is-second',
                                 3 => 'is-third',
                                 default => '',
                             };
                             [$badgeClass, $badgeIcon, $badgeText] = match (true) {
+                                (int)$row['points'] <= 0 => ['is-none', 'fa-user-slash', __('Did not score')],
                                 $position === 1 => ['is-winner', 'fa-trophy', __('Winner')],
                                 $position === 2 => ['is-second', 'fa-medal', __('2nd Place')],
                                 $position === 3 => ['is-third', 'fa-medal', __('3rd Place')],
@@ -371,6 +377,12 @@ if ($identity !== null) {
                                     ) ?>
                                     <?php if (array_key_exists('eligible', $row) && !$row['eligible']): ?>
                                         <span class="badge badge-light border ml-1" title="<?= h(__('Administrative account: ranked, never rewarded')) ?>"><?= __('administrative') ?></span>
+                                    <?php endif; ?>
+                                    <?php if (!empty($row['joined'])): ?>
+                                        <span class="badge badge-info ml-1" title="<?= h(__('Joined the clan while the event ran')) ?>"><i class="fas fa-sign-in-alt mr-1"></i><?= __('joined') ?></span>
+                                    <?php endif; ?>
+                                    <?php if (!empty($row['left'])): ?>
+                                        <span class="badge badge-dark ml-1" title="<?= h(__('Left the clan while the event ran')) ?>"><i class="fas fa-sign-out-alt mr-1"></i><?= __('left') ?></span>
                                     <?php endif; ?>
                                 </td>
                                 <td class="event-points"><?= $this->Number->format($row['points']) ?></td>
@@ -419,6 +431,10 @@ if ($identity !== null) {
             </div>
         <?php endif; ?>
     </div>
+
+    <?php if (!empty($canManageBank) && isset($fines)): ?>
+        <?= $this->element('event_fines', ['event' => $event, 'fines' => $fines, 'fineRule' => $fineRule, 'finePlayers' => $finePlayers ?? [], 'fineTargets' => $fineTargets ?? [], 'fineCycle' => $fineCycle ?? null]) ?>
+    <?php endif; ?>
 </div>
 
 <?php $this->start('script'); ?>

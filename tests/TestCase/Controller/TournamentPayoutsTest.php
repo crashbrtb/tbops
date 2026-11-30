@@ -230,7 +230,7 @@ class TournamentPayoutsTest extends TestCase
         $this->assertSame('Position', $lines[0][0]);
         $this->assertContains('Silver (millions)', $lines[0]);
         $this->assertContains('Chest', $lines[0]);
-        $this->assertSame(['1', 'Ann', '', '1200', '1000', '100', 'Yes', 'Yes', '200', '20', '', ''], $lines[1]);
+        $this->assertSame(['1', 'Ann', '', '1200', '1000', '100', 'Yes', 'Yes', '200', '20', '', '', ''], $lines[1]);
         $this->assertSame('60', $lines[2][5]);
         $this->assertSame('No', $lines[2][6]);
     }

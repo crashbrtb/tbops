@@ -542,6 +542,7 @@
 .event-highlight.is-second { background: var(--surface-sunken, #e2e8f0); color: var(--text-soft, #334155); }
 .event-highlight.is-third { background: #ffedd5; color: #9a3412; }
 .event-highlight.is-top { background: var(--accent-light, #eef2ff); color: var(--accent-dark, #3730a3); }
+.event-highlight.is-none { background: transparent; color: var(--text-muted, #94a3b8); border: 1px dashed currentColor; }
 
 /* Share-of-total bar behind the percentage, so the spread is readable without
    comparing numbers row by row. */

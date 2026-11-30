@@ -174,7 +174,10 @@ class MemberPerformanceService
                 $met = $row['goal_met'];
                 $hasGoal = $goalActive && $row['goal'] !== null && $row['goal'] > 0;
 
-                $playerStats[$lowerName]['events_participated']++;
+                // Clan events list every member, scorers or not: only a score is taking part.
+                if ((int)$row['points'] > 0) {
+                    $playerStats[$lowerName]['events_participated']++;
+                }
 
                 if (!$isDisregardedMidEvent) {
                     if ($hasGoal) {

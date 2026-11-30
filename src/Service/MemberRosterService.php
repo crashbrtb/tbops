@@ -482,7 +482,16 @@ class MemberRosterService
                 [$new, $old, $old]
             )->rowCount();
 
-            foreach (['player_cycle_summaries', 'manual_goal_penalties', 'goal_penalty_waivers'] as $table) {
+            // Manual penalties add up, so all of them follow the name.
+            try {
+                $connection->execute(
+                    "UPDATE manual_goal_penalties SET player_name = ? WHERE player_name = ? AND {$playerName} = ?",
+                    [$new, $old, $old]
+                );
+            } catch (Throwable $e) {
+                Log::warning(sprintf('Could not move manual_goal_penalties from "%s" to "%s": %s', $old, $new, $e->getMessage()));
+            }
+            foreach (['player_cycle_summaries', 'goal_penalty_waivers'] as $table) {
                 try {
                     $taken = array_column($connection->execute(
                         "SELECT cycle_start_date FROM {$table} WHERE player_name = ? AND {$playerName} <> ?",

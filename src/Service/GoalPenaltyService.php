@@ -38,9 +38,10 @@ use Cake\ORM\Locator\LocatorAwareTrait;
  * no row for them there is no telling a new member from an idle one.
  *
  * Besides this automatic penalty, an administrator can give a player a manual
- * one for a cycle (a row in manual_goal_penalties, always with a reason). It
- * raises the goals it names by its own percentage, whether or not the
- * automatic penalty is on, and adds to the automatic one when both hit the
+ * one for a cycle (a row in manual_goal_penalties, always with a reason). A
+ * player can have several in the same cycle: they add up, and every reason is
+ * shown. Each raises the goals it names by its own percentage, whether or
+ * not the automatic penalty is on, and adds to the automatic one when both hit the
  * same goal: +10% automatic and +5% manual make the base goal +15%. A release
  * only lifts the automatic penalty; a manual one is removed on its own.
  *
@@ -291,13 +292,17 @@ class GoalPenaltyService
     /**
      * The reasons of a penalty, automatic first.
      *
-     * @param array{automatic_reason: ?string, manual_reason: ?string} $penalty A row of penaltiesForCycle().
+     * A player can have several manual penalties in a cycle: each reason is listed.
+     *
+     * @param array{automatic_reason: ?string, manual_reason: ?string, manual_reasons?: list<string>} $penalty A row of penaltiesForCycle().
      * @return list<string>
      */
     public static function reasonsOf(array $penalty): array
     {
+        $manual = $penalty['manual_reasons'] ?? [$penalty['manual_reason'] ?? null];
+
         return array_values(array_filter(
-            [$penalty['automatic_reason'] ?? null, $penalty['manual_reason'] ?? null],
+            array_merge([$penalty['automatic_reason'] ?? null], $manual),
             fn (?string $reason): bool => $reason !== null && $reason !== ''
         ));
     }
@@ -395,7 +400,7 @@ class GoalPenaltyService
      * @param \Cake\I18n\FrozenTime $cycleStart Start of the cycle.
      * @param int $depth How many cycles back the live fallback already went.
      * @param bool $automatic Whether the automatic penalty counts; manual ones always do.
-     * @return array<string, array{goals: array<string, int>, percent: float, automatic_reason: ?string, manual_reason: ?string}>
+     * @return array<string, array{goals: array<string, int>, percent: float, automatic_reason: ?string, manual_reason: ?string, manual_reasons: list<string>}>
      */
     private function computePenalties(FrozenTime $cycleStart, int $depth, bool $automatic): array
     {
@@ -418,11 +423,15 @@ class GoalPenaltyService
         }
         foreach ($this->manualPenalties($cycleStart) as $player => $manual) {
             $player = (string)$player;
-            foreach ($manual['targets'] as $target) {
+            $raises = false;
+            foreach ($manual['percents'] as $target => $percent) {
                 if ($this->baseGoal($player, $target) > 0) {
-                    $percents[$player][$target] = ($percents[$player][$target] ?? 0.0) + $manual['percent'];
-                    $manualReasons[$player] = $manual['reason'];
+                    $percents[$player][$target] = ($percents[$player][$target] ?? 0.0) + $percent;
+                    $raises = true;
                 }
+            }
+            if ($raises) {
+                $manualReasons[$player] = $manual['reasons'];
             }
         }
 
@@ -439,7 +448,8 @@ class GoalPenaltyService
                 'goals' => $goals,
                 'percent' => (float)max($byTarget),
                 'automatic_reason' => $automaticReasons[$player] ?? null,
-                'manual_reason' => $manualReasons[$player] ?? null,
+                'manual_reason' => isset($manualReasons[$player]) ? implode(' · ', $manualReasons[$player]) : null,
+                'manual_reasons' => $manualReasons[$player] ?? [],
             ];
         }
 
@@ -571,39 +581,43 @@ class GoalPenaltyService
     }
 
     /**
-     * Manual penalties administrators added to the given cycle.
+     * Manual penalties administrators added to the given cycle, added up per
+     * player: a player can have several, and each one raises the goals it
+     * touches by its percentage (10% + 15% = base +25%).
      *
      * @param \Cake\I18n\FrozenTime $cycleStart Start of the cycle.
-     * @return array<string, array{percent: float, targets: list<string>, reason: string}> By player name.
+     * @return array<string, array{percents: array<string, float>, reasons: list<string>}> By player name.
      */
     private function manualPenalties(FrozenTime $cycleStart): array
     {
         $manual = [];
         $rows = $this->fetchTable('ManualGoalPenalties')->find()
             ->where(['cycle_start_date' => $cycleStart->format('Y-m-d')])
+            ->orderBy(['created' => 'ASC', 'id' => 'ASC'])
             ->all();
         /** @var \App\Model\Entity\ManualGoalPenalty $row */
         foreach ($rows as $row) {
-            $manual[(string)$row->player_name] = [
-                'percent' => (float)$row->percent,
-                'targets' => $row->targets(),
-                'reason' => (string)$row->reason,
-            ];
+            $player = (string)$row->player_name;
+            $manual[$player] ??= ['percents' => [], 'reasons' => []];
+            foreach ($row->targets() as $target) {
+                $manual[$player]['percents'][$target] = ($manual[$player]['percents'][$target] ?? 0.0) + (float)$row->percent;
+            }
+            $manual[$player]['reasons'][] = (string)$row->reason;
         }
 
         return $manual;
     }
 
     /**
-     * How much a manual penalty raises one goal, 0 when it does not touch it.
+     * How much a player's manual penalties raise one goal, 0 when none touches it.
      *
-     * @param array{percent: float, targets: list<string>}|null $manual A row of manualPenalties().
+     * @param array{percents: array<string, float>, reasons: list<string>}|null $manual A row of manualPenalties().
      * @param string $target TARGET_TOTAL or TARGET_EPIC.
      * @return float
      */
     private static function manualPercent(?array $manual, string $target): float
     {
-        return $manual !== null && in_array($target, $manual['targets'], true) ? $manual['percent'] : 0.0;
+        return (float)($manual['percents'][$target] ?? 0.0);
     }
 
     /**
