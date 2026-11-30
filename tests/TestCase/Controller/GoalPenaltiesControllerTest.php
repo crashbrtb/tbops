@@ -211,21 +211,23 @@ class GoalPenaltiesControllerTest extends TestCase
         $this->assertSame(1, $penalty->user_id);
         $this->assertSame(['Slacker' => ['total' => 18000]], (new GoalPenaltyService())->goalsForCycle(new DateTime($this->current)));
 
-        // One manual penalty per player and cycle
+        // Several manual penalties of a player in the same cycle add up
         $this->post('/goal-penalties/add-manual', ['player_name' => 'Slacker', 'cycle' => '0', 'target' => 'total', 'percent' => '5', 'reason' => 'Again']);
-        $this->assertFlashElement('flash/error');
-        $this->assertSame(1, $penalties->find()->count());
+        $this->assertFlashElement('flash/success');
+        $this->assertSame(2, $penalties->find()->count());
+        $this->assertSame(['Slacker' => ['total' => 18750]], (new GoalPenaltyService())->goalsForCycle(new DateTime($this->current)));
 
         $this->get('/goal-penalties');
         $this->assertResponseOk();
         $this->assertResponseContains('Skipped the clan war');
-        $this->assertResponseContains('18,000');
+        $this->assertResponseContains('Again');
+        $this->assertResponseContains('18,750');
 
         $this->post('/goal-penalties/remove-manual/' . $penalty->id);
 
         $this->assertRedirect();
-        $this->assertSame(0, $penalties->find()->count());
-        $this->assertSame([], (new GoalPenaltyService())->goalsForCycle(new DateTime($this->current)));
+        $this->assertSame(1, $penalties->find()->count());
+        $this->assertSame(['Slacker' => ['total' => 15750]], (new GoalPenaltyService())->goalsForCycle(new DateTime($this->current)));
     }
 
     public function testManualPenaltyRefusesAnUnknownPlayer(): void

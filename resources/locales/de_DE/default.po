@@ -7690,3 +7690,114 @@ msgstr "Verlauf der Monstertruhen"
 #: ./templates/CollectedChests/score.php
 msgid "Score & Chest Breakdown"
 msgstr "Punkte- und Truhenaufschlüsselung"
+
+msgid "Choose how the player is fined."
+msgstr "Wähle, wie der Spieler bestraft wird."
+
+msgid "The reason takes at most {0} characters."
+msgstr "Der Grund darf höchstens {0} Zeichen haben."
+
+msgid "The fine takes a whole number of millions of Silver, at least 1."
+msgstr "Die Strafe ist eine ganze Zahl in Millionen Silber, mindestens 1."
+
+msgid "Choose the player to fine."
+msgstr "Wähle den Spieler, der bestraft wird."
+
+msgid "{0} is neither a member of the clan nor in the result of this event."
+msgstr "{0} ist weder Clanmitglied noch im Ergebnis dieses Events."
+
+msgid "left the clan"
+msgstr "hat den Clan verlassen"
+
+msgid "Fine: {0} - {1}"
+msgstr "Strafe: {0} - {1}"
+
+msgid "{0} is fined {1}. Charge it to debit the clan bank."
+msgstr "{0} wurde mit {1} bestraft. Zieh sie ein, um sie von der Clanbank abzubuchen."
+
+msgid "The fine of {0} was removed."
+msgstr "Die Strafe von {0} wurde entfernt."
+
+msgid "Only a manual fine not yet charged can be removed."
+msgstr "Nur eine manuelle, noch nicht eingezogene Strafe kann entfernt werden."
+
+msgid "Fine a player"
+msgstr "Spieler bestrafen"
+
+msgid "Lists the pending fines again from the result and the tournament's current rule. The fines given by hand stay."
+msgstr "Listet die offenen Strafen erneut aus dem Ergebnis und der aktuellen Regel des Turniers. Manuell vergebene Strafen bleiben."
+
+msgid "Choose..."
+msgstr "Auswählen..."
+
+msgid "Fine in"
+msgstr "Strafe in"
+
+msgid "Millions of Silver"
+msgstr "Millionen Silber"
+
+msgid "Goal increase (%)"
+msgstr "Zielerhöhung (%)"
+
+msgid "Nobody is fined in this event."
+msgstr "In diesem Event wurde niemand bestraft."
+
+msgid "Given by an administrator"
+msgstr "Von einem Administrator vergeben"
+
+msgid "manual"
+msgstr "manuell"
+
+msgid "Remove this fine of {0}?"
+msgstr "Diese Strafe von {0} entfernen?"
+
+msgid "{0} member(s) in the clan during the event"
+msgstr "{0} Mitglied(er) im Clan während des Events"
+
+msgid "Did not score"
+msgstr "Keine Punkte"
+
+msgid "Joined the clan while the event ran"
+msgstr "Ist dem Clan während des Events beigetreten"
+
+msgid "joined"
+msgstr "beigetreten"
+
+msgid "Left the clan while the event ran"
+msgstr "Hat den Clan während des Events verlassen"
+
+msgid "left"
+msgstr "ausgetreten"
+
+msgid "Choose the chest goal the fine raises."
+msgstr "Wähle das Truhenziel, das die Strafe erhöht."
+
+msgid "The chest cycle is not set up in the configs, so there is no next cycle to fine."
+msgstr "Der Truhenzyklus ist nicht konfiguriert, daher gibt es keinen nächsten Zyklus für die Strafe."
+
+msgid "{0} is fined: +{1}% on the weekly chest goal of the cycle starting {2}."
+msgstr "{0} wurde bestraft: +{1}% auf das wöchentliche Truhenziel des Zyklus ab {2}."
+
+msgid "Weekly chest goal fine"
+msgstr "Strafe auf das wöchentliche Truhenziel"
+
+msgid "Weekly chest goal (%)"
+msgstr "Wöchentliches Truhenziel (%)"
+
+msgid "Weekly goal"
+msgstr "Wochenziel"
+
+msgid "Added to the player's weekly chest goal in the next cycle, not in the one running now."
+msgstr "Wird im nächsten Zyklus zum wöchentlichen Truhenziel des Spielers addiert, nicht im laufenden."
+
+msgid "Fines add up: a player can be fined several times in the same event, in Silver and in chests. A chest fine raises the player's weekly chest goal in the next cycle, never in the one running now, and the player sees its reason."
+msgstr "Strafen addieren sich: Ein Spieler kann im selben Event mehrmals bestraft werden, in Silber und in Truhen. Eine Truhenstrafe erhöht das wöchentliche Truhenziel des Spielers im nächsten Zyklus, nie im laufenden, und der Spieler sieht den Grund."
+
+msgid "Next cycle: {0}."
+msgstr "Nächster Zyklus: {0}."
+
+msgid "Cycle of {0}"
+msgstr "Zyklus ab {0}"
+
+msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
+msgstr "Ein Spieler kann im selben Zyklus mehrere manuelle Strafen haben: Sie addieren sich, und der Spieler sieht jeden Grund."

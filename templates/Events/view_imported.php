@@ -177,7 +177,7 @@ foreach ($rows as $row) {
     </div>
 
     <?php if ($canManageBank && isset($fines)): ?>
-        <?= $this->element('event_fines', ['event' => $event, 'fines' => $fines, 'fineRule' => $fineRule]) ?>
+        <?= $this->element('event_fines', ['event' => $event, 'fines' => $fines, 'fineRule' => $fineRule, 'finePlayers' => $finePlayers ?? [], 'fineTargets' => $fineTargets ?? [], 'fineCycle' => $fineCycle ?? null]) ?>
     <?php endif; ?>
     <?php if ($canManageBank && !empty($payouts)): ?>
         <?= $this->element('event_payouts', ['event' => $event, 'payouts' => $payouts]) ?>

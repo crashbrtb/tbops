@@ -99,6 +99,19 @@ class EventsController extends AppController
 
         $runningEvent = $this->Events->currentEvent();
 
+        // Fines move the clan bank (Silver) or the next chest goal, so bankers run them too.
+        $canManageBank = $this->canManageBank();
+        if ($canManageBank && $event->status !== Event::STATUS_CANCELLED) {
+            $fineService = new \App\Service\TournamentFineService();
+            $this->set('fines', $fineService->finesOf($event));
+            $this->set('fineRule', $fineService->ruleFor($event));
+            $this->set('finePlayers', $fineService->finablePlayers($event));
+            $chestFines = new \App\Service\ChestFineService();
+            $this->set('fineTargets', $chestFines->targetOptions());
+            $this->set('fineCycle', $chestFines->nextCycleStart()?->format('d/m/Y'));
+        }
+        $this->set('canManageBank', $canManageBank);
+
         $this->set('cakelte_theme', [
             'sidebar' => ['enable' => false],
             'navbar' => ['enable' => true],
@@ -787,11 +800,22 @@ class EventsController extends AppController
         }
 
         $result = (new EventImportService())->publishedResult($event);
+        // A player may have several fines: the Silver ones still owed or paid are
+        // added up, the chest ones are listed as goal increases.
         $fines = [];
-        foreach ((new \App\Service\TournamentFineService())->finesOf($event) as $fine) {
-            $fines[mb_strtolower($fine->player)] = $fine;
-        }
         $fineStatus = \App\Model\Entity\EventFine::statusOptions();
+        foreach ((new \App\Service\TournamentFineService())->finesOf($event) as $fine) {
+            $key = mb_strtolower($fine->player);
+            $fines[$key] ??= ['silver' => 0, 'chests' => [], 'status' => []];
+            if ($fine->isChests()) {
+                if ($fine->status !== \App\Model\Entity\EventFine::STATUS_WAIVED) {
+                    $fines[$key]['chests'][] = '+' . \App\Service\ChestFineService::formatPercent($fine->percentValue()) . '%';
+                }
+            } elseif (in_array($fine->status, [\App\Model\Entity\EventFine::STATUS_PENDING, \App\Model\Entity\EventFine::STATUS_CHARGED, \App\Model\Entity\EventFine::STATUS_LOST], true)) {
+                $fines[$key]['silver'] += (int)$fine->amount;
+            }
+            $fines[$key]['status'][] = $fineStatus[$fine->status] ?? $fine->status;
+        }
         $byGuard = $event->goal()->isByGuard();
 
         $header = [__('Position'), __('Player'), __('Guard level'), __('Points'), __('Goal'), __('Reached (%)'), __('Goal met'), __('Takes part in the prize')];
@@ -805,6 +829,7 @@ class EventsController extends AppController
             }
         }
         $header[] = __('Fine (millions of Silver)');
+        $header[] = __('Weekly chest goal fine');
         $header[] = __('Fine status');
 
         $lines = [$header];
@@ -826,8 +851,9 @@ class EventsController extends AppController
                 $line[] = (int)($row['amounts'][$reward->id] ?? 0);
             }
             $fine = $fines[mb_strtolower((string)$standing->player)] ?? null;
-            $line[] = $fine ? (int)$fine->amount : '';
-            $line[] = $fine ? ($fineStatus[$fine->status] ?? $fine->status) : '';
+            $line[] = $fine && $fine['silver'] > 0 ? $fine['silver'] : '';
+            $line[] = $fine ? implode(' ', $fine['chests']) : '';
+            $line[] = $fine ? implode(', ', array_unique($fine['status'])) : '';
             $lines[] = $line;
         }
 
@@ -876,6 +902,10 @@ class EventsController extends AppController
             $fineService = new \App\Service\TournamentFineService();
             $this->set('fines', $fineService->finesOf($event));
             $this->set('fineRule', $fineService->ruleFor($event));
+            $this->set('finePlayers', $fineService->finablePlayers($event));
+            $chestFines = new \App\Service\ChestFineService();
+            $this->set('fineTargets', $chestFines->targetOptions());
+            $this->set('fineCycle', $chestFines->nextCycleStart()?->format('d/m/Y'));
             $this->set('payouts', (new \App\Service\TournamentPayoutService())->payoutsOf($event));
         }
 

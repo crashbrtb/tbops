@@ -85,6 +85,60 @@ class EventFinesController extends AppController
     }
 
     /**
+     * Fines a player by hand, with a reason: in Silver, or a percentage of the
+     * chest goal of the next chest event.
+     *
+     * @param string|null $eventId Event id.
+     * @return \Cake\Http\Response
+     */
+    public function add(?string $eventId = null): Response
+    {
+        $this->request->allowMethod(['post']);
+        $this->requireBankManager();
+        $event = $this->event($eventId);
+        $data = (array)$this->request->getData();
+        // The player list sends `m<member id>` or `p<name>` (a name of the result with no member).
+        $who = (string)($data['who'] ?? '');
+        if (str_starts_with($who, 'm')) {
+            $data['member_id'] = (int)substr($who, 1);
+        } elseif (str_starts_with($who, 'p')) {
+            $data['player'] = substr($who, 1);
+        }
+        try {
+            $fine = (new TournamentFineService())->addManual($event, $data, (int)$this->currentUserId());
+            $this->Flash->success($fine->isChests()
+                ? __('{0} is fined: +{1}% on the weekly chest goal of the cycle starting {2}.', $fine->player, \App\Service\ChestFineService::formatPercent($fine->percentValue()), (string)$fine->cycleLabel())
+                : __('{0} is fined {1}. Charge it to debit the clan bank.', $fine->player, \App\Utility\GameNumber::silver((int)$fine->amount)));
+        } catch (\InvalidArgumentException $e) {
+            $this->Flash->error($e->getMessage());
+        }
+
+        return $this->back($event);
+    }
+
+    /**
+     * Removes a manual fine given by mistake (pending or waived).
+     *
+     * @param string|null $id Fine id.
+     * @return \Cake\Http\Response
+     */
+    public function delete(?string $id = null): Response
+    {
+        $this->request->allowMethod(['post', 'delete']);
+        $this->requireBankManager();
+        /** @var \App\Model\Entity\EventFine $fine */
+        $fine = $this->fetchTable('EventFines')->get((int)$id);
+        $event = $this->event((string)$fine->event_id);
+        if ((new TournamentFineService())->deleteManual($fine)) {
+            $this->Flash->success(__('The fine of {0} was removed.', $fine->player));
+        } else {
+            $this->Flash->error(__('Only a manual fine not yet charged can be removed.'));
+        }
+
+        return $this->back($event);
+    }
+
+    /**
      * Charges every pending fine of the event.
      *
      * @param string|null $eventId Event id.

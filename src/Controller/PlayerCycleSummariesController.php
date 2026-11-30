@@ -110,7 +110,10 @@ class PlayerCycleSummariesController extends AppController
                 ->where(['cycle_start_date IN' => array_keys($summariesByCycle)])
                 ->all();
             foreach ($manualPenalties as $manualPenalty) {
-                $manualPenaltyReasons[$manualPenalty->cycle_start_date->toDateString()][$manualPenalty->player_name] = $manualPenalty->reason;
+                // A player can have several in a cycle: every reason is shown.
+                $key = $manualPenalty->cycle_start_date->toDateString();
+                $previous = $manualPenaltyReasons[$key][$manualPenalty->player_name] ?? null;
+                $manualPenaltyReasons[$key][$manualPenalty->player_name] = $previous !== null ? $previous . ' · ' . $manualPenalty->reason : $manualPenalty->reason;
             }
         }
 

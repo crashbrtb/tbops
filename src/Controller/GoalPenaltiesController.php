@@ -62,10 +62,9 @@ class GoalPenaltiesController extends AppController
             $manualPenalties = $this->fetchTable('ManualGoalPenalties')->find()
                 ->contain(['Users' => ['fields' => ['id', 'name']]])
                 ->where(['cycle_start_date' => $cycleStart->format('Y-m-d')])
-                ->orderBy(['player_name' => 'ASC'])
+                ->orderBy(['player_name' => 'ASC', 'ManualGoalPenalties.created' => 'ASC'])
                 ->all()
-                ->indexBy('player_name')
-                ->toArray();
+                ->toList();
             $playerOptions = array_values($this->knownPlayers($cycleStart, $settings['cycle_days']));
             sort($playerOptions, SORT_NATURAL | SORT_FLAG_CASE);
 
@@ -201,7 +200,14 @@ class GoalPenaltiesController extends AppController
             throw new NotFoundException(__('Only manual penalties of the current or the previous cycle can be removed.'));
         }
 
-        $penalties->deleteOrFail($penalty);
+        $penalties->getConnection()->transactional(function () use ($penalties, $penalty): void {
+            $penalties->deleteOrFail($penalty);
+            // A penalty that carried an event's chest fine leaves that fine waived.
+            $this->fetchTable('EventFines')->updateAll(
+                ['status' => \App\Model\Entity\EventFine::STATUS_WAIVED, 'manual_goal_penalty_id' => null, 'user_id' => $this->currentUserId()],
+                ['manual_goal_penalty_id' => $penalty->id]
+            );
+        });
         $service->syncSummary($penalty->player_name, $service->cycleStart($cyclesAgo));
         $this->Flash->success(__('The manual penalty of {0} was removed.', $penalty->player_name));
 

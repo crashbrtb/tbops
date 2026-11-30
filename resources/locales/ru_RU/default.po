@@ -7690,3 +7690,114 @@ msgstr "История сундуков монстров"
 #: ./templates/CollectedChests/score.php
 msgid "Score & Chest Breakdown"
 msgstr "Разбивка очков и сундуков"
+
+msgid "Choose how the player is fined."
+msgstr "Выберите, как оштрафовать игрока."
+
+msgid "The reason takes at most {0} characters."
+msgstr "Причина — не более {0} символов."
+
+msgid "The fine takes a whole number of millions of Silver, at least 1."
+msgstr "Штраф — целое число миллионов Серебра, не меньше 1."
+
+msgid "Choose the player to fine."
+msgstr "Выберите игрока для штрафа."
+
+msgid "{0} is neither a member of the clan nor in the result of this event."
+msgstr "{0} не состоит в клане и нет в результатах этого события."
+
+msgid "left the clan"
+msgstr "покинул клан"
+
+msgid "Fine: {0} - {1}"
+msgstr "Штраф: {0} - {1}"
+
+msgid "{0} is fined {1}. Charge it to debit the clan bank."
+msgstr "{0} оштрафован на {1}. Взыщите штраф, чтобы списать его в банке клана."
+
+msgid "The fine of {0} was removed."
+msgstr "Штраф игрока {0} удалён."
+
+msgid "Only a manual fine not yet charged can be removed."
+msgstr "Удалить можно только ручной штраф, который ещё не взыскан."
+
+msgid "Fine a player"
+msgstr "Оштрафовать игрока"
+
+msgid "Lists the pending fines again from the result and the tournament's current rule. The fines given by hand stay."
+msgstr "Заново составляет ожидающие штрафы по результату и текущему правилу турнира. Ручные штрафы остаются."
+
+msgid "Choose..."
+msgstr "Выберите..."
+
+msgid "Fine in"
+msgstr "Штраф в"
+
+msgid "Millions of Silver"
+msgstr "Миллионы Серебра"
+
+msgid "Goal increase (%)"
+msgstr "Повышение цели (%)"
+
+msgid "Nobody is fined in this event."
+msgstr "В этом событии никто не оштрафован."
+
+msgid "Given by an administrator"
+msgstr "Назначен администратором"
+
+msgid "manual"
+msgstr "вручную"
+
+msgid "Remove this fine of {0}?"
+msgstr "Удалить этот штраф игрока {0}?"
+
+msgid "{0} member(s) in the clan during the event"
+msgstr "Участников клана во время события: {0}"
+
+msgid "Did not score"
+msgstr "Без очков"
+
+msgid "Joined the clan while the event ran"
+msgstr "Вступил в клан во время события"
+
+msgid "joined"
+msgstr "вступил"
+
+msgid "Left the clan while the event ran"
+msgstr "Покинул клан во время события"
+
+msgid "left"
+msgstr "вышел"
+
+msgid "Choose the chest goal the fine raises."
+msgstr "Выберите цель по сундукам, которую повышает штраф."
+
+msgid "The chest cycle is not set up in the configs, so there is no next cycle to fine."
+msgstr "Цикл сундуков не настроен, поэтому нет следующего цикла для штрафа."
+
+msgid "{0} is fined: +{1}% on the weekly chest goal of the cycle starting {2}."
+msgstr "{0} оштрафован: +{1}% к недельной цели по сундукам в цикле с {2}."
+
+msgid "Weekly chest goal fine"
+msgstr "Штраф к недельной цели по сундукам"
+
+msgid "Weekly chest goal (%)"
+msgstr "Недельная цель по сундукам (%)"
+
+msgid "Weekly goal"
+msgstr "Недельная цель"
+
+msgid "Added to the player's weekly chest goal in the next cycle, not in the one running now."
+msgstr "Добавляется к недельной цели игрока по сундукам в следующем цикле, а не в текущем."
+
+msgid "Fines add up: a player can be fined several times in the same event, in Silver and in chests. A chest fine raises the player's weekly chest goal in the next cycle, never in the one running now, and the player sees its reason."
+msgstr "Штрафы суммируются: игрока можно оштрафовать несколько раз в одном событии — Серебром и сундуками. Штраф сундуками повышает недельную цель игрока по сундукам в следующем цикле, но никогда не в текущем, и игрок видит причину."
+
+msgid "Next cycle: {0}."
+msgstr "Следующий цикл: {0}."
+
+msgid "Cycle of {0}"
+msgstr "Цикл с {0}"
+
+msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
+msgstr "У игрока может быть несколько ручных штрафов в одном цикле: они суммируются, и игрок видит каждую причину."

@@ -162,9 +162,9 @@ $outside = array_values(array_filter($owing, fn (array $r): bool => !$r['in_clan
                                     <span class="badge badge-dark ml-1"><?= __('Left the clan') ?></span>
                                 <?php endif; ?>
                             </td>
-                            <td class="text-right"><?= $number((int)$fine->points) ?> <small class="text-muted">(<?= $fine->reachedPercent() ?>%)</small></td>
-                            <td class="text-right"><?= $number((int)$fine->goal) ?></td>
-                            <td class="text-right font-weight-bold"><?= $silver((int)$fine->amount) ?></td>
+                            <td class="text-right"><?= $number((int)$fine->points) ?><?php if ($fine->goal > 0): ?> <small class="text-muted">(<?= $fine->reachedPercent() ?>%)</small><?php endif; ?></td>
+                            <td class="text-right"><?= $fine->goal > 0 ? $number((int)$fine->goal) : '&mdash;' ?></td>
+                            <td class="text-right"><?= $this->element('fine_amount', ['fine' => $fine]) ?></td>
                             <td>
                                 <span class="badge <?= $badges[$fine->status] ?? 'badge-light' ?>"><?= h($statusOptions[$fine->status] ?? $fine->status) ?></span>
                                 <?php if ($fine->status === EventFine::STATUS_LOST && $fine->lost_amount): ?>

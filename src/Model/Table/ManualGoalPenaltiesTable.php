@@ -84,16 +84,13 @@ class ManualGoalPenaltiesTable extends Table
     }
 
     /**
+     * A player can have several manual penalties in the same cycle: they add up.
+     *
      * @param \Cake\ORM\RulesChecker $rules The rules object to be modified.
      * @return \Cake\ORM\RulesChecker
      */
     public function buildRules(RulesChecker $rules): RulesChecker
     {
-        $rules->add($rules->isUnique(['player_name', 'cycle_start_date']), [
-            'errorField' => 'player_name',
-            'message' => __('This player already has a manual penalty in this cycle.'),
-        ]);
-
         return $rules;
     }
 }

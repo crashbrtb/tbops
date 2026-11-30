@@ -7690,3 +7690,114 @@ msgstr "Canavar Sandıkları Geçmişi"
 #: ./templates/CollectedChests/score.php
 msgid "Score & Chest Breakdown"
 msgstr "Puan ve Sandık Dökümü"
+
+msgid "Choose how the player is fined."
+msgstr "Oyuncunun nasıl cezalandırılacağını seçin."
+
+msgid "The reason takes at most {0} characters."
+msgstr "Neden en fazla {0} karakter olabilir."
+
+msgid "The fine takes a whole number of millions of Silver, at least 1."
+msgstr "Ceza, milyon Gümüş cinsinden tam sayıdır, en az 1."
+
+msgid "Choose the player to fine."
+msgstr "Cezalandırılacak oyuncuyu seçin."
+
+msgid "{0} is neither a member of the clan nor in the result of this event."
+msgstr "{0} ne klan üyesi ne de bu etkinliğin sonucunda."
+
+msgid "left the clan"
+msgstr "klandan ayrıldı"
+
+msgid "Fine: {0} - {1}"
+msgstr "Ceza: {0} - {1}"
+
+msgid "{0} is fined {1}. Charge it to debit the clan bank."
+msgstr "{0} için {1} ceza verildi. Klan bankasından düşmek için tahsil edin."
+
+msgid "The fine of {0} was removed."
+msgstr "{0} oyuncusunun cezası kaldırıldı."
+
+msgid "Only a manual fine not yet charged can be removed."
+msgstr "Yalnızca henüz tahsil edilmemiş manuel bir ceza kaldırılabilir."
+
+msgid "Fine a player"
+msgstr "Oyuncuya ceza ver"
+
+msgid "Lists the pending fines again from the result and the tournament's current rule. The fines given by hand stay."
+msgstr "Bekleyen cezaları sonuçtan ve turnuvanın güncel kuralından yeniden listeler. Elle verilen cezalar kalır."
+
+msgid "Choose..."
+msgstr "Seçin..."
+
+msgid "Fine in"
+msgstr "Ceza türü"
+
+msgid "Millions of Silver"
+msgstr "Milyon Gümüş"
+
+msgid "Goal increase (%)"
+msgstr "Hedef artışı (%)"
+
+msgid "Nobody is fined in this event."
+msgstr "Bu etkinlikte kimse cezalandırılmadı."
+
+msgid "Given by an administrator"
+msgstr "Bir yönetici tarafından verildi"
+
+msgid "manual"
+msgstr "manuel"
+
+msgid "Remove this fine of {0}?"
+msgstr "{0} oyuncusunun bu cezası kaldırılsın mı?"
+
+msgid "{0} member(s) in the clan during the event"
+msgstr "Etkinlik sırasında klanda {0} üye"
+
+msgid "Did not score"
+msgstr "Puan almadı"
+
+msgid "Joined the clan while the event ran"
+msgstr "Etkinlik sırasında klana katıldı"
+
+msgid "joined"
+msgstr "katıldı"
+
+msgid "Left the clan while the event ran"
+msgstr "Etkinlik sırasında klandan ayrıldı"
+
+msgid "left"
+msgstr "ayrıldı"
+
+msgid "Choose the chest goal the fine raises."
+msgstr "Cezanın artıracağı sandık hedefini seçin."
+
+msgid "The chest cycle is not set up in the configs, so there is no next cycle to fine."
+msgstr "Sandık döngüsü ayarlanmamış, bu yüzden cezalandırılacak bir sonraki döngü yok."
+
+msgid "{0} is fined: +{1}% on the weekly chest goal of the cycle starting {2}."
+msgstr "{0} cezalandırıldı: {2} tarihinde başlayan döngünün haftalık sandık hedefine +%{1}."
+
+msgid "Weekly chest goal fine"
+msgstr "Haftalık sandık hedefi cezası"
+
+msgid "Weekly chest goal (%)"
+msgstr "Haftalık sandık hedefi (%)"
+
+msgid "Weekly goal"
+msgstr "Haftalık hedef"
+
+msgid "Added to the player's weekly chest goal in the next cycle, not in the one running now."
+msgstr "Şu anki döngüye değil, sonraki döngüde oyuncunun haftalık sandık hedefine eklenir."
+
+msgid "Fines add up: a player can be fined several times in the same event, in Silver and in chests. A chest fine raises the player's weekly chest goal in the next cycle, never in the one running now, and the player sees its reason."
+msgstr "Cezalar toplanır: bir oyuncu aynı etkinlikte Gümüş ve sandık olarak birden çok kez cezalandırılabilir. Sandık cezası, oyuncunun haftalık sandık hedefini şu anki döngüde değil sonraki döngüde artırır ve oyuncu nedenini görür."
+
+msgid "Next cycle: {0}."
+msgstr "Sonraki döngü: {0}."
+
+msgid "Cycle of {0}"
+msgstr "{0} döngüsü"
+
+msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
+msgstr "Bir oyuncunun aynı döngüde birden çok manuel cezası olabilir: toplanırlar ve oyuncu her nedeni görür."

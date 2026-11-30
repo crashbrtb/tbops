@@ -55,9 +55,9 @@ $silver = fn (int $v): string => $this->silver($v);
                             <?= $this->Html->link(h($fine->event->name), ['controller' => 'Events', 'action' => 'view', $fine->event_id], ['escape' => false]) ?>
                             <small class="text-muted d-block"><?= h($fine->event->ends_at?->format('d/m/Y')) ?></small>
                         </td>
-                        <td><?= $number((int)$fine->points) ?> <small class="text-muted">(<?= $fine->reachedPercent() ?>%)</small></td>
-                        <td><?= $number((int)$fine->goal) ?></td>
-                        <td style="font-weight: 700;"><?= $silver((int)$fine->amount) ?></td>
+                        <td><?= $number((int)$fine->points) ?><?php if ($fine->goal > 0): ?> <small class="text-muted">(<?= $fine->reachedPercent() ?>%)</small><?php endif; ?></td>
+                        <td><?= $fine->goal > 0 ? $number((int)$fine->goal) : '&mdash;' ?></td>
+                        <td><?= $this->element('fine_amount', ['fine' => $fine]) ?></td>
                         <td>
                             <span class="badge <?= $badges[$fine->status] ?? 'badge-light' ?>"><?= h($labels[$fine->status] ?? $fine->status) ?></span>
                             <?php if ($fine->note): ?>

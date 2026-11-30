@@ -18,6 +18,11 @@ use Cake\ORM\Locator\LocatorAwareTrait;
  * share of each reward (EventPrizeService): live while the event runs, frozen
  * with the standings when it closes. Administrative accounts are ranked but
  * never rewarded, as in game tournaments.
+ *
+ * The ranking lists every member of the clan during the event, not only those
+ * who scored (EventRosterService): whoever joined or left halfway is there too,
+ * marked `joined` / `left`. A member with no point is ranked after the scorers
+ * with 0, misses the goal and never takes part in a reward.
  */
 class EventScoringService
 {
@@ -29,6 +34,11 @@ class EventScoringService
      * @var array<string, array{id: int, administrative: bool, guards: int}>|null Lower-case name => member.
      */
     private ?array $members = null;
+
+    /**
+     * @var array<int, array<int, array{id: int, player: string, joined: bool, left: bool}>> Event id => members during it.
+     */
+    private array $rosters = [];
 
     /**
      * @param \App\Service\EventPrizeService|null $prizes Goals and rewards.
@@ -53,7 +63,7 @@ class EventScoringService
      */
     public function standings(Event $event): array
     {
-        $rows = $this->rank($this->collect($event), $event);
+        $rows = $this->withMembers($this->rank($this->collect($event), $event), $event);
 
         $totalPoints = 0;
         $totalChests = 0;
@@ -70,17 +80,97 @@ class EventScoringService
                 : 0.0;
         }
 
-        $participants = count($rows);
+        // Participants are those who scored; the members who did not are listed too.
+        $participants = count(array_filter($rows, fn (array $row): bool => $row['points'] > 0 || $row['chest_count'] > 0));
 
         return [
             'rows' => $rows,
             'total_points' => $totalPoints,
             'total_chests' => $totalChests,
             'participants' => $participants,
-            'leader' => $rows[0] ?? null,
+            'members' => count($rows),
+            'leader' => isset($rows[0]) && $rows[0]['points'] > 0 ? $rows[0] : null,
             'average_points' => $participants > 0 ? round($totalPoints / $participants, 1) : 0.0,
         ];
     }
+
+    /**
+     * Add to the ranking, with no point, every member of the clan during the
+     * event who did not score, after the scorers and by name.
+     *
+     * @param list<array{player: string, chest_count: int, chest_score: int, points: int, participation: float, position: int}> $rows Ranked scorers.
+     * @param \App\Model\Entity\Event $event The event.
+     * @return list<array{player: string, chest_count: int, chest_score: int, points: int, participation: float, position: int}>
+     */
+    private function withMembers(array $rows, Event $event): array
+    {
+        if ($event->criteria === Event::CRITERIA_IMPORTED || $event->status === Event::STATUS_CANCELLED) {
+            return $rows;
+        }
+        $listed = [];
+        foreach ($rows as $row) {
+            $listed[mb_strtolower($row['player'])] = true;
+        }
+        $missing = [];
+        foreach ($this->roster($event) as $member) {
+            if (!isset($listed[mb_strtolower($member['player'])])) {
+                $listed[mb_strtolower($member['player'])] = true;
+                $missing[] = $member['player'];
+            }
+        }
+        usort($missing, fn (string $a, string $b): int => strcasecmp($a, $b));
+        foreach ($missing as $player) {
+            $rows[] = [
+                'player' => $player,
+                'chest_count' => 0,
+                'chest_score' => 0,
+                'points' => 0,
+                'participation' => 0.0,
+                'position' => count($rows) + 1,
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * The members of the clan during the event.
+     *
+     * @param \App\Model\Entity\Event $event The event.
+     * @return array<int, array{id: int, player: string, joined: bool, left: bool}>
+     */
+    private function roster(Event $event): array
+    {
+        return $this->rosters[(int)$event->id] ??= (new EventRosterService())->membersDuring($event);
+    }
+
+    /**
+     * Mark each row with whether the player joined or left the clan during the
+     * event.
+     *
+     * @param \App\Model\Entity\Event $event The event.
+     * @param list<array<string, mixed>> $rows Rows with `player` and `member_id`.
+     * @return list<array<string, mixed>>
+     */
+    private function markRows(Event $event, array $rows): array
+    {
+        $byId = $this->roster($event);
+        $byName = [];
+        foreach ($byId as $member) {
+            $byName[mb_strtolower($member['player'])] = $member;
+        }
+        foreach ($rows as $index => $row) {
+            $memberId = isset($row['member_id']) ? (int)$row['member_id'] : null;
+            $member = ($memberId ? $byId[$memberId] ?? null : null) ?? $byName[mb_strtolower((string)$row['player'])] ?? null;
+            $rows[$index] += [
+                'joined' => (bool)($member['joined'] ?? false),
+                'left' => (bool)($member['left'] ?? false),
+            ];
+        }
+
+        return $rows;
+    }
+
 
     /**
      * Standings as stored for a closed event, or computed live otherwise.
@@ -101,14 +191,16 @@ class EventScoringService
         // it: the next chest collected would make that snapshot wrong.
         if ($event->finalized_at !== null && !$event->is_running) {
             $stored = $this->storedStandings($event);
-            if ($stored['participants'] > 0) {
+            if ($stored['rows'] !== []) {
+                $stored['rows'] = $this->markRows($event, $stored['rows']);
+
                 return $stored + ['source' => 'snapshot'];
             }
         }
 
         $live = $this->standings($event);
         $annotated = $this->annotate($event, $live['rows']);
-        $live['rows'] = $annotated['rows'];
+        $live['rows'] = $this->markRows($event, $annotated['rows']);
 
         return $live + ['source' => 'live', 'prizes' => $annotated['prizes']];
     }
@@ -133,7 +225,7 @@ class EventScoringService
                 'points' => (int)$row['points'],
                 'eligible' => !($member['administrative'] ?? false),
                 'guard_level' => (int)($member['guard_level'] ?? 0),
-            ];
+            ] + ((int)$row['points'] <= 0 ? ['qualified' => false] : []);
         }
         $distribution = $this->prizes->distribute($event, $players);
 
@@ -271,7 +363,7 @@ class EventScoringService
             $goalMet += $row['goal_met'] ? 1 : 0;
         }
 
-        $participants = count($rows);
+        $participants = count(array_filter($rows, fn (array $row): bool => $row['points'] > 0 || $row['chest_count'] > 0));
 
         return [
             'prizes' => [
@@ -284,7 +376,8 @@ class EventScoringService
             'total_points' => $totalPoints,
             'total_chests' => $totalChests,
             'participants' => $participants,
-            'leader' => $rows[0] ?? null,
+            'members' => count($rows),
+            'leader' => isset($rows[0]) && $rows[0]['points'] > 0 ? $rows[0] : null,
             'average_points' => $participants > 0 ? round($totalPoints / $participants, 1) : 0.0,
         ];
     }
