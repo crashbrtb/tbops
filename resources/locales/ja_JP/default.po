@@ -7801,3 +7801,93 @@ msgstr "{0}のサイクル"
 
 msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
 msgstr "同じサイクルで1人のプレイヤーに複数の手動ペナルティを科せます。加算され、プレイヤーにはすべての理由が表示されます。"
+
+msgid "Goal penalty saved."
+msgstr "目標ペナルティを保存しました。"
+
+msgid "Epic Monster Chest Goal"
+msgstr "エピックモンスター宝箱の目標"
+
+msgid "The penalty percentages must be numbers between 0 and 1000."
+msgstr "ペナルティの割合は 0 から 1000 の数値で入力してください。"
+
+msgid "All three goals"
+msgstr "3つの目標すべて"
+
+msgid "{0} epic monster chests"
+msgstr "エピックモンスター宝箱 {0} 個"
+
+msgid "Epic Monster Chest Goal: {0} chests"
+msgstr "エピックモンスター宝箱の目標: {0} 個"
+
+msgid "Players who missed a goal in the previous cycle have that goal raised by its percentage in this cycle (rounded up). Each missed goal adds its own penalty."
+msgstr "前のサイクルで目標を達成できなかったプレイヤーは、このサイクルでその目標がそれぞれの割合だけ引き上げられます(切り上げ)。未達成の目標ごとにペナルティが加算されます。"
+
+msgid "Goal penalty: {0}"
+msgstr "目標ペナルティ: {0}"
+
+msgid "Epic Score"
+msgstr "エピックスコア"
+
+msgid "Cycles, chest retention and how scores are coloured."
+msgstr "サイクル、宝箱の保存期間、スコアの色分け。"
+
+msgid "The chest goals and the goal penalty are set on their own page."
+msgstr "宝箱の目標と目標ペナルティは専用ページで設定します。"
+
+msgid "Goal settings"
+msgstr "目標の設定"
+
+msgid "Turn it on, with a percentage above 0 for at least one goal, in the goal settings."
+msgstr "目標の設定で、少なくとも1つの目標に 0 より大きい割合を入れて有効にしてください。"
+
+msgid "{0}: {1}, raised by {2}% to {3} for players who missed it."
+msgstr "{0}: {1}、未達成のプレイヤーは {2}% 引き上げて {3}。"
+
+msgid "Each goal is judged on its own and only the goals that were missed are raised: a player who missed every goal carries every penalty."
+msgstr "目標はそれぞれ個別に判定され、未達成の目標だけが引き上げられます。すべて未達成ならすべてのペナルティが科されます。"
+
+msgid "chests"
+msgstr "個"
+
+msgid "The goals every player has to reach in the weekly chest cycle, and the penalty for missing them."
+msgstr "週次の宝箱サイクルで各プレイヤーが達成すべき目標と、未達成時のペナルティ。"
+
+msgid "The Epic Monster Chest Goal counts chests, not points: every chest of a standard chest marked as monster counts as one. 0 means no goal."
+msgstr "エピックモンスター宝箱の目標はポイントではなく個数で数えます。モンスター指定の標準宝箱は1つにつき1として数えます。0 は目標なしです。"
+
+msgid "Goal penalty"
+msgstr "目標ペナルティ"
+
+msgid "Automatic goal penalty on"
+msgstr "自動目標ペナルティを有効にする"
+
+msgid "A player who misses a goal in a cycle gets that goal raised by its percentage in the next cycle (rounded up)."
+msgstr "サイクルで目標を達成できなかったプレイヤーは、次のサイクルでその目標がそれぞれの割合だけ引き上げられます(切り上げ)。"
+
+msgid "This goal is 0, so nobody can miss it."
+msgstr "この目標は 0 なので、未達成になる人はいません。"
+
+msgid "0% leaves a goal without penalty. Each goal is judged on its own and the penalties add up: a player who missed all three goals carries all three raised goals."
+msgstr "0% にするとその目標にはペナルティがありません。目標はそれぞれ個別に判定され、ペナルティは加算されます。3つとも未達成なら3つの目標すべてが引き上げられます。"
+
+msgid "Releases, manual penalties and the list of who carries a raised goal are on the Goal Penalties page."
+msgstr "免除、手動ペナルティ、目標が引き上げられたプレイヤーの一覧は「目標ペナルティ」ページにあります。"
+
+msgid "Save Goal Penalty"
+msgstr "目標ペナルティを保存"
+
+msgid "Epic Monster Chest Goal: how many epic monster chests each player must collect in the cycle (0 = no goal). Edited in Chests > Goals."
+msgstr "エピックモンスター宝箱の目標: 各プレイヤーがサイクル中に集めるべきエピックモンスター宝箱の数(0 = 目標なし)。宝箱 > 目標 で編集します。"
+
+msgid "Epic Monster Chest Goal per guard level, as JSON ({\"1\": 5, ..., \"9\": 20}). A level left out uses minimum_monster_chests. Edited in Chests > Goals."
+msgstr "衛兵レベル別のエピックモンスター宝箱の目標(JSON: {\"1\": 5, ..., \"9\": 20})。未指定のレベルは minimum_monster_chests を使います。宝箱 > 目標 で編集します。"
+
+msgid "Goal penalty on the Epic Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "エピック宝箱の目標のペナルティ(%、0 = ペナルティなし)。宝箱 > 目標 で編集します。"
+
+msgid "Goal penalty on the Epic Monster Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "エピックモンスター宝箱の目標のペナルティ(%、0 = ペナルティなし)。宝箱 > 目標 で編集します。"
+
+msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
+msgstr "宝箱ポイントの目標のペナルティ(%、0 = ペナルティなし)。目標を達成できなかったプレイヤーは次のサイクルでその割合だけ引き上げられます。宝箱 > 目標 で編集します。"

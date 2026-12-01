@@ -7801,3 +7801,93 @@ msgstr "Цикл с {0}"
 
 msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
 msgstr "У игрока может быть несколько ручных штрафов в одном цикле: они суммируются, и игрок видит каждую причину."
+
+msgid "Goal penalty saved."
+msgstr "Штраф за цель сохранён."
+
+msgid "Epic Monster Chest Goal"
+msgstr "Цель по сундукам эпических монстров"
+
+msgid "The penalty percentages must be numbers between 0 and 1000."
+msgstr "Проценты штрафа должны быть числами от 0 до 1000."
+
+msgid "All three goals"
+msgstr "Все три цели"
+
+msgid "{0} epic monster chests"
+msgstr "{0} сундуков эпических монстров"
+
+msgid "Epic Monster Chest Goal: {0} chests"
+msgstr "Цель по сундукам эпических монстров: {0} сундуков"
+
+msgid "Players who missed a goal in the previous cycle have that goal raised by its percentage in this cycle (rounded up). Each missed goal adds its own penalty."
+msgstr "Игроки, не выполнившие цель в прошлом цикле, получают в этом цикле эту цель, увеличенную на её процент (с округлением вверх). Каждая невыполненная цель добавляет свой штраф."
+
+msgid "Goal penalty: {0}"
+msgstr "Штраф за цель: {0}"
+
+msgid "Epic Score"
+msgstr "Эпические очки"
+
+msgid "Cycles, chest retention and how scores are coloured."
+msgstr "Циклы, хранение сундуков и цвета очков."
+
+msgid "The chest goals and the goal penalty are set on their own page."
+msgstr "Цели по сундукам и штраф за цель настраиваются на отдельной странице."
+
+msgid "Goal settings"
+msgstr "Настройки целей"
+
+msgid "Turn it on, with a percentage above 0 for at least one goal, in the goal settings."
+msgstr "Включите его в настройках целей, указав процент больше 0 хотя бы для одной цели."
+
+msgid "{0}: {1}, raised by {2}% to {3} for players who missed it."
+msgstr "{0}: {1}, для не выполнивших повышается на {2}% до {3}."
+
+msgid "Each goal is judged on its own and only the goals that were missed are raised: a player who missed every goal carries every penalty."
+msgstr "Каждая цель оценивается отдельно, и повышаются только невыполненные: тот, кто не выполнил ни одной, получает все штрафы."
+
+msgid "chests"
+msgstr "сундуков"
+
+msgid "The goals every player has to reach in the weekly chest cycle, and the penalty for missing them."
+msgstr "Цели, которые каждый игрок должен выполнить в недельном цикле сундуков, и штраф за их невыполнение."
+
+msgid "The Epic Monster Chest Goal counts chests, not points: every chest of a standard chest marked as monster counts as one. 0 means no goal."
+msgstr "Цель по сундукам эпических монстров считает сундуки, а не очки: каждый сундук стандартного сундука с отметкой «монстр» считается за один. 0 — цели нет."
+
+msgid "Goal penalty"
+msgstr "Штраф за цель"
+
+msgid "Automatic goal penalty on"
+msgstr "Автоматический штраф за цель включён"
+
+msgid "A player who misses a goal in a cycle gets that goal raised by its percentage in the next cycle (rounded up)."
+msgstr "Игрок, не выполнивший цель в цикле, получает в следующем цикле эту цель, увеличенную на её процент (с округлением вверх)."
+
+msgid "This goal is 0, so nobody can miss it."
+msgstr "Эта цель равна 0, поэтому её никто не может не выполнить."
+
+msgid "0% leaves a goal without penalty. Each goal is judged on its own and the penalties add up: a player who missed all three goals carries all three raised goals."
+msgstr "0% — цель без штрафа. Каждая цель оценивается отдельно, и штрафы суммируются: не выполнивший все три цели получает все три повышенные цели."
+
+msgid "Releases, manual penalties and the list of who carries a raised goal are on the Goal Penalties page."
+msgstr "Освобождения, ручные штрафы и список тех, у кого повышена цель, находятся на странице «Штрафы за цель»."
+
+msgid "Save Goal Penalty"
+msgstr "Сохранить штраф за цель"
+
+msgid "Epic Monster Chest Goal: how many epic monster chests each player must collect in the cycle (0 = no goal). Edited in Chests > Goals."
+msgstr "Цель по сундукам эпических монстров: сколько таких сундуков каждый игрок должен собрать за цикл (0 = цели нет). Редактируется в Сундуки > Цели."
+
+msgid "Epic Monster Chest Goal per guard level, as JSON ({\"1\": 5, ..., \"9\": 20}). A level left out uses minimum_monster_chests. Edited in Chests > Goals."
+msgstr "Цель по сундукам эпических монстров по уровню стражей, в JSON ({\"1\": 5, ..., \"9\": 20}). Для пропущенного уровня берётся minimum_monster_chests. Редактируется в Сундуки > Цели."
+
+msgid "Goal penalty on the Epic Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "Штраф к цели по эпическим сундукам, в процентах (0 = без штрафа). Редактируется в Сундуки > Цели."
+
+msgid "Goal penalty on the Epic Monster Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "Штраф к цели по сундукам эпических монстров, в процентах (0 = без штрафа). Редактируется в Сундуки > Цели."
+
+msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
+msgstr "Штраф к цели по очкам сундуков, в процентах (0 = без штрафа). Не выполнивший цель получает её повышенной на этот процент в следующем цикле. Редактируется в Сундуки > Цели."

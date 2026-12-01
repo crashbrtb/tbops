@@ -16,12 +16,15 @@ use Cake\ORM\Entity;
  * @property int $total_chests
  * @property int $total_score
  * @property int $epic_crypt_score
+ * @property int $monster_chests Epic monster chests collected in the cycle
  * @property int|null $guard_level Guard level the player had when the cycle was summarized; 0 = unknown
  * @property int|null $chest_goal Chest score goal before any penalty; null on rows older than goals by guard level
  * @property int|null $epic_goal Epic chest goal before any penalty; null on rows older than goals by guard level
  * @property int|null $penalty_goal Raised chest score (total) goal carried in this cycle, null when not raised
+ * @property int|null $monster_goal Epic monster chest goal before any penalty; null on rows older than that goal
  * @property int|null $penalty_epic_goal Raised epic chest goal carried in this cycle, null when not raised
- * @property string|null $penalty_target Which goals were raised: total, epic or both
+ * @property int|null $penalty_monster_goal Raised epic monster chest goal carried in this cycle, null when not raised
+ * @property string|null $penalty_target Which goals were raised: total, epic, monster, both (total+epic), all, or a comma list
  * @property string|null $penalty_reason Why the automatic goal penalty applied in this cycle
  * @property bool $goal_achieved
  * @property bool $fine_due
@@ -47,6 +50,9 @@ class PlayerCycleSummary extends Entity
         'total_chests' => true,
         'total_score' => true,
         'epic_crypt_score' => true,
+        'monster_chests' => true,
+        'monster_goal' => true,
+        'penalty_monster_goal' => true,
         'guard_level' => true,
         'chest_goal' => true,
         'epic_goal' => true,
@@ -65,7 +71,7 @@ class PlayerCycleSummary extends Entity
      * The goal this player had in this cycle for the given target: the raised
      * goal when the goal penalty applied to it, the base goal otherwise.
      *
-     * @param string $target 'total' or 'epic'.
+     * @param string $target 'total', 'epic' or 'monster'.
      * @param int $fallback The goal to assume when the row stores none (rows
      *   written before goals by guard level).
      * @return int
@@ -80,7 +86,7 @@ class PlayerCycleSummary extends Entity
     /**
      * The goal this player had in this cycle before any penalty.
      *
-     * @param string $target 'total' or 'epic'.
+     * @param string $target 'total', 'epic' or 'monster'.
      * @param int $fallback The goal to assume when the row stores none.
      * @return int
      */

@@ -51,8 +51,8 @@ class ChestGoalServiceTest extends TestCase
         $goals = new ChestGoalService();
 
         $this->assertFalse($goals->isByGuard());
-        $this->assertSame(['total' => 15000, 'epic' => 6000], $goals->goalsFor('Low'));
-        $this->assertSame(['total' => 15000, 'epic' => 6000], $goals->goalsFor('Nobody'));
+        $this->assertSame(['total' => 15000, 'epic' => 6000, 'monster' => 0], $goals->goalsFor('Low'));
+        $this->assertSame(['total' => 15000, 'epic' => 6000, 'monster' => 0], $goals->goalsFor('Nobody'));
     }
 
     public function testGuardModeFollowsTheMemberGuardLevel(): void
@@ -63,9 +63,9 @@ class ChestGoalServiceTest extends TestCase
 
         $goals = new ChestGoalService();
 
-        $this->assertSame(['total' => 5000, 'epic' => 2000], $goals->goalsFor('Low'));
-        $this->assertSame(['total' => 10000, 'epic' => 4000], $goals->goalsFor('Mid'));
-        $this->assertSame(['total' => 20000, 'epic' => 8000], $goals->goalsFor('Top'));
+        $this->assertSame(['total' => 5000, 'epic' => 2000, 'monster' => 0], $goals->goalsFor('Low'));
+        $this->assertSame(['total' => 10000, 'epic' => 4000, 'monster' => 0], $goals->goalsFor('Mid'));
+        $this->assertSame(['total' => 20000, 'epic' => 8000, 'monster' => 0], $goals->goalsFor('Top'));
         // Chest rows and members spell names the way the game does, but case may differ
         $this->assertSame(5, $goals->guardLevel('mid'));
     }
@@ -74,7 +74,7 @@ class ChestGoalServiceTest extends TestCase
     {
         $this->member('Seven', 7);
 
-        $this->assertSame(['total' => 15000, 'epic' => 6000], (new ChestGoalService())->goalsFor('Seven'));
+        $this->assertSame(['total' => 15000, 'epic' => 6000, 'monster' => 0], (new ChestGoalService())->goalsFor('Seven'));
     }
 
     public function testUnknownLevelsGetTheHighestGoal(): void
@@ -83,10 +83,10 @@ class ChestGoalServiceTest extends TestCase
 
         $goals = new ChestGoalService();
 
-        $this->assertSame(['total' => 20000, 'epic' => 8000], $goals->goalsFor('Unknown'));
+        $this->assertSame(['total' => 20000, 'epic' => 8000, 'monster' => 0], $goals->goalsFor('Unknown'));
         // No member record at all is just as unknown
         $this->assertSame(0, $goals->guardLevel('NotAMember'));
-        $this->assertSame(['total' => 20000, 'epic' => 8000], $goals->goalsFor('NotAMember'));
+        $this->assertSame(['total' => 20000, 'epic' => 8000, 'monster' => 0], $goals->goalsFor('NotAMember'));
     }
 
     public function testTheHighestGoalIsTheHighestOfTheTableNotJustG9(): void
@@ -95,7 +95,7 @@ class ChestGoalServiceTest extends TestCase
         $this->configure(['chest_goal_by_guard' => '{"8": 30000}', 'epic_goal_by_guard' => '{}']);
         $this->member('Unknown', 0);
 
-        $this->assertSame(['total' => 30000, 'epic' => 6000], (new ChestGoalService())->goalsFor('Unknown'));
+        $this->assertSame(['total' => 30000, 'epic' => 6000, 'monster' => 0], (new ChestGoalService())->goalsFor('Unknown'));
     }
 
     public function testSaveStoresTheTableAndLeavesBlankLevelsOut(): void
@@ -113,7 +113,32 @@ class ChestGoalServiceTest extends TestCase
         $this->assertSame('{"1":4000,"9":25000}', $this->stored('chest_goal_by_guard'));
         $this->assertSame('{"9":9000}', $this->stored('epic_goal_by_guard'));
         $this->assertSame('12000', $this->stored('minimum_chest_score'));
-        $this->assertSame(['total' => 12000, 'epic' => 5000], $goals->levelTable()[2]);
+        $this->assertSame(['total' => 12000, 'epic' => 5000, 'monster' => 0], $goals->levelTable()[2]);
+    }
+
+    public function testTheMonsterGoalFollowsTheGuardLevelToo(): void
+    {
+        $this->configure(['minimum_monster_chests' => '8', 'monster_goal_by_guard' => '{"1": 3, "9": 12}']);
+        $this->member('Low', 1);
+        $this->member('Seven', 7);
+
+        $goals = new ChestGoalService();
+
+        $this->assertSame(3, $goals->goalsFor('Low')['monster']);
+        $this->assertSame(8, $goals->goalsFor('Seven')['monster']);
+        $this->assertSame(12, $goals->goalsFor('Nobody')['monster']);
+        $this->assertTrue($goals->hasGoal(ChestGoalService::TARGET_MONSTER));
+    }
+
+    public function testSaveKeepsAGlobalGoalTheFormDidNotSend(): void
+    {
+        $this->configure(['minimum_monster_chests' => '8']);
+        (new ChestGoalService())->save([
+            'mode' => 'global',
+            'global' => ['total' => '12000', 'epic' => '5000'],
+        ]);
+
+        $this->assertSame('8', $this->stored('minimum_monster_chests'));
     }
 
     public function testSaveRefusesAGoalThatIsNotAWholeNumber(): void
@@ -129,7 +154,8 @@ class ChestGoalServiceTest extends TestCase
 
     public function testDecodeIgnoresLevelsOutsideTheTable(): void
     {
-        $this->assertSame([1 => 10, 9 => 90], ChestGoalService::decodeLevels('{"0": 5, "1": 10, "9": 90, "10": 100, "x": 1}'));
+        // 10 is T9 (every troop at level 9), the top of the table
+        $this->assertSame([1 => 10, 9 => 90, 10 => 100], ChestGoalService::decodeLevels('{"0": 5, "1": 10, "9": 90, "10": 100, "11": 110, "x": 1}'));
         $this->assertSame([], ChestGoalService::decodeLevels('not json'));
     }
 
@@ -214,7 +240,10 @@ class ChestGoalServiceTest extends TestCase
             'epic_goal_by_guard' => '{"1": 2000, "5": 4000, "9": 8000}',
             'goal_penalty_enabled' => '1',
             'goal_penalty_percent' => '10',
-            'goal_penalty_target' => 'total',
+            'goal_penalty_epic_percent' => '0',
+            'goal_penalty_monster_percent' => '0',
+            'minimum_monster_chests' => '0',
+            'monster_goal_by_guard' => '{}',
         ];
         $config = $this->fetchTable('Config');
         foreach ($values as $param => $value) {

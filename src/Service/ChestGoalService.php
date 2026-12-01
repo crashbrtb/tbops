@@ -9,8 +9,13 @@ use InvalidArgumentException;
 /**
  * The chest goals each player has to reach in a cycle.
  *
- * Two modes, chosen in Configs > Chests (chest_goal_mode):
- * - global: everyone has minimum_chest_score and minimum_epic_chest_score;
+ * Three goals: the chest score (total), the epic chest score (epic) and the
+ * number of epic monster chests (monster). The first two count points, the
+ * last one counts chests.
+ *
+ * Two modes, chosen in Chests > Goals (chest_goal_mode):
+ * - global: everyone has minimum_chest_score, minimum_epic_chest_score and
+ *   minimum_monster_chests;
  * - guard: the goal follows the player's guardsmen level (members.guards),
  *   G1 to G9. A level with no goal of its own uses the global goal, so the
  *   table can be filled in gradually.
@@ -31,6 +36,7 @@ class ChestGoalService
 
     public const TARGET_TOTAL = 'total';
     public const TARGET_EPIC = 'epic';
+    public const TARGET_MONSTER = 'monster';
 
     /**
      * Guard level of a player whose level is not known.
@@ -53,6 +59,7 @@ class ChestGoalService
     public const GLOBAL_PARAMS = [
         self::TARGET_TOTAL => 'minimum_chest_score',
         self::TARGET_EPIC => 'minimum_epic_chest_score',
+        self::TARGET_MONSTER => 'minimum_monster_chests',
     ];
 
     /**
@@ -61,6 +68,7 @@ class ChestGoalService
     public const BY_GUARD_PARAMS = [
         self::TARGET_TOTAL => 'chest_goal_by_guard',
         self::TARGET_EPIC => 'epic_goal_by_guard',
+        self::TARGET_MONSTER => 'monster_goal_by_guard',
     ];
 
     public const MODE_PARAM = 'chest_goal_mode';
@@ -117,6 +125,34 @@ class ChestGoalService
     }
 
     /**
+     * The name of each goal, as shown to players.
+     *
+     * @return array<string, string> Target => label.
+     */
+    public static function targetLabels(): array
+    {
+        return [
+            self::TARGET_TOTAL => __('Chest Score Goal'),
+            self::TARGET_EPIC => __('Epic Chest Goal'),
+            self::TARGET_MONSTER => __('Epic Monster Chest Goal'),
+        ];
+    }
+
+    /**
+     * Short name of each goal, for labels next to a number.
+     *
+     * @return array<string, string> Target => label.
+     */
+    public static function shortLabels(): array
+    {
+        return [
+            self::TARGET_TOTAL => __('Total'),
+            self::TARGET_EPIC => __('Epic'),
+            self::TARGET_MONSTER => __('Monsters'),
+        ];
+    }
+
+    /**
      * Whether goals follow the guard level.
      *
      * @return bool
@@ -129,7 +165,7 @@ class ChestGoalService
     /**
      * The global goal of a target.
      *
-     * @param string $target TARGET_TOTAL or TARGET_EPIC.
+     * @param string $target One of the TARGET_* constants.
      * @return int
      */
     public function globalGoal(string $target): int
@@ -142,7 +178,7 @@ class ChestGoalService
      * get the highest goal of the table.
      *
      * @param int $level Guard level.
-     * @param string $target TARGET_TOTAL or TARGET_EPIC.
+     * @param string $target One of the TARGET_* constants.
      * @return int
      */
     public function goalForLevel(int $level, string $target): int
@@ -159,7 +195,7 @@ class ChestGoalService
     }
 
     /**
-     * Both goals of every level, G0 first.
+     * Every goal of every level, G0 first.
      *
      * @return array<int, array<string, int>> Level => target => goal.
      */
@@ -178,7 +214,7 @@ class ChestGoalService
     /**
      * Whether anyone can have a goal above 0 for the target.
      *
-     * @param string $target TARGET_TOTAL or TARGET_EPIC.
+     * @param string $target One of the TARGET_* constants.
      * @return bool
      */
     public function hasGoal(string $target): bool
@@ -214,7 +250,7 @@ class ChestGoalService
     }
 
     /**
-     * Both goals of a player.
+     * Every goal of a player.
      *
      * @param string $player Player name.
      * @return array<string, int> Target => goal.
@@ -247,7 +283,11 @@ class ChestGoalService
 
         $values = [self::MODE_PARAM => $mode];
         foreach (self::GLOBAL_PARAMS as $target => $param) {
-            $global = self::parseGoal($data['global'][$target] ?? null);
+            if (!array_key_exists($target, (array)($data['global'] ?? []))) {
+                // A goal the form did not send (an older form, an API call) keeps what it was
+                continue;
+            }
+            $global = self::parseGoal($data['global'][$target]);
             if ($global === null) {
                 throw new InvalidArgumentException(__('The global goals must be whole numbers of 0 or more.'));
             }

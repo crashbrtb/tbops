@@ -135,8 +135,7 @@ class GoalPenaltiesController extends AppController
         }
 
         $target = (string)$this->request->getData('target', GoalPenaltyService::TARGET_TOTAL);
-        $validTargets = [GoalPenaltyService::TARGET_TOTAL, GoalPenaltyService::TARGET_EPIC, GoalPenaltyService::TARGET_BOTH];
-        if (!in_array($target, $validTargets, true)) {
+        if (!array_key_exists($target, GoalPenaltyService::targetCodeLabels())) {
             $this->Flash->error($failed);
 
             return $this->redirect($redirect);

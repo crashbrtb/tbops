@@ -84,7 +84,7 @@ class GoalPenaltyServiceTest extends TestCase
 
     public function testEpicTargetJudgesTheEpicScore(): void
     {
-        $this->configure(['goal_penalty_target' => 'epic', 'goal_penalty_percent' => '20']);
+        $this->configure(['goal_penalty_percent' => '0', 'goal_penalty_epic_percent' => '20']);
         $this->veteran('LowEpic');
         $this->veteran('GoodEpic');
         $this->summary('LowEpic', self::PREVIOUS, 99999, 5999);
@@ -97,7 +97,7 @@ class GoalPenaltyServiceTest extends TestCase
 
     public function testBothTargetsRaiseOnlyTheGoalThatWasMissed(): void
     {
-        $this->configure(['goal_penalty_target' => 'both']);
+        $this->configure(['goal_penalty_epic_percent' => '10']);
         foreach (['TotalOnly', 'EpicOnly', 'BothMissed', 'BothReached'] as $player) {
             $this->veteran($player);
         }
@@ -123,7 +123,7 @@ class GoalPenaltyServiceTest extends TestCase
 
     public function testBothTargetsJudgeEachGoalByWhatTheyCarried(): void
     {
-        $this->configure(['goal_penalty_target' => 'both']);
+        $this->configure(['goal_penalty_epic_percent' => '10']);
         $this->veteran('Player');
         // Carried a raised epic goal: reached it, but missed the base total goal.
         $this->summary('Player', self::PREVIOUS, 14000, 6600, null, 6600);
@@ -135,7 +135,7 @@ class GoalPenaltyServiceTest extends TestCase
 
     public function testProcessingACycleStoresEachRaisedGoal(): void
     {
-        $this->configure(['goal_penalty_target' => 'both']);
+        $this->configure(['goal_penalty_epic_percent' => '10']);
         $this->veteran('Player');
         $this->summary('Player', self::PREVIOUS, 100, 100);
         $this->fetchTable('StandardChests')->deleteAll([]);
@@ -273,7 +273,7 @@ class GoalPenaltyServiceTest extends TestCase
 
     public function testAutomaticReasonNamesEachMissedGoalWhenBothAreWatched(): void
     {
-        $this->configure(['goal_penalty_target' => 'both']);
+        $this->configure(['goal_penalty_epic_percent' => '10']);
         $this->veteran('Player');
         $this->summary('Player', self::PREVIOUS, 7500, 3000);
 
@@ -384,6 +384,94 @@ class GoalPenaltyServiceTest extends TestCase
         $this->assertNull($punished->penalty_reason);
     }
 
+    public function testEachGoalHasItsOwnPercentageAndTheyAddUp(): void
+    {
+        $this->configure([
+            'goal_penalty_epic_percent' => '20',
+            'goal_penalty_monster_percent' => '50',
+            'minimum_monster_chests' => '10',
+        ]);
+        foreach (['MissedAll', 'MonsterOnly', 'ReachedAll'] as $player) {
+            $this->veteran($player);
+        }
+        $this->summary('MissedAll', self::PREVIOUS, 100, 100, null, null, 3, 10);
+        $this->summary('MonsterOnly', self::PREVIOUS, 15000, 6000, null, null, 9, 10);
+        $this->summary('ReachedAll', self::PREVIOUS, 15000, 6000, null, null, 10, 10);
+
+        $service = new GoalPenaltyService();
+        $penalties = $service->penaltiesForCycle(new FrozenTime(self::CYCLE));
+
+        // Every missed goal carries its own penalty: total +10%, epic +20%, monster +50%
+        $this->assertSame(['total' => 16500, 'epic' => 7200, 'monster' => 15], $penalties['MissedAll']['goals']);
+        $this->assertSame(['monster' => 15], $penalties['MonsterOnly']['goals']);
+        $this->assertArrayNotHasKey('ReachedAll', $penalties);
+        $this->assertSame('Previous goal not reached (Total 0%, Epic 1%, Monsters 30%)', $penalties['MissedAll']['automatic_reason']);
+        $this->assertSame([10.0, 20.0, 50.0], array_values($service->settings()['percents']));
+    }
+
+    public function testCyclesSummarizedBeforeTheMonsterGoalNeverMissIt(): void
+    {
+        $this->configure(['goal_penalty_monster_percent' => '50', 'minimum_monster_chests' => '10']);
+        $this->veteran('Old');
+        // No monster_goal stored: the goal did not exist when that cycle closed
+        $this->summary('Old', self::PREVIOUS, 15000, 6000, null, null, 0, null);
+
+        $this->assertSame([], (new GoalPenaltyService())->goalsForCycle(new FrozenTime(self::CYCLE)));
+    }
+
+    public function testAZeroPercentLeavesThatGoalUnpenalized(): void
+    {
+        $this->configure(['goal_penalty_percent' => '0', 'goal_penalty_monster_percent' => '25', 'minimum_monster_chests' => '4']);
+        $this->veteran('Player');
+        $this->summary('Player', self::PREVIOUS, 100, 100, null, null, 1, 4);
+
+        $this->assertSame(['Player' => ['monster' => 5]], (new GoalPenaltyService())->goalsForCycle(new FrozenTime(self::CYCLE)));
+    }
+
+    public function testProcessingACycleStoresTheMonsterChestsAndGoals(): void
+    {
+        $this->configure(['goal_penalty_monster_percent' => '50', 'minimum_monster_chests' => '2']);
+        $this->veteran('Hunter');
+        $this->summary('Hunter', self::PREVIOUS, 15000, 6000, null, null, 1, 2);
+        $standard = $this->fetchTable('StandardChests');
+        $standard->deleteAll([]);
+        $this->fetchTable('CollectedChests')->deleteAll([]);
+        $standard->saveOrFail($standard->newEntity(['source' => 'Big Chest', 'score' => 5000, 'monster' => 1], ['validate' => false]));
+        $this->chests('Hunter', 3, '2026-01-16 12:00:00');
+
+        /** @var \App\Model\Table\PlayerCycleSummariesTable $summaries */
+        $summaries = $this->fetchTable('PlayerCycleSummaries');
+        $summaries->processCycleForDateRange(new FrozenTime(self::CYCLE), new FrozenTime('2026-01-21 23:59:59'), 0);
+
+        $row = $summaries->find()->where(['player_name' => 'Hunter', 'cycle_start_date' => '2026-01-15'])->firstOrFail();
+        $this->assertSame(3, $row->monster_chests);
+        $this->assertSame(2, $row->monster_goal);
+        $this->assertSame(3, $row->penalty_monster_goal);
+        $this->assertSame('monster', $row->penalty_target);
+        $this->assertSame(3, $row->goalFor('monster', 0));
+    }
+
+    public function testAManualPenaltyCanRaiseAllThreeGoals(): void
+    {
+        $this->configure(['goal_penalty_enabled' => '0', 'minimum_monster_chests' => '10']);
+        $this->manual('Player', '2026-01-15', 'all', 10, 'Missed the war');
+
+        $penalty = (new GoalPenaltyService())->penaltiesForCycle(new FrozenTime(self::CYCLE))['Player'];
+
+        $this->assertSame(['total' => 16500, 'epic' => 6600, 'monster' => 11], $penalty['goals']);
+        $this->assertSame('all', GoalPenaltyService::targetLabel($penalty['goals']));
+    }
+
+    public function testSaveSettingsStoresEachPercentage(): void
+    {
+        $service = new GoalPenaltyService();
+        $service->saveSettings(true, ['total' => '5', 'epic' => '7,5', 'monster' => '']);
+
+        $settings = $service->settings();
+        $this->assertTrue($settings['switched_on']);
+        $this->assertSame(['total' => 5.0, 'epic' => 7.5, 'monster' => 0.0], $settings['percents']);
+    }
+
     private function manual(string $player, string $cycleStart, string $target, float $percent, string $reason): void
     {
         $table = $this->fetchTable('ManualGoalPenalties');
@@ -408,7 +496,10 @@ class GoalPenaltyServiceTest extends TestCase
             'minimum_epic_chest_score' => '6000',
             'goal_penalty_enabled' => '1',
             'goal_penalty_percent' => '10',
-            'goal_penalty_target' => 'total',
+            'goal_penalty_epic_percent' => '0',
+            'goal_penalty_monster_percent' => '0',
+            'minimum_monster_chests' => '0',
+            'monster_goal_by_guard' => '{}',
         ];
         $config = $this->fetchTable('Config');
         foreach ($values as $param => $value) {
@@ -427,7 +518,7 @@ class GoalPenaltyServiceTest extends TestCase
         $this->summary($player, self::BEFORE_PREVIOUS, 20000, 9000);
     }
 
-    private function summary(string $player, string $start, int $total, int $epic, ?int $penaltyGoal = null, ?int $penaltyEpicGoal = null): void
+    private function summary(string $player, string $start, int $total, int $epic, ?int $penaltyGoal = null, ?int $penaltyEpicGoal = null, ?int $monsterChests = null, ?int $monsterGoal = null): void
     {
         $raised = array_filter(['total' => $penaltyGoal, 'epic' => $penaltyEpicGoal], fn ($goal) => $goal !== null);
         $table = $this->fetchTable('PlayerCycleSummaries');
@@ -438,6 +529,8 @@ class GoalPenaltyServiceTest extends TestCase
             'total_chests' => 1,
             'total_score' => $total,
             'epic_crypt_score' => $epic,
+            'monster_chests' => $monsterChests ?? 0,
+            'monster_goal' => $monsterGoal,
             'penalty_goal' => $penaltyGoal,
             'penalty_epic_goal' => $penaltyEpicGoal,
             'penalty_target' => GoalPenaltyService::targetLabel($raised),

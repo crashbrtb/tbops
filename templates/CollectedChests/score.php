@@ -8,6 +8,8 @@
  * @var string $selectedCycleOffset
  * @var int $minimumChestScore
  * @var int $minimumEpicChestScore
+ * @var int $minimumMonsterChests Global goal of epic monster chests (a number of chests)
+ * @var bool $hasMonsterGoal Whether anyone has an epic monster chest goal above 0
  * @var \Cake\I18n\FrozenTime|null $lastUpdate
  * @var array $currentCycleFormatted
  * @var string[] $sourcesWithNonZeroScore
@@ -243,11 +245,13 @@ $scoreColor = function ($scoreValue, $targetValue) use ($transitionStart, $start
 
 // Goal penalty: players who missed the goal last cycle carry a raised goal in this one,
 // and their score only turns green once it reaches that raised goal.
-// $penaltyGoals: player => target ('total' / 'epic') => raised goal, only for the goals that were raised.
-$goalPenaltySettings = $goalPenaltySettings ?? ['enabled' => false, 'mode' => 'total', 'percent' => 0];
+// $penaltyGoals: player => target ('total' / 'epic' / 'monster') => raised goal, only for the goals that were raised.
+$goalPenaltySettings = $goalPenaltySettings ?? ['enabled' => false, 'targets' => [], 'percents' => [], 'percent' => 0];
 $penaltyGoals = $penaltyGoals ?? [];
-$penaltyMode = $goalPenaltySettings['mode'] ?? 'total';
 $penaltyPercent = $this->Number->format((float)($goalPenaltySettings['percent'] ?? 0));
+$minimumMonsterChests = (int)($minimumMonsterChests ?? 0);
+$hasMonsterGoal = $hasMonsterGoal ?? ($minimumMonsterChests > 0);
+$goalLabels = \App\Service\ChestGoalService::targetLabels();
 // $playerGoals: each player's goal before the penalty (by guard level when so configured)
 $goalsByGuard = $goalsByGuard ?? false;
 $guardGoalTable = $guardGoalTable ?? [];
@@ -259,9 +263,15 @@ $totalGoalFor = function (string $player) use ($penaltyGoals, $playerGoals, $min
 $epicGoalFor = function (string $player) use ($penaltyGoals, $playerGoals, $minimumEpicChestScore): int {
     return $penaltyGoals[$player]['epic'] ?? $playerGoals[$player]['epic'] ?? (int)$minimumEpicChestScore;
 };
-$guardTooltip = function (string $player) use ($playerGuardLevels, $totalGoalFor, $epicGoalFor): string {
+$monsterGoalFor = function (string $player) use ($penaltyGoals, $playerGoals, $minimumMonsterChests): int {
+    return $penaltyGoals[$player]['monster'] ?? $playerGoals[$player]['monster'] ?? $minimumMonsterChests;
+};
+$guardTooltip = function (string $player) use ($playerGuardLevels, $totalGoalFor, $epicGoalFor, $monsterGoalFor, $hasMonsterGoal): string {
     $level = (int)($playerGuardLevels[$player] ?? 0);
     $goal = __('Goal: {0} chest points, {1} Epic chest points', $this->Number->format($totalGoalFor($player)), $this->Number->format($epicGoalFor($player)));
+    if ($hasMonsterGoal) {
+        $goal .= ', ' . __('{0} epic monster chests', $this->Number->format($monsterGoalFor($player)));
+    }
 
     return $level > 0
         ? __('Guards G{0}', $level) . ' — ' . $goal
@@ -276,6 +286,9 @@ $penaltyGoalText = function (string $player) use ($penaltyGoals): string {
     }
     if (isset($penaltyGoals[$player]['epic'])) {
         $parts[] = __('{0} Epic chest points', $this->Number->format($penaltyGoals[$player]['epic']));
+    }
+    if (isset($penaltyGoals[$player]['monster'])) {
+        $parts[] = __('{0} epic monster chests', $this->Number->format($penaltyGoals[$player]['monster']));
     }
 
     return __('Raised goal in this cycle: {0}', implode(' + ', $parts));
@@ -485,6 +498,32 @@ $playerNameLink = function (string $player) use ($penaltyGoals, $penaltyTooltip,
 
     .goal-pill.epic i {
         color: var(--epic);
+    }
+
+    .goal-pill.monster {
+        border-color: var(--danger-border);
+        color: var(--danger-dark);
+    }
+
+    .goal-pill.monster i {
+        color: var(--danger);
+    }
+
+    /* Epic monster chest goal reached */
+    .interactive-monster-link.goal-met {
+        background: rgba(34, 197, 94, 0.15);
+        color: #15803d !important;
+    }
+
+    .monster-goal-of {
+        font-weight: 500;
+        opacity: 0.75;
+        font-size: 0.8em;
+    }
+
+    .epic-score-cell {
+        font-weight: 700;
+        text-align: right;
     }
 
     /* Tables Container */
@@ -1210,8 +1249,18 @@ $playerNameLink = function (string $player) use ($penaltyGoals, $penaltyTooltip,
         #summaryTable .col-score,
         #summaryTable th:nth-child(3),
         #summaryTable td:nth-child(3) {
-            width: 80px !important;
-            max-width: 80px !important;
+            width: 72px !important;
+            max-width: 72px !important;
+            padding-left: 2px;
+            padding-right: 4px;
+            text-align: right;
+        }
+
+        #summaryTable .col-epic,
+        #summaryTable th:nth-child(4),
+        #summaryTable td:nth-child(4) {
+            width: 64px !important;
+            max-width: 64px !important;
             padding-left: 2px;
             padding-right: 4px;
             text-align: right;
@@ -1231,8 +1280,8 @@ $playerNameLink = function (string $player) use ($penaltyGoals, $penaltyTooltip,
         }
 
         #summaryTable .col-monsters,
-        #summaryTable th:nth-child(4),
-        #summaryTable td:nth-child(4) {
+        #summaryTable th:nth-child(5),
+        #summaryTable td:nth-child(5) {
             width: 62px !important;
             max-width: 62px !important;
             padding-left: 2px;
@@ -1365,15 +1414,21 @@ $playerNameLink = function (string $player) use ($penaltyGoals, $penaltyTooltip,
         #summaryTable .col-score,
         #summaryTable th:nth-child(3),
         #summaryTable td:nth-child(3) {
-            width: 72px !important;
-            max-width: 72px !important;
+            width: 64px !important;
+            max-width: 64px !important;
+        }
+        #summaryTable .col-epic,
+        #summaryTable th:nth-child(4),
+        #summaryTable td:nth-child(4) {
+            width: 56px !important;
+            max-width: 56px !important;
         }
         .interactive-score-link {
             font-size: 0.82rem;
         }
         #summaryTable .col-monsters,
-        #summaryTable th:nth-child(4),
-        #summaryTable td:nth-child(4) {
+        #summaryTable th:nth-child(5),
+        #summaryTable td:nth-child(5) {
             width: 56px !important;
             max-width: 56px !important;
         }
@@ -1427,11 +1482,13 @@ $playerNameLink = function (string $player) use ($penaltyGoals, $penaltyTooltip,
                 if ($level === 0) {
                     continue;
                 }
-                $guardGoalLines[] = 'G' . $level . ': ' . $this->Number->format($goals['total']) . ' / ' . $this->Number->format($goals['epic']);
+                $guardGoalLines[] = \App\Service\EventGoal::levelLabel((int)$level) . ': ' . $this->Number->format($goals['total']) . ' / ' . $this->Number->format($goals['epic'])
+                    . ($hasMonsterGoal ? ' / ' . $this->Number->format($goals['monster'] ?? 0) : '');
             }
             $guardGoalLines[] = __('G0 (unknown): highest goal');
+            $guardGoalHeader = __('Chest Score Goal / Epic Chest Goal') . ($hasMonsterGoal ? ' / ' . $goalLabels['monster'] : '');
             ?>
-            <div class="goal-pill guard" title="<?= h(__('Chest Score Goal / Epic Chest Goal') . "\n" . implode("\n", $guardGoalLines)) ?>">
+            <div class="goal-pill guard" title="<?= h($guardGoalHeader . "\n" . implode("\n", $guardGoalLines)) ?>">
                 <i class="fas fa-shield-alt"></i>
                 <span><?= __('Goals by guard level') ?></span>
             </div>
@@ -1444,18 +1501,24 @@ $playerNameLink = function (string $player) use ($penaltyGoals, $penaltyTooltip,
                 <i class="fas fa-gem"></i>
                 <span><?= __('Epic Chest Goal: {0} points', $this->Number->format($minimumEpicChestScore ?? 0)) ?></span>
             </div>
+            <?php if ($minimumMonsterChests > 0): ?>
+                <div class="goal-pill monster">
+                    <i class="fas fa-dragon"></i>
+                    <span><?= __('Epic Monster Chest Goal: {0} chests', $this->Number->format($minimumMonsterChests)) ?></span>
+                </div>
+            <?php endif; ?>
         <?php endif; ?>
         <?php if (!empty($goalPenaltySettings['enabled'])): ?>
-            <div class="goal-pill penalty" title="<?= h(__('Players who missed the goal in the previous cycle have it raised by {0}% in this cycle (rounded up).', $penaltyPercent)) ?>">
+            <?php
+            $penaltyParts = [];
+            foreach ($goalPenaltySettings['targets'] as $penaltyTarget) {
+                $penaltyParts[] = '+' . $this->Number->format((float)$goalPenaltySettings['percents'][$penaltyTarget]) . '% ' . $goalLabels[$penaltyTarget];
+            }
+            ?>
+            <div class="goal-pill penalty" title="<?= h(__('Players who missed a goal in the previous cycle have that goal raised by its percentage in this cycle (rounded up). Each missed goal adds its own penalty.')) ?>">
                 <i class="fas fa-arrow-up"></i>
                 <span>
-                    <?php if ($penaltyMode === 'both'): ?>
-                        <?= __('Goal penalty: +{0}% on the Chest Score Goal and the Epic Chest Goal', $penaltyPercent) ?>
-                    <?php elseif ($penaltyMode === 'epic'): ?>
-                        <?= __('Goal penalty: +{0}% on the Epic Chest Goal', $penaltyPercent) ?>
-                    <?php else: ?>
-                        <?= __('Goal penalty: +{0}% on the Chest Score Goal', $penaltyPercent) ?>
-                    <?php endif; ?>
+                    <?= __('Goal penalty: {0}', implode(' · ', $penaltyParts)) ?>
                     <?php if (!empty($penaltyGoals)): ?>
                         · <?= __('Players with a raised goal: {0}', count($penaltyGoals)) ?>
                     <?php endif; ?>
@@ -1468,7 +1531,7 @@ $playerNameLink = function (string $player) use ($penaltyGoals, $penaltyTooltip,
     <!-- SECTION 1: TWO SEPARATE TABLES (SCORE SUMMARY & MONSTER CHESTS) -->
     <div class="tables-container" id="splitViewSection">
         
-        <!-- TABLE 1: SCORE SUMMARY (Columns in order: Pos, Player, Final Score, Monster Chests) -->
+        <!-- TABLE 1: SCORE SUMMARY (Columns in order: Pos, Player, Final Score, Epic Score, Monster Chests) -->
         <section class="score-card">
             <div class="score-card-header">
                 <div class="score-card-header-top">
@@ -1491,6 +1554,7 @@ $playerNameLink = function (string $player) use ($penaltyGoals, $penaltyTooltip,
                                 <th class="col-pos" style="width: 70px;"><?= __('Pos.') ?></th>
                                 <th class="col-player" style="text-align: left;"><?= $createSortLink('player', __('Player')) ?></th>
                                 <th class="col-score"><?= $createSortLink('final_score', __('Final Score')) ?></th>
+                                <th class="col-epic"><?= $createSortLink('epic_crypt_score', __('Epic Score')) ?></th>
                                 <th class="col-monsters"><?= $createSortLink('epic_monster_chest_count', __('Monster Chests')) ?></th>
                             </tr>
                         </thead>
@@ -1499,7 +1563,12 @@ $playerNameLink = function (string $player) use ($penaltyGoals, $penaltyTooltip,
                                 <?php
                                 $finalScore = (int)$p['final_score'];
                                 $scoreCellColor = $scoreColor($finalScore, $totalGoalFor((string)$p['player']));
+                                $epicScore = (int)$p['epic_crypt_score'];
+                                $epicGoal = $epicGoalFor((string)$p['player']);
+                                $epicCellColor = $scoreColor($epicScore, $epicGoal);
                                 $monsterCount = (int)$p['epic_monster_chest_count'];
+                                $monsterGoal = $hasMonsterGoal ? $monsterGoalFor((string)$p['player']) : 0;
+                                $monsterGoalMet = $monsterGoal > 0 && $monsterCount >= $monsterGoal;
                                 ?>
                                 <tr<?= isset($penaltyGoals[$p['player']]) ? ' class="penalized-row"' : '' ?>>
                                     <td class="col-pos">
@@ -1519,14 +1588,17 @@ $playerNameLink = function (string $player) use ($penaltyGoals, $penaltyTooltip,
                                             <i class="fas fa-external-link-alt ml-1" style="font-size: 0.72rem; opacity: 0.6;"></i>
                                         </a>
                                     </td>
+                                    <td class="col-epic epic-score-cell" style="color: <?= h($epicCellColor) ?>;" title="<?= h(__('Epic Chest Goal: {0} points', $this->Number->format($epicGoal))) ?>">
+                                        <?= $this->Number->format($epicScore) ?>
+                                    </td>
                                     <!-- Interactive Monster Chests Link -> opens monster dates/history popup -->
-                                    <td class="col-monsters">
+                                    <td class="col-monsters"<?= $monsterGoal > 0 ? ' title="' . h(__('Epic Monster Chest Goal: {0} chests', $this->Number->format($monsterGoal))) . '"' : '' ?>>
                                         <?php if ($monsterCount > 0): ?>
-                                            <a href="#" class="interactive-monster-link" onclick="showEpicMonsterDetails('<?= h(addslashes($p['player'])) ?>'); return false;" title="<?= __('Click to view monster chest dates and details for {0}', h($p['player'])) ?>">
-                                                <i class="fas fa-dragon mr-1"></i><?= $this->Number->format($monsterCount) ?>
+                                            <a href="#" class="interactive-monster-link<?= $monsterGoalMet ? ' goal-met' : '' ?>" onclick="showEpicMonsterDetails('<?= h(addslashes($p['player'])) ?>'); return false;" title="<?= __('Click to view monster chest dates and details for {0}', h($p['player'])) ?>">
+                                                <i class="fas fa-dragon mr-1"></i><?= $this->Number->format($monsterCount) ?><?php if ($monsterGoal > 0): ?><span class="monster-goal-of">/<?= $this->Number->format($monsterGoal) ?></span><?php endif; ?>
                                             </a>
                                         <?php else: ?>
-                                            <span class="text-muted" style="color: #9ca3af !important;">0</span>
+                                            <span class="text-muted" style="color: #9ca3af !important;">0<?php if ($monsterGoal > 0): ?><span class="monster-goal-of">/<?= $this->Number->format($monsterGoal) ?></span><?php endif; ?></span>
                                         <?php endif; ?>
                                     </td>
                                 </tr>

@@ -7801,3 +7801,93 @@ msgstr "{0} 周期"
 
 msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
 msgstr "同一周期内一名玩家可有多个手动惩罚：它们会叠加，玩家可以看到每个原因。"
+
+msgid "Goal penalty saved."
+msgstr "目标惩罚已保存。"
+
+msgid "Epic Monster Chest Goal"
+msgstr "史诗怪物宝箱目标"
+
+msgid "The penalty percentages must be numbers between 0 and 1000."
+msgstr "惩罚百分比必须是 0 到 1000 之间的数字。"
+
+msgid "All three goals"
+msgstr "全部三个目标"
+
+msgid "{0} epic monster chests"
+msgstr "{0} 个史诗怪物宝箱"
+
+msgid "Epic Monster Chest Goal: {0} chests"
+msgstr "史诗怪物宝箱目标：{0} 个"
+
+msgid "Players who missed a goal in the previous cycle have that goal raised by its percentage in this cycle (rounded up). Each missed goal adds its own penalty."
+msgstr "上一周期未达成某个目标的玩家，本周期该目标将按其百分比提高（向上取整）。每个未达成的目标各自累加惩罚。"
+
+msgid "Goal penalty: {0}"
+msgstr "目标惩罚：{0}"
+
+msgid "Epic Score"
+msgstr "史诗积分"
+
+msgid "Cycles, chest retention and how scores are coloured."
+msgstr "周期、宝箱保留时间和积分颜色。"
+
+msgid "The chest goals and the goal penalty are set on their own page."
+msgstr "宝箱目标和目标惩罚在专门的页面中设置。"
+
+msgid "Goal settings"
+msgstr "目标设置"
+
+msgid "Turn it on, with a percentage above 0 for at least one goal, in the goal settings."
+msgstr "请在目标设置中开启，并至少为一个目标设置大于 0 的百分比。"
+
+msgid "{0}: {1}, raised by {2}% to {3} for players who missed it."
+msgstr "{0}：{1}，未达成的玩家提高 {2}% 至 {3}。"
+
+msgid "Each goal is judged on its own and only the goals that were missed are raised: a player who missed every goal carries every penalty."
+msgstr "每个目标单独评判，只提高未达成的目标：所有目标都未达成的玩家承担全部惩罚。"
+
+msgid "chests"
+msgstr "个"
+
+msgid "The goals every player has to reach in the weekly chest cycle, and the penalty for missing them."
+msgstr "每位玩家在每周宝箱周期内需要达成的目标，以及未达成时的惩罚。"
+
+msgid "The Epic Monster Chest Goal counts chests, not points: every chest of a standard chest marked as monster counts as one. 0 means no goal."
+msgstr "史诗怪物宝箱目标计算的是宝箱数量而不是积分：标记为怪物的标准宝箱每个计为一个。0 表示没有目标。"
+
+msgid "Goal penalty"
+msgstr "目标惩罚"
+
+msgid "Automatic goal penalty on"
+msgstr "开启自动目标惩罚"
+
+msgid "A player who misses a goal in a cycle gets that goal raised by its percentage in the next cycle (rounded up)."
+msgstr "在某个周期未达成目标的玩家，下一周期该目标将按其百分比提高（向上取整）。"
+
+msgid "This goal is 0, so nobody can miss it."
+msgstr "该目标为 0，因此没人会未达成。"
+
+msgid "0% leaves a goal without penalty. Each goal is judged on its own and the penalties add up: a player who missed all three goals carries all three raised goals."
+msgstr "0% 表示该目标没有惩罚。每个目标单独评判，惩罚可叠加：三个目标都未达成的玩家，三个目标都会被提高。"
+
+msgid "Releases, manual penalties and the list of who carries a raised goal are on the Goal Penalties page."
+msgstr "豁免、手动惩罚以及目标被提高的玩家名单都在“目标惩罚”页面。"
+
+msgid "Save Goal Penalty"
+msgstr "保存目标惩罚"
+
+msgid "Epic Monster Chest Goal: how many epic monster chests each player must collect in the cycle (0 = no goal). Edited in Chests > Goals."
+msgstr "史诗怪物宝箱目标：每位玩家在周期内需要收集的史诗怪物宝箱数量（0 = 无目标）。在 宝箱 > 目标 中编辑。"
+
+msgid "Epic Monster Chest Goal per guard level, as JSON ({\"1\": 5, ..., \"9\": 20}). A level left out uses minimum_monster_chests. Edited in Chests > Goals."
+msgstr "按卫兵等级的史诗怪物宝箱目标，JSON 格式（{\"1\": 5, ..., \"9\": 20}）。未填写的等级使用 minimum_monster_chests。在 宝箱 > 目标 中编辑。"
+
+msgid "Goal penalty on the Epic Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "史诗宝箱目标的惩罚百分比（0 = 不惩罚）。在 宝箱 > 目标 中编辑。"
+
+msgid "Goal penalty on the Epic Monster Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "史诗怪物宝箱目标的惩罚百分比（0 = 不惩罚）。在 宝箱 > 目标 中编辑。"
+
+msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
+msgstr "宝箱分数目标的惩罚百分比（0 = 不惩罚）。未达成目标的玩家下一周期该目标按此百分比提高。在 宝箱 > 目标 中编辑。"

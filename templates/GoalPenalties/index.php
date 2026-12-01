@@ -16,6 +16,7 @@
  * @var list<string> $playerOptions
  */
 
+use App\Service\ChestGoalService;
 use App\Service\GoalPenaltyService;
 
 $this->assign('title', __('Goal Penalties'));
@@ -32,15 +33,10 @@ $byStatus = [
 foreach ($evaluation as $player => $row) {
     $byStatus[$row['status']][(string)$player] = $row;
 }
-$goalNames = [
-    GoalPenaltyService::TARGET_TOTAL => __('Chest Score Goal'),
-    GoalPenaltyService::TARGET_EPIC => __('Epic Chest Goal'),
-];
-$shortNames = [
-    GoalPenaltyService::TARGET_TOTAL => __('Total'),
-    GoalPenaltyService::TARGET_EPIC => __('Epic'),
-];
-// With both goals watched every score is labelled, otherwise the label is noise
+$goalNames = ChestGoalService::targetLabels();
+$shortNames = ChestGoalService::shortLabels();
+$targetCodeLabels = GoalPenaltyService::targetCodeLabels();
+// With several goals watched every score is labelled, otherwise the label is noise
 $labelled = count($settings['targets']) > 1;
 $number = fn (int $value): string => $this->Number->format($value);
 $scoreAgainst = function (string $target, int $score, int $goal, bool $raised = false, ?bool $label = null) use ($number, $shortNames, $labelled): string {
@@ -71,13 +67,7 @@ $currentCell = function (string $player, array $row) use ($scoreAgainst, $curren
 
     return $html;
 };
-$targetOptions = [];
-foreach ($manualTargets as $target) {
-    $targetOptions[$target] = $goalNames[$target];
-}
-if (count($manualTargets) > 1) {
-    $targetOptions[GoalPenaltyService::TARGET_BOTH] = __('Both goals');
-}
+$targetOptions = GoalPenaltyService::targetOptions($manualTargets);
 $reasonMaxLength = GoalPenaltyService::REASON_MAX_LENGTH;
 ?>
 
@@ -141,8 +131,8 @@ $reasonMaxLength = GoalPenaltyService::REASON_MAX_LENGTH;
             <i class="fas fa-eye mr-1"></i>
             <strong><?= __('Preview') ?>:</strong>
             <?= __('the goal penalty is off, so nobody is affected yet. The lists below show who would be if it were turned on now.') ?>
-            <?= __('Set goal_penalty_enabled to 1 (and a percentage above 0) to turn it on.') ?>
-            <?= $this->Html->link(__('Configs'), ['controller' => 'Config', 'action' => 'index', '?' => ['section' => 'chests']], ['class' => 'alert-link ml-1']) ?>
+            <?= __('Turn it on, with a percentage above 0 for at least one goal, in the goal settings.') ?>
+            <?= $this->Html->link(__('Goal settings'), ['controller' => 'Config', 'action' => 'goals'], ['class' => 'alert-link ml-1']) ?>
         </div>
     <?php endif; ?>
     <div class="card card-outline card-warning">
@@ -151,9 +141,9 @@ $reasonMaxLength = GoalPenaltyService::REASON_MAX_LENGTH;
             <?php foreach ($settings['targets'] as $target): ?>
                 <div>
                     <?php if (!empty($settings['by_guard'])): ?>
-                        <?= __('{0}: the goal of the player\'s guard level, raised by {1}% for players who missed it.', $goalNames[$target], $this->Number->format($settings['percent'])) ?>
+                        <?= __('{0}: the goal of the player\'s guard level, raised by {1}% for players who missed it.', $goalNames[$target], $this->Number->format($settings['percents'][$target])) ?>
                     <?php else: ?>
-                        <?= __('{0}: {1} points, raised by {2}% to {3} points for players who missed it.', $goalNames[$target], $number($settings['base_goals'][$target]), $this->Number->format($settings['percent']), $number($settings['raised_goals'][$target])) ?>
+                        <?= __('{0}: {1}, raised by {2}% to {3} for players who missed it.', $goalNames[$target], $number($settings['base_goals'][$target]), $this->Number->format($settings['percents'][$target]), $number($settings['raised_goals'][$target])) ?>
                     <?php endif; ?>
                 </div>
             <?php endforeach; ?>
@@ -161,7 +151,7 @@ $reasonMaxLength = GoalPenaltyService::REASON_MAX_LENGTH;
                 <div><?= __('The goal the penalty watches is 0 in the configs, so nobody can miss it.') ?></div>
             <?php endif; ?>
             <?php if ($labelled): ?>
-                <div><?= __('Missing either goal is a miss, and only the goal that was missed is raised.') ?></div>
+                <div><?= __('Each goal is judged on its own and only the goals that were missed are raised: a player who missed every goal carries every penalty.') ?></div>
             <?php endif; ?>
             <div><?= __('The first cycle of a player in the clan never counts as a miss.') ?></div>
         </div>
@@ -314,7 +304,7 @@ $reasonMaxLength = GoalPenaltyService::REASON_MAX_LENGTH;
                                         <?= $this->Html->link($manualPenalty->player_name, ['controller' => 'PlayerCycleSummaries', 'action' => 'playerHistory', urlencode($manualPenalty->player_name)]) ?>
                                     </td>
                                     <td class="align-middle text-nowrap">
-                                        <?= h($manualPenalty->target === GoalPenaltyService::TARGET_BOTH ? __('Both goals') : $goalNames[$manualPenalty->target]) ?>
+                                        <?= h($targetCodeLabels[$manualPenalty->target] ?? $manualPenalty->target) ?>
                                         <span class="badge badge-warning ml-1">+<?= $this->Number->format((float)$manualPenalty->percent) ?>%</span>
                                     </td>
                                     <td class="align-middle">

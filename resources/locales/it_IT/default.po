@@ -7801,3 +7801,93 @@ msgstr "Ciclo del {0}"
 
 msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
 msgstr "Un giocatore può avere più penalità manuali nello stesso ciclo: si sommano, e il giocatore vede ogni motivo."
+
+msgid "Goal penalty saved."
+msgstr "Penalità obiettivo salvata."
+
+msgid "Epic Monster Chest Goal"
+msgstr "Obiettivo forzieri di mostri epici"
+
+msgid "The penalty percentages must be numbers between 0 and 1000."
+msgstr "Le percentuali di penalità devono essere numeri tra 0 e 1000."
+
+msgid "All three goals"
+msgstr "Tutti e tre gli obiettivi"
+
+msgid "{0} epic monster chests"
+msgstr "{0} forzieri di mostri epici"
+
+msgid "Epic Monster Chest Goal: {0} chests"
+msgstr "Obiettivo forzieri di mostri epici: {0} forzieri"
+
+msgid "Players who missed a goal in the previous cycle have that goal raised by its percentage in this cycle (rounded up). Each missed goal adds its own penalty."
+msgstr "Chi non ha raggiunto un obiettivo nel ciclo precedente ha quell'obiettivo aumentato della sua percentuale in questo ciclo (arrotondato per eccesso). Ogni obiettivo mancato aggiunge la propria penalità."
+
+msgid "Goal penalty: {0}"
+msgstr "Penalità obiettivo: {0}"
+
+msgid "Epic Score"
+msgstr "Punteggio Epico"
+
+msgid "Cycles, chest retention and how scores are coloured."
+msgstr "Cicli, conservazione dei forzieri e colori dei punteggi."
+
+msgid "The chest goals and the goal penalty are set on their own page."
+msgstr "Gli obiettivi dei forzieri e la penalità obiettivo si impostano in una pagina apposita."
+
+msgid "Goal settings"
+msgstr "Impostazioni obiettivi"
+
+msgid "Turn it on, with a percentage above 0 for at least one goal, in the goal settings."
+msgstr "Attivala, con una percentuale superiore a 0 per almeno un obiettivo, nelle impostazioni obiettivi."
+
+msgid "{0}: {1}, raised by {2}% to {3} for players who missed it."
+msgstr "{0}: {1}, aumentato del {2}% a {3} per chi non l'ha raggiunto."
+
+msgid "Each goal is judged on its own and only the goals that were missed are raised: a player who missed every goal carries every penalty."
+msgstr "Ogni obiettivo è valutato a sé e vengono aumentati solo quelli mancati: chi li ha mancati tutti riceve tutte le penalità."
+
+msgid "chests"
+msgstr "forzieri"
+
+msgid "The goals every player has to reach in the weekly chest cycle, and the penalty for missing them."
+msgstr "Gli obiettivi che ogni giocatore deve raggiungere nel ciclo settimanale dei forzieri e la penalità se li manca."
+
+msgid "The Epic Monster Chest Goal counts chests, not points: every chest of a standard chest marked as monster counts as one. 0 means no goal."
+msgstr "L'obiettivo forzieri di mostri epici conta forzieri, non punti: ogni forziere di un forziere standard segnato come mostro vale uno. 0 significa nessun obiettivo."
+
+msgid "Goal penalty"
+msgstr "Penalità obiettivo"
+
+msgid "Automatic goal penalty on"
+msgstr "Penalità obiettivo automatica attiva"
+
+msgid "A player who misses a goal in a cycle gets that goal raised by its percentage in the next cycle (rounded up)."
+msgstr "Chi manca un obiettivo in un ciclo ha quell'obiettivo aumentato della sua percentuale nel ciclo successivo (arrotondato per eccesso)."
+
+msgid "This goal is 0, so nobody can miss it."
+msgstr "Questo obiettivo è 0, quindi nessuno può mancarlo."
+
+msgid "0% leaves a goal without penalty. Each goal is judged on its own and the penalties add up: a player who missed all three goals carries all three raised goals."
+msgstr "0% lascia un obiettivo senza penalità. Ogni obiettivo è valutato a sé e le penalità si sommano: chi manca tutti e tre gli obiettivi riceve tutti e tre gli obiettivi aumentati."
+
+msgid "Releases, manual penalties and the list of who carries a raised goal are on the Goal Penalties page."
+msgstr "Esenzioni, penalità manuali e l'elenco di chi ha un obiettivo aumentato sono nella pagina Penalità obiettivo."
+
+msgid "Save Goal Penalty"
+msgstr "Salva penalità obiettivo"
+
+msgid "Epic Monster Chest Goal: how many epic monster chests each player must collect in the cycle (0 = no goal). Edited in Chests > Goals."
+msgstr "Obiettivo forzieri di mostri epici: quanti forzieri di mostri epici ogni giocatore deve raccogliere nel ciclo (0 = nessun obiettivo). Si modifica in Forzieri > Obiettivi."
+
+msgid "Epic Monster Chest Goal per guard level, as JSON ({\"1\": 5, ..., \"9\": 20}). A level left out uses minimum_monster_chests. Edited in Chests > Goals."
+msgstr "Obiettivo forzieri di mostri epici per livello delle guardie, in JSON ({\"1\": 5, ..., \"9\": 20}). Un livello assente usa minimum_monster_chests. Si modifica in Forzieri > Obiettivi."
+
+msgid "Goal penalty on the Epic Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "Penalità sull'obiettivo forzieri epici, in percentuale (0 = nessuna penalità). Si modifica in Forzieri > Obiettivi."
+
+msgid "Goal penalty on the Epic Monster Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "Penalità sull'obiettivo forzieri di mostri epici, in percentuale (0 = nessuna penalità). Si modifica in Forzieri > Obiettivi."
+
+msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
+msgstr "Penalità sull'obiettivo punti forzieri, in percentuale (0 = nessuna penalità). Chi manca un obiettivo lo ha aumentato della sua percentuale nel ciclo successivo. Si modifica in Forzieri > Obiettivi."

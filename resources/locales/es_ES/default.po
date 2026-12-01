@@ -7801,3 +7801,93 @@ msgstr "Ciclo del {0}"
 
 msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
 msgstr "Un jugador puede tener varias penalizaciones manuales en el mismo ciclo: se suman, y el jugador ve todos los motivos."
+
+msgid "Goal penalty saved."
+msgstr "Penalización de meta guardada."
+
+msgid "Epic Monster Chest Goal"
+msgstr "Meta de cofres de monstruos épicos"
+
+msgid "The penalty percentages must be numbers between 0 and 1000."
+msgstr "Los porcentajes de penalización deben ser números entre 0 y 1000."
+
+msgid "All three goals"
+msgstr "Las tres metas"
+
+msgid "{0} epic monster chests"
+msgstr "{0} cofres de monstruos épicos"
+
+msgid "Epic Monster Chest Goal: {0} chests"
+msgstr "Meta de cofres de monstruos épicos: {0} cofres"
+
+msgid "Players who missed a goal in the previous cycle have that goal raised by its percentage in this cycle (rounded up). Each missed goal adds its own penalty."
+msgstr "Quien no alcanzó una meta en el ciclo anterior tiene esa meta aumentada por su porcentaje en este ciclo (redondeada hacia arriba). Cada meta no alcanzada suma su propia penalización."
+
+msgid "Goal penalty: {0}"
+msgstr "Penalización de meta: {0}"
+
+msgid "Epic Score"
+msgstr "Puntuación Épica"
+
+msgid "Cycles, chest retention and how scores are coloured."
+msgstr "Ciclos, retención de cofres y colores de las puntuaciones."
+
+msgid "The chest goals and the goal penalty are set on their own page."
+msgstr "Las metas de cofres y la penalización de meta se configuran en su propia página."
+
+msgid "Goal settings"
+msgstr "Configuración de metas"
+
+msgid "Turn it on, with a percentage above 0 for at least one goal, in the goal settings."
+msgstr "Actívala, con un porcentaje mayor que 0 en al menos una meta, en la configuración de metas."
+
+msgid "{0}: {1}, raised by {2}% to {3} for players who missed it."
+msgstr "{0}: {1}, aumentada un {2}% a {3} para quien no la alcanzó."
+
+msgid "Each goal is judged on its own and only the goals that were missed are raised: a player who missed every goal carries every penalty."
+msgstr "Cada meta se evalúa por separado y solo se aumentan las metas no alcanzadas: quien no alcanzó ninguna meta recibe todas las penalizaciones."
+
+msgid "chests"
+msgstr "cofres"
+
+msgid "The goals every player has to reach in the weekly chest cycle, and the penalty for missing them."
+msgstr "Las metas que cada jugador debe alcanzar en el ciclo semanal de cofres y la penalización por no alcanzarlas."
+
+msgid "The Epic Monster Chest Goal counts chests, not points: every chest of a standard chest marked as monster counts as one. 0 means no goal."
+msgstr "La meta de cofres de monstruos épicos cuenta cofres, no puntos: cada cofre de un cofre estándar marcado como monstruo cuenta uno. 0 significa sin meta."
+
+msgid "Goal penalty"
+msgstr "Penalización de meta"
+
+msgid "Automatic goal penalty on"
+msgstr "Penalización automática de meta activa"
+
+msgid "A player who misses a goal in a cycle gets that goal raised by its percentage in the next cycle (rounded up)."
+msgstr "Quien no alcance una meta en un ciclo tiene esa meta aumentada por su porcentaje en el ciclo siguiente (redondeada hacia arriba)."
+
+msgid "This goal is 0, so nobody can miss it."
+msgstr "Esta meta es 0, así que nadie puede dejar de alcanzarla."
+
+msgid "0% leaves a goal without penalty. Each goal is judged on its own and the penalties add up: a player who missed all three goals carries all three raised goals."
+msgstr "0% deja la meta sin penalización. Cada meta se evalúa por separado y las penalizaciones se suman: quien no alcance las tres metas recibe las tres metas aumentadas."
+
+msgid "Releases, manual penalties and the list of who carries a raised goal are on the Goal Penalties page."
+msgstr "Las liberaciones, las penalizaciones manuales y la lista de quién tiene una meta aumentada están en la página Penalizaciones de meta."
+
+msgid "Save Goal Penalty"
+msgstr "Guardar penalización de meta"
+
+msgid "Epic Monster Chest Goal: how many epic monster chests each player must collect in the cycle (0 = no goal). Edited in Chests > Goals."
+msgstr "Meta de cofres de monstruos épicos: cuántos cofres de monstruos épicos debe recoger cada jugador en el ciclo (0 = sin meta). Se edita en Cofres > Objetivos."
+
+msgid "Epic Monster Chest Goal per guard level, as JSON ({\"1\": 5, ..., \"9\": 20}). A level left out uses minimum_monster_chests. Edited in Chests > Goals."
+msgstr "Meta de cofres de monstruos épicos por nivel de guardias, en JSON ({\"1\": 5, ..., \"9\": 20}). Un nivel ausente usa minimum_monster_chests. Se edita en Cofres > Objetivos."
+
+msgid "Goal penalty on the Epic Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "Penalización en la meta de cofres épicos, en porcentaje (0 = sin penalización). Se edita en Cofres > Objetivos."
+
+msgid "Goal penalty on the Epic Monster Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "Penalización en la meta de cofres de monstruos épicos, en porcentaje (0 = sin penalización). Se edita en Cofres > Objetivos."
+
+msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
+msgstr "Penalización en la meta de puntos de cofres, en porcentaje (0 = sin penalización). Quien no alcance una meta la tiene aumentada por su porcentaje en el ciclo siguiente. Se edita en Cofres > Objetivos."

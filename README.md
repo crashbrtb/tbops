@@ -32,8 +32,9 @@ Built with CakePHP 5 · PHP 8.1+ · MySQL/MariaDB · available in 10 languages.
 - **Chest catalogue** with the points each chest is worth; chest types the game
   adds are detected and queued for review.
 - **Goals by guard level** (G1–G9) or one goal for everyone, for total and epic
-  chest points.
-- **Goal penalty**: a player who misses the goal has it raised in the next cycle,
+  chest points and for the number of epic monster chests.
+- **Goal penalty**: one percentage per goal, adding up; a player who misses a goal
+  has it raised in the next cycle,
   automatically or by an officer with a stated reason, and can be released from it.
 - **Cycle summaries** archived automatically, so history survives after old
   chests are purged.

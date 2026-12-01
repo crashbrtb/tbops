@@ -7801,3 +7801,93 @@ msgstr "{0} döngüsü"
 
 msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
 msgstr "Bir oyuncunun aynı döngüde birden çok manuel cezası olabilir: toplanırlar ve oyuncu her nedeni görür."
+
+msgid "Goal penalty saved."
+msgstr "Hedef cezası kaydedildi."
+
+msgid "Epic Monster Chest Goal"
+msgstr "Epik canavar sandığı hedefi"
+
+msgid "The penalty percentages must be numbers between 0 and 1000."
+msgstr "Ceza yüzdeleri 0 ile 1000 arasında sayı olmalıdır."
+
+msgid "All three goals"
+msgstr "Üç hedefin tümü"
+
+msgid "{0} epic monster chests"
+msgstr "{0} epik canavar sandığı"
+
+msgid "Epic Monster Chest Goal: {0} chests"
+msgstr "Epik canavar sandığı hedefi: {0} sandık"
+
+msgid "Players who missed a goal in the previous cycle have that goal raised by its percentage in this cycle (rounded up). Each missed goal adds its own penalty."
+msgstr "Önceki döngüde bir hedefi tutturamayan oyuncuların bu döngüde o hedefi kendi yüzdesi kadar artırılır (yukarı yuvarlanır). Tutturulamayan her hedef kendi cezasını ekler."
+
+msgid "Goal penalty: {0}"
+msgstr "Hedef cezası: {0}"
+
+msgid "Epic Score"
+msgstr "Epik Puan"
+
+msgid "Cycles, chest retention and how scores are coloured."
+msgstr "Döngüler, sandık saklama süresi ve puan renkleri."
+
+msgid "The chest goals and the goal penalty are set on their own page."
+msgstr "Sandık hedefleri ve hedef cezası kendi sayfalarında ayarlanır."
+
+msgid "Goal settings"
+msgstr "Hedef ayarları"
+
+msgid "Turn it on, with a percentage above 0 for at least one goal, in the goal settings."
+msgstr "Hedef ayarlarından, en az bir hedef için 0'dan büyük bir yüzdeyle açın."
+
+msgid "{0}: {1}, raised by {2}% to {3} for players who missed it."
+msgstr "{0}: {1}, tutturamayanlar için %{2} artırılarak {3} olur."
+
+msgid "Each goal is judged on its own and only the goals that were missed are raised: a player who missed every goal carries every penalty."
+msgstr "Her hedef ayrı değerlendirilir ve yalnızca tutturulamayan hedefler artırılır: hiçbir hedefi tutturamayan oyuncu tüm cezaları alır."
+
+msgid "chests"
+msgstr "sandık"
+
+msgid "The goals every player has to reach in the weekly chest cycle, and the penalty for missing them."
+msgstr "Her oyuncunun haftalık sandık döngüsünde ulaşması gereken hedefler ve tutturamamanın cezası."
+
+msgid "The Epic Monster Chest Goal counts chests, not points: every chest of a standard chest marked as monster counts as one. 0 means no goal."
+msgstr "Epik canavar sandığı hedefi puan değil sandık sayar: canavar olarak işaretli standart sandıkların her biri bir sayılır. 0 hedef yok demektir."
+
+msgid "Goal penalty"
+msgstr "Hedef cezası"
+
+msgid "Automatic goal penalty on"
+msgstr "Otomatik hedef cezası açık"
+
+msgid "A player who misses a goal in a cycle gets that goal raised by its percentage in the next cycle (rounded up)."
+msgstr "Bir döngüde hedefi tutturamayan oyuncunun o hedefi sonraki döngüde kendi yüzdesi kadar artırılır (yukarı yuvarlanır)."
+
+msgid "This goal is 0, so nobody can miss it."
+msgstr "Bu hedef 0, bu yüzden kimse onu kaçıramaz."
+
+msgid "0% leaves a goal without penalty. Each goal is judged on its own and the penalties add up: a player who missed all three goals carries all three raised goals."
+msgstr "%0 o hedefi cezasız bırakır. Her hedef ayrı değerlendirilir ve cezalar toplanır: üç hedefi de tutturamayan oyuncu üç artırılmış hedefi birden alır."
+
+msgid "Releases, manual penalties and the list of who carries a raised goal are on the Goal Penalties page."
+msgstr "Muafiyetler, manuel cezalar ve hedefi artırılanların listesi Hedef cezaları sayfasındadır."
+
+msgid "Save Goal Penalty"
+msgstr "Hedef cezasını kaydet"
+
+msgid "Epic Monster Chest Goal: how many epic monster chests each player must collect in the cycle (0 = no goal). Edited in Chests > Goals."
+msgstr "Epik canavar sandığı hedefi: her oyuncunun döngüde toplaması gereken epik canavar sandığı sayısı (0 = hedef yok). Sandıklar > Hedefler'de düzenlenir."
+
+msgid "Epic Monster Chest Goal per guard level, as JSON ({\"1\": 5, ..., \"9\": 20}). A level left out uses minimum_monster_chests. Edited in Chests > Goals."
+msgstr "Muhafız seviyesine göre epik canavar sandığı hedefi, JSON olarak ({\"1\": 5, ..., \"9\": 20}). Eksik seviye minimum_monster_chests kullanır. Sandıklar > Hedefler'de düzenlenir."
+
+msgid "Goal penalty on the Epic Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "Epik sandık hedefi cezası, yüzde olarak (0 = ceza yok). Sandıklar > Hedefler'de düzenlenir."
+
+msgid "Goal penalty on the Epic Monster Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "Epik canavar sandığı hedefi cezası, yüzde olarak (0 = ceza yok). Sandıklar > Hedefler'de düzenlenir."
+
+msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
+msgstr "Sandık puanı hedefi cezası, yüzde olarak (0 = ceza yok). Bir hedefi tutturamayan oyuncunun hedefi sonraki döngüde bu yüzde kadar artırılır. Sandıklar > Hedefler'de düzenlenir."
