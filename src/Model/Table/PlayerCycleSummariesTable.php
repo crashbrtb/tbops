@@ -182,11 +182,14 @@ class PlayerCycleSummariesTable extends Table
                 'total_chests' => $data['total_chests'],
                 'total_score' => $data['total_score'],
                 'epic_crypt_score' => $data['epic_crypt_score'],
+                'monster_chests' => $data['monster_chests'],
                 'guard_level' => $goals->guardLevel($playerName),
                 'chest_goal' => $baseGoals[ChestGoalService::TARGET_TOTAL],
                 'epic_goal' => $baseGoals[ChestGoalService::TARGET_EPIC],
+                'monster_goal' => $baseGoals[ChestGoalService::TARGET_MONSTER],
                 'penalty_goal' => $raised[GoalPenaltyService::TARGET_TOTAL] ?? null,
                 'penalty_epic_goal' => $raised[GoalPenaltyService::TARGET_EPIC] ?? null,
+                'penalty_monster_goal' => $raised[GoalPenaltyService::TARGET_MONSTER] ?? null,
                 'penalty_target' => GoalPenaltyService::targetLabel($raised),
                 'penalty_reason' => $penalties[$playerName]['automatic_reason'] ?? null,
                 'goal_achieved' => $goalAchieved,
@@ -207,12 +210,13 @@ class PlayerCycleSummariesTable extends Table
     /**
      * Chest totals and scores per player for a date range, read from collected_chests.
      *
-     * The epic crypt score adds up chests whose source contains "epic", the
-     * same rule the score page uses.
+     * The epic crypt score adds up chests whose source contains "epic", and
+     * the monster chests count chests whose standard chest is an epic monster
+     * one: the same rules the score page uses.
      *
      * @param \Cake\I18n\FrozenTime $cycleStart Start of the period.
      * @param \Cake\I18n\FrozenTime $cycleEnd End of the period.
-     * @return array<string, array{total_chests: int, total_score: int, epic_crypt_score: int}>
+     * @return array<string, array{total_chests: int, total_score: int, epic_crypt_score: int, monster_chests: int}>
      */
     public function scoresForDateRange(FrozenTime $cycleStart, FrozenTime $cycleEnd): array
     {
@@ -229,7 +233,7 @@ class PlayerCycleSummariesTable extends Table
             ->toArray();
 
         $chestScoresResult = $standardChestsTable->find()
-            ->select(['source', 'score'])
+            ->select(['source', 'score', 'monster'])
             ->toArray();
 
         $chestScores = [];
@@ -249,6 +253,7 @@ class PlayerCycleSummariesTable extends Table
                     'total_chests' => 0,
                     'total_score' => 0,
                     'epic_crypt_score' => 0,
+                    'monster_chests' => 0,
                 ];
             }
 
@@ -261,6 +266,9 @@ class PlayerCycleSummariesTable extends Table
 
                 if (stripos($sourceName, 'epic') !== false) {
                     $playerSummaries[$playerName]['epic_crypt_score'] += $scoreForThisGroup;
+                }
+                if (!empty($chestScores[$sourceName]->monster)) {
+                    $playerSummaries[$playerName]['monster_chests'] += $chestCount;
                 }
             }
         }

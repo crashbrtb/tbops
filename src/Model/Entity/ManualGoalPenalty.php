@@ -12,7 +12,7 @@ use Cake\ORM\Entity;
  * @property int $id
  * @property string $player_name
  * @property \Cake\I18n\FrozenDate $cycle_start_date
- * @property string $target Which goal is raised: total, epic or both
+ * @property string $target Which goal is raised: total, epic, monster, both (total + epic) or all
  * @property string|float $percent How much the goal grows, in percent
  * @property string $reason
  * @property int|null $user_id Administrator who added the penalty

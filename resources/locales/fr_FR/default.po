@@ -7801,3 +7801,93 @@ msgstr "Cycle du {0}"
 
 msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
 msgstr "Un joueur peut avoir plusieurs pénalités manuelles dans le même cycle : elles s'additionnent, et le joueur voit chaque motif."
+
+msgid "Goal penalty saved."
+msgstr "Pénalité d'objectif enregistrée."
+
+msgid "Epic Monster Chest Goal"
+msgstr "Objectif de coffres de monstres épiques"
+
+msgid "The penalty percentages must be numbers between 0 and 1000."
+msgstr "Les pourcentages de pénalité doivent être des nombres entre 0 et 1000."
+
+msgid "All three goals"
+msgstr "Les trois objectifs"
+
+msgid "{0} epic monster chests"
+msgstr "{0} coffres de monstres épiques"
+
+msgid "Epic Monster Chest Goal: {0} chests"
+msgstr "Objectif de coffres de monstres épiques : {0} coffres"
+
+msgid "Players who missed a goal in the previous cycle have that goal raised by its percentage in this cycle (rounded up). Each missed goal adds its own penalty."
+msgstr "Les joueurs qui ont manqué un objectif au cycle précédent voient cet objectif augmenté de son pourcentage dans ce cycle (arrondi au supérieur). Chaque objectif manqué ajoute sa propre pénalité."
+
+msgid "Goal penalty: {0}"
+msgstr "Pénalité d'objectif : {0}"
+
+msgid "Epic Score"
+msgstr "Score épique"
+
+msgid "Cycles, chest retention and how scores are coloured."
+msgstr "Cycles, conservation des coffres et couleurs des scores."
+
+msgid "The chest goals and the goal penalty are set on their own page."
+msgstr "Les objectifs de coffres et la pénalité d'objectif se règlent sur leur propre page."
+
+msgid "Goal settings"
+msgstr "Réglages des objectifs"
+
+msgid "Turn it on, with a percentage above 0 for at least one goal, in the goal settings."
+msgstr "Activez-la, avec un pourcentage supérieur à 0 pour au moins un objectif, dans les réglages des objectifs."
+
+msgid "{0}: {1}, raised by {2}% to {3} for players who missed it."
+msgstr "{0} : {1}, augmenté de {2} % à {3} pour les joueurs qui l'ont manqué."
+
+msgid "Each goal is judged on its own and only the goals that were missed are raised: a player who missed every goal carries every penalty."
+msgstr "Chaque objectif est jugé séparément et seuls les objectifs manqués sont augmentés : un joueur qui les a tous manqués reçoit toutes les pénalités."
+
+msgid "chests"
+msgstr "coffres"
+
+msgid "The goals every player has to reach in the weekly chest cycle, and the penalty for missing them."
+msgstr "Les objectifs que chaque joueur doit atteindre dans le cycle hebdomadaire de coffres, et la pénalité en cas d'échec."
+
+msgid "The Epic Monster Chest Goal counts chests, not points: every chest of a standard chest marked as monster counts as one. 0 means no goal."
+msgstr "L'objectif de coffres de monstres épiques compte des coffres, pas des points : chaque coffre d'un coffre standard marqué monstre compte pour un. 0 signifie aucun objectif."
+
+msgid "Goal penalty"
+msgstr "Pénalité d'objectif"
+
+msgid "Automatic goal penalty on"
+msgstr "Pénalité d'objectif automatique activée"
+
+msgid "A player who misses a goal in a cycle gets that goal raised by its percentage in the next cycle (rounded up)."
+msgstr "Un joueur qui manque un objectif dans un cycle voit cet objectif augmenté de son pourcentage au cycle suivant (arrondi au supérieur)."
+
+msgid "This goal is 0, so nobody can miss it."
+msgstr "Cet objectif vaut 0, personne ne peut donc le manquer."
+
+msgid "0% leaves a goal without penalty. Each goal is judged on its own and the penalties add up: a player who missed all three goals carries all three raised goals."
+msgstr "0 % laisse un objectif sans pénalité. Chaque objectif est jugé séparément et les pénalités s'additionnent : un joueur qui manque les trois objectifs reçoit les trois objectifs augmentés."
+
+msgid "Releases, manual penalties and the list of who carries a raised goal are on the Goal Penalties page."
+msgstr "Les dispenses, les pénalités manuelles et la liste des joueurs avec un objectif augmenté se trouvent sur la page Pénalités d'objectif."
+
+msgid "Save Goal Penalty"
+msgstr "Enregistrer la pénalité d'objectif"
+
+msgid "Epic Monster Chest Goal: how many epic monster chests each player must collect in the cycle (0 = no goal). Edited in Chests > Goals."
+msgstr "Objectif de coffres de monstres épiques : combien de coffres de monstres épiques chaque joueur doit collecter dans le cycle (0 = aucun objectif). Modifié dans Coffres > Objectifs."
+
+msgid "Epic Monster Chest Goal per guard level, as JSON ({\"1\": 5, ..., \"9\": 20}). A level left out uses minimum_monster_chests. Edited in Chests > Goals."
+msgstr "Objectif de coffres de monstres épiques par niveau de gardes, en JSON ({\"1\": 5, ..., \"9\": 20}). Un niveau absent utilise minimum_monster_chests. Modifié dans Coffres > Objectifs."
+
+msgid "Goal penalty on the Epic Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "Pénalité sur l'objectif de coffres épiques, en pourcentage (0 = pas de pénalité). Modifié dans Coffres > Objectifs."
+
+msgid "Goal penalty on the Epic Monster Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "Pénalité sur l'objectif de coffres de monstres épiques, en pourcentage (0 = pas de pénalité). Modifié dans Coffres > Objectifs."
+
+msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
+msgstr "Pénalité sur l'objectif de points de coffres, en pourcentage (0 = pas de pénalité). Un joueur qui manque un objectif le voit augmenté de son pourcentage au cycle suivant. Modifié dans Coffres > Objectifs."

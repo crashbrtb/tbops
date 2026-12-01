@@ -244,6 +244,7 @@ $scoreColor = function ($scoreValue, $targetValue) use ($transitionStart, $start
                                         <th><?= __('Total Chests') ?></th>
                                         <th><?= __('Total Score') ?></th>
                                         <th><?= __('Epic Crypt Score') ?></th>
+                                        <th><?= __('Monster Chests') ?></th>
                                         <th><?= __('Goal Achieved') ?></th>
                                         <th><?= __('Fine Status') ?></th> 
                                         <?php if ($isAdmin): ?>
@@ -258,12 +259,18 @@ $scoreColor = function ($scoreValue, $targetValue) use ($transitionStart, $start
                                     $scoreCellColor = $scoreColor($score, $summary->goalFor('total', (int)$minimumChestScore));
                                     $epicScore = $summary->epic_crypt_score ?? 0;
                                     $epicCellColor = $scoreColor($epicScore, $summary->goalFor('epic', (int)$minimumEpicChestScore));
+                                    // Rows summarized before the monster goal existed have no goal for it
+                                    $monsterGoal = $summary->goalFor('monster', 0);
+                                    $monsterCellColor = $monsterGoal > 0 ? $scoreColor((int)$summary->monster_chests, $monsterGoal) : null;
                                     $raisedParts = [];
                                     if ($summary->penalty_goal !== null) {
                                         $raisedParts[] = __('{0} chest points', $this->Number->format($summary->penalty_goal));
                                     }
                                     if ($summary->penalty_epic_goal !== null) {
                                         $raisedParts[] = __('{0} Epic chest points', $this->Number->format($summary->penalty_epic_goal));
+                                    }
+                                    if ($summary->penalty_monster_goal !== null) {
+                                        $raisedParts[] = __('{0} epic monster chests', $this->Number->format($summary->penalty_monster_goal));
                                     }
                                     $penaltyTitle = $raisedParts ? __('Raised goal in this cycle: {0}', implode(' + ', $raisedParts)) : null;
                                     $penaltyReasons = array_filter([
@@ -295,6 +302,9 @@ $scoreColor = function ($scoreValue, $targetValue) use ($transitionStart, $start
                                         </td>
                                         <td style="color: <?= h($epicCellColor) ?>; font-weight: 700;">
                                             <?= $this->Number->format($summary->epic_crypt_score ?? 0) ?>
+                                        </td>
+                                        <td<?= $monsterCellColor !== null ? ' style="color: ' . h($monsterCellColor) . '; font-weight: 700;" title="' . h(__('Epic Monster Chest Goal: {0} chests', $this->Number->format($monsterGoal))) . '"' : '' ?>>
+                                            <?= $this->Number->format($summary->monster_chests ?? 0) ?><?php if ($monsterGoal > 0): ?><small class="text-muted"> / <?= $this->Number->format($monsterGoal) ?></small><?php endif; ?>
                                         </td>
                                         <td>
                                             <?= $summary->goal_achieved ? '<span class="badge badge-success">'.__('Yes').'</span>' : '<span class="badge badge-danger">'.__('No').'</span>' ?>

@@ -37,26 +37,19 @@ class ChestFineService
     }
 
     /**
-     * The goals a chest fine can raise: total, epic or both, among those that
-     * are not 0 in the configs.
+     * The goals a chest fine can raise, among those that are not 0 in the
+     * configs, and their combinations.
      *
      * @return array<string, string>
      */
     public function targetOptions(): array
     {
         $goals = $this->penalties->goals();
-        $options = [];
-        if ($goals->hasGoal(GoalPenaltyService::TARGET_TOTAL)) {
-            $options[GoalPenaltyService::TARGET_TOTAL] = __('Chest Score Goal');
-        }
-        if ($goals->hasGoal(GoalPenaltyService::TARGET_EPIC)) {
-            $options[GoalPenaltyService::TARGET_EPIC] = __('Epic Chest Goal');
-        }
-        if (count($options) === 2) {
-            $options[GoalPenaltyService::TARGET_BOTH] = __('Both goals');
-        }
 
-        return $options;
+        return GoalPenaltyService::targetOptions(array_values(array_filter(
+            array_keys(GoalPenaltyService::SUMMARY_COLUMNS),
+            fn (string $target): bool => $goals->hasGoal($target)
+        )));
     }
 
     /**

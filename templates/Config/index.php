@@ -3,13 +3,9 @@
  * @var \App\View\AppView $this
  * @var array<string, list<\App\Model\Entity\Config>> $sections Section => parameters
  * @var string $section The section open on arrival
- * @var array{mode: string, global: array<string, int>, by_guard: array<string, array<int, int>>} $goalSettings
- * @var array<int, array<string, int>> $guardGoalTable Guard level => target => goal, as resolved now
- * @var list<int> $guardLevels Guard levels that can carry a goal of their own
  */
 
 use App\Model\Table\ConfigTable;
-use App\Service\ChestGoalService;
 
 $this->assign('title', __('System Configurations'));
 $this->Breadcrumbs->add([
@@ -31,14 +27,8 @@ $sectionInfo = [
     ConfigTable::SECTION_CHESTS => [
         'label' => __('Chest settings'),
         'icon' => 'fa-box-open',
-        'hint' => __('Cycles, chest goals, the goal penalty and how scores are coloured.'),
+        'hint' => __('Cycles, chest retention and how scores are coloured.'),
     ],
-];
-
-$byGuard = $goalSettings['mode'] === ChestGoalService::MODE_GUARD;
-$targets = [
-    ChestGoalService::TARGET_TOTAL => __('Chest Score Goal'),
-    ChestGoalService::TARGET_EPIC => __('Epic Chest Goal'),
 ];
 
 $configTable = function (array $rows): string {
@@ -171,106 +161,14 @@ $configTable = function (array $rows): string {
 
                         <?php if ($key === ConfigTable::SECTION_CHESTS): ?>
                             <div class="px-3 pb-3">
-                                <div class="card card-outline card-info mb-0">
-                                    <div class="card-header">
-                                        <h3 class="card-title font-weight-bold">
-                                            <i class="fas fa-bullseye text-info mr-2"></i><?= __('Chest goals') ?>
-                                        </h3>
-                                    </div>
-                                    <?= $this->Form->create(null, ['url' => ['action' => 'chestGoals'], 'id' => 'chest-goals-form']) ?>
-                                    <div class="card-body">
-                                        <div class="form-group">
-                                            <label class="font-weight-bold d-block"><?= __('How goals are set') ?></label>
-                                            <div class="custom-control custom-radio">
-                                                <input type="radio" class="custom-control-input" id="goal-mode-global" name="mode"
-                                                       value="<?= h(ChestGoalService::MODE_GLOBAL) ?>"<?= $byGuard ? '' : ' checked' ?>>
-                                                <label class="custom-control-label font-weight-normal" for="goal-mode-global">
-                                                    <?= __('Global goal: the same goal for every player') ?>
-                                                </label>
-                                            </div>
-                                            <div class="custom-control custom-radio">
-                                                <input type="radio" class="custom-control-input" id="goal-mode-guard" name="mode"
-                                                       value="<?= h(ChestGoalService::MODE_GUARD) ?>"<?= $byGuard ? ' checked' : '' ?>>
-                                                <label class="custom-control-label font-weight-normal" for="goal-mode-guard">
-                                                    <?= __('Individual goal by guard level: each player gets the goal of their guards (G1 to G9) from the member profile') ?>
-                                                </label>
-                                            </div>
-                                        </div>
-
-                                        <div class="row">
-                                            <?php foreach ($targets as $target => $label): ?>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="global-<?= h($target) ?>" class="font-weight-bold">
-                                                            <?= __('Global {0}', $label) ?>
-                                                        </label>
-                                                        <input type="number" min="0" step="1" required class="form-control"
-                                                               id="global-<?= h($target) ?>"
-                                                               name="global[<?= h($target) ?>]"
-                                                               value="<?= h((string)$goalSettings['global'][$target]) ?>">
-                                                    </div>
-                                                </div>
-                                            <?php endforeach; ?>
-                                        </div>
-                                        <p class="small text-muted js-guard-only">
-                                            <?= __('With goals by guard level, the global goal is used for any level left blank below.') ?>
-                                        </p>
-
-                                        <div class="table-responsive js-guard-table<?= $byGuard ? '' : ' text-muted' ?>">
-                                            <table class="table table-sm table-bordered mb-1">
-                                                <thead>
-                                                    <tr>
-                                                        <th style="width: 6rem;"><?= __('Guards') ?></th>
-                                                        <?php foreach ($targets as $label): ?>
-                                                            <th><?= h($label) ?></th>
-                                                        <?php endforeach; ?>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <?php foreach ($guardLevels as $level): ?>
-                                                        <tr>
-                                                            <td class="align-middle font-weight-bold"><?= \App\Service\EventGoal::levelLabel((int)$level) ?></td>
-                                                            <?php foreach ($targets as $target => $label): ?>
-                                                                <td>
-                                                                    <input type="number" min="0" step="1"
-                                                                           class="form-control form-control-sm js-guard-input"
-                                                                           name="by_guard[<?= h($target) ?>][<?= $level ?>]"
-                                                                           aria-label="<?= h(\App\Service\EventGoal::levelLabel((int)$level) . ' — ' . $label) ?>"
-                                                                           placeholder="<?= h(__('Global ({0})', $this->Number->format($goalSettings['global'][$target]))) ?>"
-                                                                           value="<?= isset($goalSettings['by_guard'][$target][$level]) ? h((string)$goalSettings['by_guard'][$target][$level]) : '' ?>"
-                                                                           <?= $byGuard ? '' : 'readonly' ?>>
-                                                                </td>
-                                                            <?php endforeach; ?>
-                                                        </tr>
-                                                    <?php endforeach; ?>
-                                                    <tr class="table-active">
-                                                        <td class="align-middle font-weight-bold" title="<?= h(__('Guard level not identified')) ?>">G0</td>
-                                                        <?php foreach ($targets as $target => $label): ?>
-                                                            <td class="align-middle small">
-                                                                <?php if ($byGuard): ?>
-                                                                    <?= __('Highest goal: {0}', $this->Number->format($guardGoalTable[0][$target] ?? 0)) ?>
-                                                                <?php else: ?>
-                                                                    <?= __('Highest goal') ?>
-                                                                <?php endif; ?>
-                                                            </td>
-                                                        <?php endforeach; ?>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                        <p class="small text-muted mb-0">
-                                            <i class="fas fa-info-circle mr-1"></i>
-                                            <?= __('G0 means the guard level was never identified. Those players, and players with no member profile, get the highest goal of the table.') ?>
-                                            <?= __('Each closed cycle keeps the goal the player had in it, so changing a level later does not rewrite history. The goal penalty raises the player\'s own goal.') ?>
-                                        </p>
-                                    </div>
-                                    <div class="card-footer text-right">
-                                        <?= $this->Form->button(
-                                            '<i class="fas fa-save mr-1"></i> ' . __('Save Chest Goals'),
-                                            ['class' => 'btn btn-primary', 'escapeTitle' => false]
-                                        ) ?>
-                                    </div>
-                                    <?= $this->Form->end() ?>
+                                <div class="alert alert-light border mb-0">
+                                    <i class="fas fa-bullseye text-info mr-1"></i>
+                                    <?= __('The chest goals and the goal penalty are set on their own page.') ?>
+                                    <?= $this->Html->link(
+                                        __('Goal settings'),
+                                        ['action' => 'goals'],
+                                        ['class' => 'alert-link ml-1']
+                                    ) ?>
                                 </div>
                             </div>
                         <?php endif; ?>
@@ -294,26 +192,5 @@ $configTable = function (array $rows): string {
             });
         });
 
-        // The level table only matters with goals by guard level
-        var form = document.getElementById('chest-goals-form');
-        if (!form) {
-            return;
-        }
-        var sync = function () {
-            var byGuard = document.getElementById('goal-mode-guard').checked;
-            form.querySelectorAll('.js-guard-input').forEach(function (input) {
-                input.readOnly = !byGuard;
-            });
-            form.querySelectorAll('.js-guard-table').forEach(function (el) {
-                el.classList.toggle('text-muted', !byGuard);
-            });
-            form.querySelectorAll('.js-guard-only').forEach(function (el) {
-                el.style.display = byGuard ? '' : 'none';
-            });
-        };
-        form.querySelectorAll('input[name="mode"]').forEach(function (radio) {
-            radio.addEventListener('change', sync);
-        });
-        sync();
     })();
 </script>

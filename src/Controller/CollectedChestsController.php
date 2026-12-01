@@ -321,6 +321,9 @@ class CollectedChestsController extends AppController
         // Meta de cada jogador: global ou pelo nível dos guardas, conforme configurado
         $chestGoals = new ChestGoalService();
         $goalsByGuard = $chestGoals->isByGuard();
+        // Meta de baús de monstros épicos: quantidade de baús, não pontos
+        $minimumMonsterChests = $chestGoals->globalGoal(ChestGoalService::TARGET_MONSTER);
+        $hasMonsterGoal = $chestGoals->hasGoal(ChestGoalService::TARGET_MONSTER);
         $guardGoalTable = $goalsByGuard ? $chestGoals->levelTable() : [];
         $playerGoals = [];
         $playerGuardLevels = [];
@@ -370,6 +373,8 @@ class CollectedChestsController extends AppController
             'selectedCycleOffset', 
             'minimumChestScore',
             'minimumEpicChestScore',
+            'minimumMonsterChests',
+            'hasMonsterGoal',
             'lastUpdate',
             'sourcesWithNonZeroScore',
             'chestScores',

@@ -7801,3 +7801,93 @@ msgstr "{0} 주기"
 
 msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
 msgstr "같은 주기에 한 플레이어에게 여러 수동 페널티를 줄 수 있습니다. 합산되며 플레이어에게 모든 사유가 표시됩니다."
+
+msgid "Goal penalty saved."
+msgstr "목표 페널티를 저장했습니다."
+
+msgid "Epic Monster Chest Goal"
+msgstr "에픽 몬스터 상자 목표"
+
+msgid "The penalty percentages must be numbers between 0 and 1000."
+msgstr "페널티 비율은 0에서 1000 사이의 숫자여야 합니다."
+
+msgid "All three goals"
+msgstr "세 목표 모두"
+
+msgid "{0} epic monster chests"
+msgstr "에픽 몬스터 상자 {0}개"
+
+msgid "Epic Monster Chest Goal: {0} chests"
+msgstr "에픽 몬스터 상자 목표: {0}개"
+
+msgid "Players who missed a goal in the previous cycle have that goal raised by its percentage in this cycle (rounded up). Each missed goal adds its own penalty."
+msgstr "이전 주기에 목표를 달성하지 못한 플레이어는 이번 주기에 그 목표가 해당 비율만큼 올라갑니다(올림). 달성하지 못한 목표마다 각자의 페널티가 더해집니다."
+
+msgid "Goal penalty: {0}"
+msgstr "목표 페널티: {0}"
+
+msgid "Epic Score"
+msgstr "에픽 점수"
+
+msgid "Cycles, chest retention and how scores are coloured."
+msgstr "주기, 상자 보관 기간, 점수 색상."
+
+msgid "The chest goals and the goal penalty are set on their own page."
+msgstr "상자 목표와 목표 페널티는 별도 페이지에서 설정합니다."
+
+msgid "Goal settings"
+msgstr "목표 설정"
+
+msgid "Turn it on, with a percentage above 0 for at least one goal, in the goal settings."
+msgstr "목표 설정에서 최소 한 목표에 0보다 큰 비율을 넣고 켜세요."
+
+msgid "{0}: {1}, raised by {2}% to {3} for players who missed it."
+msgstr "{0}: {1}, 달성하지 못한 플레이어는 {2}% 올라 {3}."
+
+msgid "Each goal is judged on its own and only the goals that were missed are raised: a player who missed every goal carries every penalty."
+msgstr "각 목표는 따로 평가되며 달성하지 못한 목표만 올라갑니다. 모든 목표를 놓친 플레이어는 모든 페널티를 받습니다."
+
+msgid "chests"
+msgstr "개"
+
+msgid "The goals every player has to reach in the weekly chest cycle, and the penalty for missing them."
+msgstr "주간 상자 주기에 각 플레이어가 달성해야 하는 목표와 달성하지 못했을 때의 페널티."
+
+msgid "The Epic Monster Chest Goal counts chests, not points: every chest of a standard chest marked as monster counts as one. 0 means no goal."
+msgstr "에픽 몬스터 상자 목표는 점수가 아니라 상자 수를 셉니다. 몬스터로 표시된 표준 상자는 하나당 1로 셉니다. 0은 목표 없음입니다."
+
+msgid "Goal penalty"
+msgstr "목표 페널티"
+
+msgid "Automatic goal penalty on"
+msgstr "자동 목표 페널티 켜기"
+
+msgid "A player who misses a goal in a cycle gets that goal raised by its percentage in the next cycle (rounded up)."
+msgstr "한 주기에 목표를 달성하지 못한 플레이어는 다음 주기에 그 목표가 해당 비율만큼 올라갑니다(올림)."
+
+msgid "This goal is 0, so nobody can miss it."
+msgstr "이 목표는 0이므로 아무도 놓칠 수 없습니다."
+
+msgid "0% leaves a goal without penalty. Each goal is judged on its own and the penalties add up: a player who missed all three goals carries all three raised goals."
+msgstr "0%로 두면 해당 목표에는 페널티가 없습니다. 각 목표는 따로 평가되고 페널티는 합산됩니다. 세 목표를 모두 놓친 플레이어는 세 목표가 모두 올라갑니다."
+
+msgid "Releases, manual penalties and the list of who carries a raised goal are on the Goal Penalties page."
+msgstr "면제, 수동 페널티, 목표가 올라간 플레이어 목록은 목표 페널티 페이지에 있습니다."
+
+msgid "Save Goal Penalty"
+msgstr "목표 페널티 저장"
+
+msgid "Epic Monster Chest Goal: how many epic monster chests each player must collect in the cycle (0 = no goal). Edited in Chests > Goals."
+msgstr "에픽 몬스터 상자 목표: 각 플레이어가 주기 동안 모아야 하는 에픽 몬스터 상자 수(0 = 목표 없음). 상자 > 목표에서 편집합니다."
+
+msgid "Epic Monster Chest Goal per guard level, as JSON ({\"1\": 5, ..., \"9\": 20}). A level left out uses minimum_monster_chests. Edited in Chests > Goals."
+msgstr "경비병 레벨별 에픽 몬스터 상자 목표, JSON 형식({\"1\": 5, ..., \"9\": 20}). 빠진 레벨은 minimum_monster_chests를 사용합니다. 상자 > 목표에서 편집합니다."
+
+msgid "Goal penalty on the Epic Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "에픽 상자 목표의 페널티, 퍼센트(0 = 페널티 없음). 상자 > 목표에서 편집합니다."
+
+msgid "Goal penalty on the Epic Monster Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "에픽 몬스터 상자 목표의 페널티, 퍼센트(0 = 페널티 없음). 상자 > 목표에서 편집합니다."
+
+msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
+msgstr "상자 점수 목표의 페널티, 퍼센트(0 = 페널티 없음). 목표를 달성하지 못한 플레이어는 다음 주기에 그 비율만큼 목표가 올라갑니다. 상자 > 목표에서 편집합니다."

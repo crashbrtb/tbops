@@ -8,6 +8,7 @@ use App\Service\Branding\BrandingImageException;
 use App\Service\BrandingService;
 use App\Service\ChestGoalService;
 use App\Service\DatabaseBackupService;
+use App\Service\GoalPenaltyService;
 use App\Service\Maintenance\BackupException;
 use App\Service\Maintenance\CrontabException;
 use App\Service\MaintenanceScheduleService;
@@ -280,11 +281,26 @@ class ConfigController extends AppController
     }
 
     /**
+     * Parameters edited on the goals page (Chests > Goals) and left out of the
+     * raw list: the chest goals, global or by guard level, and the goal penalty.
+     *
+     * @return list<string>
+     */
+    public static function goalParams(): array
+    {
+        return array_merge(
+            [ChestGoalService::MODE_PARAM, GoalPenaltyService::ENABLED_PARAM],
+            array_values(ChestGoalService::GLOBAL_PARAMS),
+            array_values(ChestGoalService::BY_GUARD_PARAMS),
+            array_values(GoalPenaltyService::PERCENT_PARAMS)
+        );
+    }
+
+    /**
      * All parameters, split into the general, bank and chests sections.
      *
-     * The chests section opens with the goals form: the chest goals, global or
-     * by guard level, are a small table rather than one value each, so their
-     * rows are edited there and left out of the raw list.
+     * The chest goals and the goal penalty have their own page (goals()), so
+     * their rows are left out of the raw list.
      *
      * @return \Cake\Http\Response|null|void Renders view
      */
@@ -292,11 +308,7 @@ class ConfigController extends AppController
     {
         $this->requireAdmin();
 
-        $managed = array_merge(
-            [ChestGoalService::MODE_PARAM],
-            array_values(ChestGoalService::GLOBAL_PARAMS),
-            array_values(ChestGoalService::BY_GUARD_PARAMS)
-        );
+        $managed = self::goalParams();
         $sections = array_fill_keys(ConfigTable::SECTIONS, []);
         foreach ($this->Config->find()->orderBy(['param' => 'ASC'])->all() as $row) {
             if (in_array($row->param, $managed, true)) {
@@ -310,22 +322,61 @@ class ConfigController extends AppController
             $section = ConfigTable::SECTION_GENERAL;
         }
 
-        $chestGoals = new ChestGoalService();
-
         $this->set([
             'sections' => $sections,
             'section' => $section,
+        ]);
+    }
+
+    /**
+     * The chest goals (chest score, epic chests, epic monster chests), global
+     * or by guard level, and the goal penalty of each one.
+     *
+     * @return \Cake\Http\Response|null|void Renders view
+     */
+    public function goals()
+    {
+        $this->requireAdmin();
+
+        $chestGoals = new ChestGoalService();
+        $penalty = new GoalPenaltyService($chestGoals);
+
+        $this->set([
             'goalSettings' => $chestGoals->settings(),
             'guardGoalTable' => $chestGoals->levelTable(),
             // Highest level first: the table reads like a ladder, best guards at the top
             'guardLevels' => array_reverse(ChestGoalService::LEVELS),
+            'penaltySettings' => $penalty->settings(),
         ]);
+    }
+
+    /**
+     * Store the goal penalty: on or off, and the percentage of each goal.
+     *
+     * @return \Cake\Http\Response|null Redirects to the goals page.
+     */
+    public function goalPenalty()
+    {
+        $this->requireAdmin();
+        $this->request->allowMethod(['post', 'put']);
+
+        try {
+            (new GoalPenaltyService())->saveSettings(
+                (string)$this->request->getData('enabled') === '1',
+                (array)$this->request->getData('percents')
+            );
+            $this->Flash->success(__('Goal penalty saved.'));
+        } catch (InvalidArgumentException $e) {
+            $this->Flash->error($e->getMessage());
+        }
+
+        return $this->redirect(['action' => 'goals']);
     }
 
     /**
      * Store the chest goals: global, or by guard level.
      *
-     * @return \Cake\Http\Response|null Redirects to the chests section.
+     * @return \Cake\Http\Response|null Redirects to the goals page.
      */
     public function chestGoals()
     {
@@ -343,7 +394,7 @@ class ConfigController extends AppController
             $this->Flash->error($e->getMessage());
         }
 
-        return $this->redirect(['action' => 'index', '?' => ['section' => ConfigTable::SECTION_CHESTS]]);
+        return $this->redirect(['action' => 'goals']);
     }
 
     /**
@@ -354,6 +405,10 @@ class ConfigController extends AppController
      */
     protected function sectionUrl(string $param): array
     {
+        if (in_array($param, self::goalParams(), true)) {
+            return ['action' => 'goals'];
+        }
+
         return ['action' => 'index', '?' => ['section' => ConfigTable::sectionOf($param)]];
     }
 

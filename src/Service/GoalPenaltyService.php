@@ -9,11 +9,12 @@ use Cake\ORM\Locator\LocatorAwareTrait;
 /**
  * Raised chest goals for players who missed the goal in the previous cycle.
  *
- * The penalty watches the chest score goal (total), the epic chest goal
- * (epic) or both. When it is on, a player whose score in cycle N stayed below
- * a goal they had in cycle N gets, in cycle N+1, that goal's base value
- * increased by the configured percentage. With both goals watched, missing
- * either one is a miss, and only the goal that was missed is raised.
+ * Each of the three goals - chest score (total), epic chest score (epic) and
+ * epic monster chests (monster) - has its own percentage; 0 leaves that goal
+ * out. When the penalty is on, a player who stayed below a goal they had in
+ * cycle N gets, in cycle N+1, that goal's base value increased by that goal's
+ * percentage. The goals are judged one by one and the penalties add up: a
+ * player who missed all three carries all three raised goals.
  *
  * The increase does not stack: a player who keeps missing keeps the same
  * raised goal, and one who reaches it goes back to the base goal in the
@@ -61,7 +62,20 @@ class GoalPenaltyService
 
     public const TARGET_TOTAL = 'total';
     public const TARGET_EPIC = 'epic';
+    public const TARGET_MONSTER = 'monster';
     public const TARGET_BOTH = 'both';
+    public const TARGET_ALL = 'all';
+
+    /**
+     * Config row holding each goal's penalty percentage.
+     */
+    public const PERCENT_PARAMS = [
+        self::TARGET_TOTAL => 'goal_penalty_percent',
+        self::TARGET_EPIC => 'goal_penalty_epic_percent',
+        self::TARGET_MONSTER => 'goal_penalty_monster_percent',
+    ];
+
+    public const ENABLED_PARAM = 'goal_penalty_enabled';
 
     /**
      * Why a player who missed the goal in the previous cycle has the goals they have.
@@ -76,6 +90,7 @@ class GoalPenaltyService
     public const SUMMARY_COLUMNS = [
         self::TARGET_TOTAL => 'penalty_goal',
         self::TARGET_EPIC => 'penalty_epic_goal',
+        self::TARGET_MONSTER => 'penalty_monster_goal',
     ];
 
     /**
@@ -84,6 +99,7 @@ class GoalPenaltyService
     public const BASE_COLUMNS = [
         self::TARGET_TOTAL => 'chest_goal',
         self::TARGET_EPIC => 'epic_goal',
+        self::TARGET_MONSTER => 'monster_goal',
     ];
 
     /**
@@ -124,9 +140,11 @@ class GoalPenaltyService
     /**
      * The penalty settings, read once from the config table.
      *
-     * - `mode`: total, epic or both, as configured;
-     * - `targets`: the goals actually watched, i.e. those of the mode that
-     *   someone can have above 0;
+     * - `percents`: target => increase in percent, as configured (0 = off);
+     * - `percent`: the highest of them, a default for manual penalties;
+     * - `switched_on`: goal_penalty_enabled as stored;
+     * - `targets`: the goals actually watched, i.e. those with a percentage
+     *   above 0 that someone can have above 0;
      * - `base_goals` / `raised_goals`: the global goals, per target. With goals
      *   by guard level (`by_guard`) each player's goals differ; see
      *   ChestGoalService::levelTable();
@@ -134,7 +152,7 @@ class GoalPenaltyService
      *   (switched off, a non-positive percentage, no goal), so callers only
      *   check it.
      *
-     * @return array{enabled: bool, mode: string, targets: list<string>, percent: float, base_goals: array<string, int>, raised_goals: array<string, int>, by_guard: bool, cycle_days: int, reference_day: ?\Cake\I18n\FrozenTime}
+     * @return array{enabled: bool, switched_on: bool, percents: array<string, float>, targets: list<string>, percent: float, base_goals: array<string, int>, raised_goals: array<string, int>, by_guard: bool, cycle_days: int, reference_day: ?\Cake\I18n\FrozenTime}
      */
     public function settings(): array
     {
@@ -143,17 +161,16 @@ class GoalPenaltyService
         }
 
         $configs = $this->fetchTable('Config')->find('list', keyField: 'param', valueField: 'value')
-            ->where(['param IN' => [
-                'goal_penalty_enabled', 'goal_penalty_percent', 'goal_penalty_target',
-                'every_how_many_days', 'reference_day',
-            ]])
+            ->where(['param IN' => array_merge(
+                [self::ENABLED_PARAM, 'every_how_many_days', 'reference_day'],
+                array_values(self::PERCENT_PARAMS)
+            )])
             ->toArray();
 
-        $mode = strtolower(trim((string)($configs['goal_penalty_target'] ?? '')));
-        if (!in_array($mode, [self::TARGET_EPIC, self::TARGET_BOTH], true)) {
-            $mode = self::TARGET_TOTAL;
+        $percents = [];
+        foreach (self::PERCENT_PARAMS as $target => $param) {
+            $percents[$target] = is_numeric($configs[$param] ?? null) ? max(0.0, (float)$configs[$param]) : 0.0;
         }
-        $percent = is_numeric($configs['goal_penalty_percent'] ?? null) ? (float)$configs['goal_penalty_percent'] : 0.0;
         $cycleDays = is_numeric($configs['every_how_many_days'] ?? null) ? (int)$configs['every_how_many_days'] : 0;
         $referenceDay = !empty($configs['reference_day']) ? new FrozenTime($configs['reference_day']) : null;
 
@@ -163,29 +180,65 @@ class GoalPenaltyService
         }
         $targets = [];
         $raisedGoals = [];
-        foreach (self::targetsOf($mode) as $target) {
-            if ($this->goals->hasGoal($target)) {
+        foreach ($percents as $target => $percent) {
+            if ($percent > 0 && $this->goals->hasGoal($target)) {
                 $targets[] = $target;
                 $raisedGoals[$target] = self::raisedGoal($baseGoals[$target], $percent);
             }
         }
 
-        $enabled = (string)($configs['goal_penalty_enabled'] ?? '0') === '1'
-            && $percent > 0
+        $switchedOn = (string)($configs[self::ENABLED_PARAM] ?? '0') === '1';
+        $enabled = $switchedOn
             && $targets !== []
             && $cycleDays > 0;
 
         return $this->settings = [
             'enabled' => $enabled,
-            'mode' => $mode,
+            'switched_on' => $switchedOn,
+            'percents' => $percents,
             'targets' => $targets,
-            'percent' => $percent,
+            'percent' => (float)max($percents),
             'base_goals' => $baseGoals,
             'raised_goals' => $raisedGoals,
             'by_guard' => $this->goals->isByGuard(),
             'cycle_days' => $cycleDays,
             'reference_day' => $referenceDay,
         ];
+    }
+
+    /**
+     * Store the penalty settings: whether it is on, and each goal's percentage.
+     *
+     * @param bool $enabled Whether the automatic penalty is on.
+     * @param array<string, mixed> $percents Target => percentage; blank = 0 (goal not penalized).
+     * @return void
+     * @throws \InvalidArgumentException When a percentage is not a number between 0 and 1000.
+     */
+    public function saveSettings(bool $enabled, array $percents): void
+    {
+        $values = [self::ENABLED_PARAM => $enabled ? '1' : '0'];
+        foreach (self::PERCENT_PARAMS as $target => $param) {
+            $raw = str_replace(',', '.', trim((string)($percents[$target] ?? '')));
+            if ($raw === '') {
+                $raw = '0';
+            }
+            if (!is_numeric($raw) || (float)$raw < 0 || (float)$raw > 1000) {
+                throw new \InvalidArgumentException(__('The penalty percentages must be numbers between 0 and 1000.'));
+            }
+            $values[$param] = (string)round((float)$raw, 2);
+        }
+
+        $config = $this->fetchTable('Config');
+        $config->getConnection()->transactional(function () use ($config, $values): void {
+            foreach ($values as $param => $value) {
+                $row = $config->find()->where(['param' => $param])->first()
+                    ?? $config->newEntity(['param' => $param, 'description' => $param], ['validate' => false]);
+                $row->value = $value;
+                $config->saveOrFail($row);
+            }
+        });
+
+        $this->settings = null;
     }
 
     /**
@@ -196,7 +249,48 @@ class GoalPenaltyService
      */
     public static function targetsOf(string $mode): array
     {
-        return $mode === self::TARGET_BOTH ? [self::TARGET_TOTAL, self::TARGET_EPIC] : [$mode];
+        return match ($mode) {
+            self::TARGET_BOTH => [self::TARGET_TOTAL, self::TARGET_EPIC],
+            self::TARGET_ALL => array_keys(self::SUMMARY_COLUMNS),
+            default => [$mode],
+        };
+    }
+
+    /**
+     * The choices a manual penalty or a chest fine can raise: each goal
+     * someone has, then the combinations of them.
+     *
+     * @param list<string> $targets Goals that can be raised.
+     * @return array<string, string> Target code => label.
+     */
+    public static function targetOptions(array $targets): array
+    {
+        $labels = self::targetCodeLabels();
+        $options = [];
+        foreach ($targets as $target) {
+            $options[$target] = $labels[$target];
+        }
+        if (in_array(self::TARGET_TOTAL, $targets, true) && in_array(self::TARGET_EPIC, $targets, true)) {
+            $options[self::TARGET_BOTH] = $labels[self::TARGET_BOTH];
+        }
+        if (count($targets) === 3) {
+            $options[self::TARGET_ALL] = $labels[self::TARGET_ALL];
+        }
+
+        return $options;
+    }
+
+    /**
+     * The label of every target code a penalty or a fine can store.
+     *
+     * @return array<string, string>
+     */
+    public static function targetCodeLabels(): array
+    {
+        return ChestGoalService::targetLabels() + [
+            self::TARGET_BOTH => __('Both goals'),
+            self::TARGET_ALL => __('All three goals'),
+        ];
     }
 
     /**
@@ -235,13 +329,17 @@ class GoalPenaltyService
     /**
      * The score a cycle result is judged by for the given target.
      *
-     * @param array{total_score: int, epic_crypt_score: int} $result A player's cycle result.
-     * @param string $target TARGET_TOTAL or TARGET_EPIC.
+     * @param array{total_score: int, epic_crypt_score: int, monster_chests?: int} $result A player's cycle result.
+     * @param string $target One of TARGET_TOTAL, TARGET_EPIC, TARGET_MONSTER.
      * @return int
      */
     public static function scoreFor(array $result, string $target): int
     {
-        return (int)($target === self::TARGET_EPIC ? $result['epic_crypt_score'] : $result['total_score']);
+        return (int)match ($target) {
+            self::TARGET_EPIC => $result['epic_crypt_score'],
+            self::TARGET_MONSTER => $result['monster_chests'] ?? 0,
+            default => $result['total_score'],
+        };
     }
 
     /**
@@ -255,8 +353,15 @@ class GoalPenaltyService
         if ($raised === []) {
             return null;
         }
+        $targets = array_values(array_intersect(array_keys(self::SUMMARY_COLUMNS), array_keys($raised)));
+        if (count($targets) === 3) {
+            return self::TARGET_ALL;
+        }
+        if ($targets === [self::TARGET_TOTAL, self::TARGET_EPIC]) {
+            return self::TARGET_BOTH;
+        }
 
-        return count($raised) > 1 ? self::TARGET_BOTH : (string)array_key_first($raised);
+        return implode(',', $targets);
     }
 
     /**
@@ -315,7 +420,7 @@ class GoalPenaltyService
      */
     public static function missReason(array $previous): string
     {
-        $labels = [self::TARGET_TOTAL => __('Total'), self::TARGET_EPIC => __('Epic')];
+        $labels = ChestGoalService::shortLabels();
         $parts = [];
         foreach ($previous as $target => $row) {
             if (!$row['missed']) {
@@ -416,7 +521,7 @@ class GoalPenaltyService
                     continue;
                 }
                 foreach (array_keys($row['raised']) as $target) {
-                    $percents[(string)$player][$target] = $settings['percent'];
+                    $percents[(string)$player][$target] = $settings['percents'][$target];
                 }
                 $automaticReasons[(string)$player] = $row['reason'];
             }
@@ -478,8 +583,9 @@ class GoalPenaltyService
         $previous = [];
         $rows = $summaries->find()
             ->select([
-                'player_name', 'total_score', 'epic_crypt_score',
-                'penalty_goal', 'penalty_epic_goal', 'chest_goal', 'epic_goal',
+                'player_name', 'total_score', 'epic_crypt_score', 'monster_chests',
+                'penalty_goal', 'penalty_epic_goal', 'penalty_monster_goal',
+                'chest_goal', 'epic_goal', 'monster_goal',
             ])
             ->where(['cycle_start_date' => $previousStart->format('Y-m-d')])
             ->all();
@@ -488,12 +594,20 @@ class GoalPenaltyService
             $previousWaivers = $this->waivedPlayers($previousStart);
             $previousManual = $this->manualPenalties($previousStart);
             foreach ($rows as $row) {
-                $result = ['total_score' => (int)$row->total_score, 'epic_crypt_score' => (int)$row->epic_crypt_score];
+                $result = [
+                    'total_score' => (int)$row->total_score,
+                    'epic_crypt_score' => (int)$row->epic_crypt_score,
+                    'monster_chests' => (int)$row->monster_chests,
+                ];
                 $waived = isset($previousWaivers[$row->player_name]);
                 foreach ($targets as $target) {
                     $stored = $row->get(self::SUMMARY_COLUMNS[$target]);
                     // Rows written before goals by guard level have no base goal; today's is the best guess
                     $base = $row->get(self::BASE_COLUMNS[$target]);
+                    if ($base === null && $target === self::TARGET_MONSTER) {
+                        // Summarized before the monster goal existed: nobody could miss it
+                        continue;
+                    }
                     $base = $base !== null ? (int)$base : $this->baseGoal((string)$row->player_name, $target);
                     if ($stored !== null && !$waived) {
                         $carried = (int)$stored;
@@ -559,11 +673,11 @@ class GoalPenaltyService
                 $previousRows[$target] = ['score' => $score, 'goal' => $goal, 'missed' => $score < $goal];
                 $base = $this->baseGoal($player, $target);
                 if ($score < $goal && $base > 0) {
-                    $raised[$target] = self::raisedGoal($base, $settings['percent']);
+                    $raised[$target] = self::raisedGoal($base, $settings['percents'][$target]);
                 }
                 $percent = self::manualPercent($manual[$player] ?? null, $target);
                 if ($status === self::STATUS_PENALIZED && isset($raised[$target])) {
-                    $percent += $settings['percent'];
+                    $percent += $settings['percents'][$target];
                 }
                 $goals[$target] = $percent > 0 ? self::raisedGoal($base, $percent) : $base;
             }
@@ -612,7 +726,7 @@ class GoalPenaltyService
      * How much a player's manual penalties raise one goal, 0 when none touches it.
      *
      * @param array{percents: array<string, float>, reasons: list<string>}|null $manual A row of manualPenalties().
-     * @param string $target TARGET_TOTAL or TARGET_EPIC.
+     * @param string $target One of TARGET_TOTAL, TARGET_EPIC, TARGET_MONSTER.
      * @return float
      */
     private static function manualPercent(?array $manual, string $target): float
@@ -624,7 +738,7 @@ class GoalPenaltyService
      * A player's goal before the penalty, as it stands now.
      *
      * @param string $player Player name.
-     * @param string $target TARGET_TOTAL or TARGET_EPIC.
+     * @param string $target One of TARGET_TOTAL, TARGET_EPIC, TARGET_MONSTER.
      * @return int
      */
     private function baseGoal(string $player, string $target): int

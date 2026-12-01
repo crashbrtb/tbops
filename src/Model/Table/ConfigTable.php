@@ -49,7 +49,8 @@ class ConfigTable extends Table
         self::SECTION_CHESTS => [
             'reference_day', 'every_how_many_days',
             'minimum_chest_score', 'minimum_epic_chest_score', 'minimum_epic_score',
-            'chest_goal_mode', 'chest_goal_by_guard', 'epic_goal_by_guard',
+            'minimum_monster_chests',
+            'chest_goal_mode', 'chest_goal_by_guard', 'epic_goal_by_guard', 'monster_goal_by_guard',
             'collected_chests_retention_days',
         ],
     ];

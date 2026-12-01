@@ -11,11 +11,7 @@
 use App\Service\ChestFineService;
 use App\Service\GoalPenaltyService;
 
-$targetLabels = [
-    GoalPenaltyService::TARGET_TOTAL => __('Chest Score Goal'),
-    GoalPenaltyService::TARGET_EPIC => __('Epic Chest Goal'),
-    GoalPenaltyService::TARGET_BOTH => __('Both goals'),
-];
+$targetLabels = GoalPenaltyService::targetCodeLabels();
 
 if ($fine->isChests()): ?>
     <span class="font-weight-bold text-nowrap" title="<?= h(__('Weekly chest goal fine')) ?>">

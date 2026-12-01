@@ -62,11 +62,7 @@ class ManualGoalPenaltiesTable extends Table
 
         $validator
             ->requirePresence('target', 'create')
-            ->inList('target', [
-                GoalPenaltyService::TARGET_TOTAL,
-                GoalPenaltyService::TARGET_EPIC,
-                GoalPenaltyService::TARGET_BOTH,
-            ]);
+            ->inList('target', array_keys(GoalPenaltyService::targetCodeLabels()));
 
         $validator
             ->requirePresence('percent', 'create')

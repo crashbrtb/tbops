@@ -206,8 +206,10 @@ The site's home page (`/score`). Shows the **current cycle**:
 - the goals in force (global or by guard level), the goal penalty if any, the
   time left until the cycle ends and the **last chest update** (when the
   collector last wrote a chest);
-- **Score Summary**: position, player, final score and monster chests. Click a
-  player for the breakdown of their chests, or their monster chests and dates;
+- **Score Summary**: position, player, final score, epic score and epic monster
+  chests, each coloured against the player's goal (with a monster chest goal the
+  count shows as `chests/goal` and turns green when reached). Click a player for
+  the breakdown of their chests, or their monster chests and dates;
 - **Monster Chests**: the matrix of epic monsters per player;
 - **View All (Detailed Data)**: one column per chest source.
 
@@ -366,29 +368,52 @@ counts the pending ones.
 
 #### Summary last cycles
 
-The archived results per cycle: total chests, score, epic score, the goal each
-player had and whether they reached it. The maintenance fills this in by itself;
+The archived results per cycle: total chests, score, epic score, epic monster
+chests, the goal each player had and whether they reached the chest score goal. The maintenance fills this in by itself;
 the buttons *Process Newest Completed Cycle* / *Process Previous Cycle* do it on
 demand, for example after correcting chests of a closed cycle.
+
+#### Goals › Goal settings
+
+The **Goals** submenu (Admin › Chests › Goals) holds two pages:
+
+- **Goal settings**: the three chest goals and the goal penalty;
+- **Goal Penalties**: who carries a raised goal (below).
+
+**The three goals**, global or by guard level (G1–G9 / T9; a blank level uses the
+global goal, G0 gets the highest goal of the table):
+
+| Goal | Counts |
+|---|---|
+| Chest Score Goal | Points of every chest |
+| Epic Chest Goal | Points of chests whose source contains "epic" |
+| Epic Monster Chest Goal | Number of chests from standard chests marked as monster (one each, not points). 0 = no goal |
+
+**The goal penalty**: one switch and **one percentage per goal** (0% = that goal is
+not penalized).
 
 #### Goal Penalties
 
 Who has a raised goal in this cycle and why. Here you can:
 
 - **release** a player from the automatic penalty (current or previous cycle);
-- add a **manual penalty**: a percentage on the total goal, the epic goal or both,
-  with a mandatory reason (up to 100 characters).
+- add a **manual penalty**: a percentage on one goal, on the chest score and epic
+  goals together, or on all three goals, with a mandatory reason (up to 100
+  characters).
 
 **How the automatic penalty works** (`goal_penalty_enabled`,
-`goal_penalty_percent`, `goal_penalty_target`):
+`goal_penalty_percent`, `goal_penalty_epic_percent`,
+`goal_penalty_monster_percent`):
 
-- A player below a goal in cycle N gets that goal raised by the percentage in
-  cycle N+1 (rounded up).
-- It **does not stack**: missing again keeps the same raised goal. Reaching the
-  raised goal returns the player to the base goal in the next cycle. Reaching only
-  the base goal while carrying a raised one is still a miss.
-- With `target = both`, missing either goal is a miss, and only the missed goal is
-  raised.
+- A player below a goal in cycle N gets that goal raised by **its own** percentage
+  in cycle N+1 (rounded up).
+- Each goal is judged on its own and the penalties **add up**: a player who missed
+  all three goals carries all three raised goals; one who missed only the monster
+  goal carries only the raised monster goal.
+- It **does not stack** over cycles: missing again keeps the same raised goal.
+  Reaching the raised goal returns the player to the base goal in the next cycle.
+  Reaching only the base goal while carrying a raised one is still a miss.
+- Cycles archived before the monster goal existed never count as a miss of it.
 - **Spared**: a player's first cycle in the clan; a player released by an
   administrator; a player with no chest at all in the previous cycle.
 - A manual penalty **adds** to the automatic one on the same goal.
@@ -537,16 +562,17 @@ running, one for when nothing is. PNG, JPEG, GIF or WebP up to 3 MB, around
 
 #### Configs
 
-Three tabs: **General**, **Bank** and **Chests**.
+Three tabs: **General**, **Bank** and **Chests**. The goal and goal penalty
+parameters are not listed here: they are edited in **Admin › Chests › Goals**.
 
 | Parameter | Meaning |
 |---|---|
 | `clan_name`, `clan_acronym`, `kingdom_number` | The clan's identity |
 | `reference_day` | A moment (UTC) on which a cycle started |
 | `every_how_many_days` | Cycle length in days |
-| `minimum_chest_score`, `minimum_epic_chest_score` | Global goals (total and epic) |
-| `chest_goal_mode` | `global` (one goal) or `guard` (a table by G1–G9 / T9; a blank level uses the global goal) |
-| `goal_penalty_enabled`, `goal_penalty_percent`, `goal_penalty_target` | The automatic goal penalty (`total`, `epic` or `both`) |
+| `minimum_chest_score`, `minimum_epic_chest_score`, `minimum_monster_chests` | Global goals (total, epic, epic monster chests). Edited in **Admin › Chests › Goals** |
+| `chest_goal_mode`, `chest_goal_by_guard`, `epic_goal_by_guard`, `monster_goal_by_guard` | `global` (one goal) or `guard` (a table by G1–G9 / T9). Edited in **Admin › Chests › Goals** |
+| `goal_penalty_enabled`, `goal_penalty_percent`, `goal_penalty_epic_percent`, `goal_penalty_monster_percent` | The automatic goal penalty, one percentage per goal. Edited in **Admin › Chests › Goals** |
 | `score_color_*` | Scoreboard colours (RGB start/end, transition point 0–1) |
 | `bank_function` | 1 = bank on |
 | `deposit_fee`, `withdrawal_fee`, `transfer_fee` | Fixed fees, in millions |
@@ -626,9 +652,10 @@ token stops the collector using it at once.
 
 ### Setting up goals by guard level
 
-1. **Configs › Chests**: `chest_goal_mode = guard`.
+1. **Admin › Chests › Goals › Goal settings**: choose *Individual goal by guard level*.
 2. Fill the table, e.g. G1–G4: 8,000 · G5–G6: 12,000 · G7–G8: 15,000 ·
-   G9/T9: 20,000. Leave a level blank to use the global goal.
+   G9/T9: 20,000. Leave a level blank to use the global goal. The epic and epic
+   monster chest goals have their own column.
 3. Keep the troop levels in **Members › List** up to date: a member at G0 gets the
    highest goal (20,000 here).
 

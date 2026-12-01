@@ -7801,3 +7801,93 @@ msgstr "Zyklus ab {0}"
 
 msgid "A player can have several manual penalties in the same cycle: they add up, and the player sees every reason."
 msgstr "Ein Spieler kann im selben Zyklus mehrere manuelle Strafen haben: Sie addieren sich, und der Spieler sieht jeden Grund."
+
+msgid "Goal penalty saved."
+msgstr "Zielstrafe gespeichert."
+
+msgid "Epic Monster Chest Goal"
+msgstr "Ziel für epische Monstertruhen"
+
+msgid "The penalty percentages must be numbers between 0 and 1000."
+msgstr "Die Strafprozentsätze müssen Zahlen zwischen 0 und 1000 sein."
+
+msgid "All three goals"
+msgstr "Alle drei Ziele"
+
+msgid "{0} epic monster chests"
+msgstr "{0} epische Monstertruhen"
+
+msgid "Epic Monster Chest Goal: {0} chests"
+msgstr "Ziel für epische Monstertruhen: {0} Truhen"
+
+msgid "Players who missed a goal in the previous cycle have that goal raised by its percentage in this cycle (rounded up). Each missed goal adds its own penalty."
+msgstr "Wer im vorigen Zyklus ein Ziel verfehlt hat, bekommt dieses Ziel in diesem Zyklus um seinen Prozentsatz erhöht (aufgerundet). Jedes verfehlte Ziel bringt seine eigene Strafe."
+
+msgid "Goal penalty: {0}"
+msgstr "Zielstrafe: {0}"
+
+msgid "Epic Score"
+msgstr "Epische Punkte"
+
+msgid "Cycles, chest retention and how scores are coloured."
+msgstr "Zyklen, Aufbewahrung der Truhen und Farben der Punkte."
+
+msgid "The chest goals and the goal penalty are set on their own page."
+msgstr "Die Truhenziele und die Zielstrafe werden auf einer eigenen Seite eingestellt."
+
+msgid "Goal settings"
+msgstr "Zieleinstellungen"
+
+msgid "Turn it on, with a percentage above 0 for at least one goal, in the goal settings."
+msgstr "Schalte sie in den Zieleinstellungen ein, mit einem Prozentsatz über 0 für mindestens ein Ziel."
+
+msgid "{0}: {1}, raised by {2}% to {3} for players who missed it."
+msgstr "{0}: {1}, für Spieler, die es verfehlt haben, um {2} % auf {3} erhöht."
+
+msgid "Each goal is judged on its own and only the goals that were missed are raised: a player who missed every goal carries every penalty."
+msgstr "Jedes Ziel wird für sich bewertet und nur verfehlte Ziele werden erhöht: Wer alle Ziele verfehlt, bekommt alle Strafen."
+
+msgid "chests"
+msgstr "Truhen"
+
+msgid "The goals every player has to reach in the weekly chest cycle, and the penalty for missing them."
+msgstr "Die Ziele, die jeder Spieler im wöchentlichen Truhenzyklus erreichen muss, und die Strafe, wenn er sie verfehlt."
+
+msgid "The Epic Monster Chest Goal counts chests, not points: every chest of a standard chest marked as monster counts as one. 0 means no goal."
+msgstr "Das Ziel für epische Monstertruhen zählt Truhen, keine Punkte: Jede Truhe einer als Monster markierten Standardtruhe zählt als eine. 0 bedeutet kein Ziel."
+
+msgid "Goal penalty"
+msgstr "Zielstrafe"
+
+msgid "Automatic goal penalty on"
+msgstr "Automatische Zielstrafe an"
+
+msgid "A player who misses a goal in a cycle gets that goal raised by its percentage in the next cycle (rounded up)."
+msgstr "Wer in einem Zyklus ein Ziel verfehlt, bekommt dieses Ziel im nächsten Zyklus um seinen Prozentsatz erhöht (aufgerundet)."
+
+msgid "This goal is 0, so nobody can miss it."
+msgstr "Dieses Ziel ist 0, also kann es niemand verfehlen."
+
+msgid "0% leaves a goal without penalty. Each goal is judged on its own and the penalties add up: a player who missed all three goals carries all three raised goals."
+msgstr "0 % lässt ein Ziel ohne Strafe. Jedes Ziel wird für sich bewertet und die Strafen addieren sich: Wer alle drei Ziele verfehlt, bekommt alle drei erhöhten Ziele."
+
+msgid "Releases, manual penalties and the list of who carries a raised goal are on the Goal Penalties page."
+msgstr "Freigaben, manuelle Strafen und die Liste, wer ein erhöhtes Ziel trägt, stehen auf der Seite Zielstrafen."
+
+msgid "Save Goal Penalty"
+msgstr "Zielstrafe speichern"
+
+msgid "Epic Monster Chest Goal: how many epic monster chests each player must collect in the cycle (0 = no goal). Edited in Chests > Goals."
+msgstr "Ziel für epische Monstertruhen: wie viele epische Monstertruhen jeder Spieler im Zyklus sammeln muss (0 = kein Ziel). Bearbeitet unter Truhen > Ziele."
+
+msgid "Epic Monster Chest Goal per guard level, as JSON ({\"1\": 5, ..., \"9\": 20}). A level left out uses minimum_monster_chests. Edited in Chests > Goals."
+msgstr "Ziel für epische Monstertruhen je Wachenstufe, als JSON ({\"1\": 5, ..., \"9\": 20}). Eine fehlende Stufe nutzt minimum_monster_chests. Bearbeitet unter Truhen > Ziele."
+
+msgid "Goal penalty on the Epic Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "Zielstrafe auf das Ziel für epische Truhen, in Prozent (0 = keine Strafe). Bearbeitet unter Truhen > Ziele."
+
+msgid "Goal penalty on the Epic Monster Chest Goal, in percent (0 = not penalized). Edited in Chests > Goals."
+msgstr "Zielstrafe auf das Ziel für epische Monstertruhen, in Prozent (0 = keine Strafe). Bearbeitet unter Truhen > Ziele."
+
+msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
+msgstr "Zielstrafe auf das Truhenpunkte-Ziel, in Prozent (0 = keine Strafe). Wer ein Ziel verfehlt, bekommt es im nächsten Zyklus um seinen Prozentsatz erhöht. Bearbeitet unter Truhen > Ziele."
