@@ -100,18 +100,11 @@ if ($isAdmin):
                 <li>
                     <?= $this->Html->link(__('Summary last cycles'), ['controller' => 'PlayerCycleSummaries', 'action' => 'index'], ['class' => 'dropdown-item']) ?>
                 </li>
-                <li class="dropdown-submenu dropdown-hover">
-                    <a id="chestGoalsDropdownMenuLink" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-item dropdown-toggle">
-                        <?= __('Goals') ?>
-                    </a>
-                    <ul aria-labelledby="chestGoalsDropdownMenuLink" class="dropdown-menu border-0 shadow">
-                        <li>
-                            <?= $this->Html->link(__('Goal settings'), ['controller' => 'Config', 'action' => 'goals'], ['class' => 'dropdown-item']) ?>
-                        </li>
-                        <li>
-                            <?= $this->Html->link(__('Goal Penalties'), ['controller' => 'GoalPenalties', 'action' => 'index'], ['class' => 'dropdown-item']) ?>
-                        </li>
-                    </ul>
+                <li>
+                    <?= $this->Html->link(__('Goal settings'), ['controller' => 'Config', 'action' => 'goals'], ['class' => 'dropdown-item']) ?>
+                </li>
+                <li>
+                    <?= $this->Html->link(__('Goal Penalties'), ['controller' => 'GoalPenalties', 'action' => 'index'], ['class' => 'dropdown-item']) ?>
                 </li>
             </ul>
         </li>
