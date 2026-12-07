@@ -196,6 +196,12 @@ foreach ($rows as $row) {
                 <input type="text" id="eventSearch" placeholder="<?= __('Search player...') ?>" onkeyup="filterEventStandings(this.value)">
             </div>
         </div>
+        <?php if ($event->ranking_top): ?>
+            <p class="text-muted mb-2" style="font-size: 0.8rem;">
+                <i class="fas fa-info-circle"></i>
+                <?= __('The game only gives the top {0} of this tournament: whoever is not in that list has the score set to zero.', $this->Number->format($event->ranking_top)) ?>
+            </p>
+        <?php endif; ?>
 
         <div class="event-table-wrap">
             <table class="event-table js-sortable" id="eventStandingsTable">

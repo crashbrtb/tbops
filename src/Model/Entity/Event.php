@@ -43,6 +43,7 @@ use Cake\ORM\Entity;
  * @property bool $is_running
  * @property bool $is_imported
  * @property bool $has_custom_banner
+ * @property int|null $ranking_top The ranking came only with the game's top this many players (null: every member).
  */
 class Event extends Entity
 {

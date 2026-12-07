@@ -1,0 +1,20 @@
+#!/bin/sh
+# Put the VERSION written by commit-msg into the release commit itself.
+#
+# Git builds the commit's tree before commit-msg runs, so the VERSION that hook
+# writes and stages would only go into the NEXT commit, leaving every release
+# one version behind. When the commit just made is a bare semver release and
+# VERSION differs from what the commit holds, it is amended in. The amend skips
+# the message hooks (the version was already checked) and runs this hook again,
+# which then finds nothing to do.
+FIRST_LINE=$(git log -1 --format=%s | tr -d '\r')
+echo "$FIRST_LINE" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || exit 0
+
+ROOT=$(git rev-parse --show-toplevel)
+CURRENT=$(tr -d '\r\n' < "$ROOT/VERSION" 2>/dev/null)
+[ "$CURRENT" = "$FIRST_LINE" ] || exit 0
+COMMITTED=$(git show HEAD:VERSION 2>/dev/null | tr -d '\r\n')
+[ "$COMMITTED" = "$FIRST_LINE" ] && exit 0
+
+git commit --amend --no-edit --no-verify --quiet --only -- VERSION && echo "post-commit hook: VERSION $FIRST_LINE included in the release commit"
+exit 0

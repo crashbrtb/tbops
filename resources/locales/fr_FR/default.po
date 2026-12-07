@@ -7909,3 +7909,6 @@ msgstr "{0} classement(s) en attente de révision ont été publiés."
 
 msgid "{0} ranking(s) still wait for a review: open them to see what is missing."
 msgstr "{0} classement(s) attendent encore une révision : ouvrez-les pour voir ce qui manque."
+
+msgid "The game only gives the top {0} of this tournament: whoever is not in that list has the score set to zero."
+msgstr "Le jeu ne donne que le top {0} de ce tournoi : qui n'est pas dans cette liste a un score de zéro."

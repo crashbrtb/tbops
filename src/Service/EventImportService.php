@@ -144,6 +144,14 @@ class EventImportService
             ? mb_substr(trim($data['client_version']), 0, 32)
             : null;
 
+        // Only the game's world top came (a list cut at that many players): who is
+        // not in it is N/D, counted as 0. Absent from older uploaders: left as it is.
+        $topOnly = false;
+        if (array_key_exists('top_only', $data)) {
+            $top = $data['top_only'];
+            $topOnly = is_int($top) && $top > 0 && $top <= 1000000 ? $top : null;
+        }
+
         return [
             'errors' => $errors,
             'payload' => [
@@ -152,6 +160,7 @@ class EventImportService
                 'game_event_at' => $gameEventAt,
                 'capture_method' => $method,
                 'client_version' => $clientVersion ?: null,
+                'top_only' => $topOnly,
             ],
         ];
     }
@@ -163,7 +172,7 @@ class EventImportService
      * uploader may retry after a timeout without creating noise.
      *
      * @param \App\Model\Entity\Event $event Imported event.
-     * @param array{rows: list<array{position: int, name: string, points: int, points_unknown: bool, game_player_id: int|null, power: int|null}>, game_event_name: string|null, game_event_at: \Cake\I18n\DateTime|null, capture_method: string, client_version: string|null} $payload From validate().
+     * @param array{rows: list<array{position: int, name: string, points: int, points_unknown: bool, game_player_id: int|null, power: int|null}>, game_event_name: string|null, game_event_at: \Cake\I18n\DateTime|null, capture_method: string, client_version: string|null, top_only?: int|false|null} $payload From validate(); top_only false when the uploader did not say.
      * @param int|null $userId Who sent it.
      * @param int|null $tokenId Token it came with, when it came through the API.
      * @return array{import: \App\Model\Entity\EventImport, created: bool}
@@ -173,6 +182,13 @@ class EventImportService
     {
         $this->assertImportable($event);
         $this->assertSamePoints($event, $payload);
+
+        $top = array_key_exists('top_only', $payload) ? $payload['top_only'] : false;
+        if ($top !== false && $event->ranking_top !== $top) {
+            $this->fetchTable('Events')->updateAll(['ranking_top' => $top], ['id' => $event->id]);
+            $event->set('ranking_top', $top);
+            $event->setDirty('ranking_top', false);
+        }
 
         $imports = $this->fetchTable('EventImports');
         $hash = $this->payloadHash($payload);

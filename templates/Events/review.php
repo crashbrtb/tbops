@@ -132,6 +132,12 @@ $fmt = fn ($n) => $this->Number->format((int)$n);
                         <br><?= __('In the game: {0}', h($import->game_event_name)) ?>
                     <?php endif; ?>
                 </p>
+                <?php if ($event->ranking_top): ?>
+                    <p class="mb-1 text-muted" style="font-size: 0.8rem;">
+                        <i class="fas fa-info-circle"></i>
+                        <?= __('The game only gives the top {0} of this tournament: whoever is not in that list has the score set to zero.', $this->Number->format($event->ranking_top)) ?>
+                    </p>
+                <?php endif; ?>
             <?php endif; ?>
         </div>
     </div>
