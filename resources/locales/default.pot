@@ -5881,3 +5881,9 @@ msgstr ""
 #: ./templates/CollectedChests/score.php
 msgid "Score & Chest Breakdown"
 msgstr ""
+
+msgid "N/D"
+msgstr ""
+
+msgid "The game did not give this score: counted as 0 for the goal and the prizes"
+msgstr ""

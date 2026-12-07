@@ -16,6 +16,7 @@ use Cake\ORM\Entity;
  * @property int $position
  * @property string $player
  * @property int $points
+ * @property bool $points_unknown The game did not give this player's score: shown as N/D, counted as 0.
  * @property int $chest_count
  * @property int $chest_score
  * @property float $participation
@@ -40,6 +41,7 @@ class EventStanding extends Entity
         'position' => true,
         'player' => true,
         'points' => true,
+        'points_unknown' => true,
         'chest_count' => true,
         'chest_score' => true,
         'participation' => true,

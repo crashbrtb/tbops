@@ -235,7 +235,9 @@ foreach ($rows as $row) {
                                     </span>
                                 <?php endif; ?>
                             </td>
-                            <td class="event-points" data-value="<?= (int)$standing->points ?>"><?= $fmt($standing->points) ?></td>
+                            <td class="event-points" data-value="<?= (int)$standing->points ?>"><?= $standing->points_unknown
+                                ? '<span class="text-muted" title="' . h(__('The game did not give this score: counted as 0 for the goal and the prizes')) . '">' . __('N/D') . '</span>'
+                                : $fmt($standing->points) ?></td>
                             <td data-value="<?= $standing->eligible ? (float)$standing->participation : -1 ?>"><?= $standing->eligible ? $this->Number->format($standing->participation, ['places' => 2]) . '%' : '—' ?></td>
                             <?php if ($showGoal): ?>
                                 <?php // Met first, then by how far the player got. ?>

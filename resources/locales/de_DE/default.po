@@ -7891,3 +7891,9 @@ msgstr "Zielstrafe auf das Ziel für epische Monstertruhen, in Prozent (0 = kein
 
 msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
 msgstr "Zielstrafe auf das Truhenpunkte-Ziel, in Prozent (0 = keine Strafe). Wer ein Ziel verfehlt, bekommt es im nächsten Zyklus um seinen Prozentsatz erhöht. Bearbeitet unter Truhen > Ziele."
+
+msgid "N/D"
+msgstr "k. A."
+
+msgid "The game did not give this score: counted as 0 for the goal and the prizes"
+msgstr "Das Spiel hat diese Punktzahl nicht geliefert: zählt als 0 für das Ziel und die Preise"

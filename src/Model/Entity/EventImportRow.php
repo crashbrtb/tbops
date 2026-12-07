@@ -14,6 +14,7 @@ use Cake\ORM\Entity;
  * @property int|null $game_player_id
  * @property string $raw_name
  * @property int $points
+ * @property bool $points_unknown The game did not give this player's score: shown as N/D, counted as 0.
  * @property int|null $original_points
  * @property int|null $power
  * @property int|null $member_id

@@ -143,7 +143,7 @@ class EventImportServiceTest extends TestCase
         $this->assertSame([], $result['errors']);
         $this->assertSame('A', $result['payload']['rows'][0]['name']);
         $this->assertSame(4307852203038, $result['payload']['rows'][0]['game_player_id']);
-        $this->assertSame(['position' => 2, 'name' => 'B', 'points' => 1703103642, 'game_player_id' => null, 'power' => null], $result['payload']['rows'][1]);
+        $this->assertSame(['position' => 2, 'name' => 'B', 'points' => 1703103642, 'points_unknown' => false, 'game_player_id' => null, 'power' => null], $result['payload']['rows'][1]);
     }
 
     public function testImportMatchesByIdThenByUnambiguousName(): void
@@ -238,6 +238,76 @@ class EventImportServiceTest extends TestCase
         $this->service->unpublish($this->fetchTable('Events')->get($event->id, contain: ['EventRewards']));
         $this->expectException(DomainException::class);
         $this->service->import($this->fetchTable('Events')->get($event->id, contain: ['EventRewards']), $this->service->validate($changed)['payload'], 1);
+    }
+
+    public function testAScoreTheGameDidNotGiveIsND(): void
+    {
+        $upload = $this->upload();
+        $upload['rows'][4]['points'] = null;
+        $result = $this->service->validate($upload);
+
+        $this->assertSame([], $result['errors']);
+        $row = $result['payload']['rows'][4];
+        $this->assertSame([0, true], [$row['points'], $row['points_unknown']], 'counted as 0, shown as N/D');
+        $this->assertFalse($result['payload']['rows'][3]['points_unknown']);
+
+        // A missing or broken score is still an error: only null means N/D.
+        $broken = $this->upload();
+        unset($broken['rows'][0]['points']);
+        $broken['rows'][1]['points'] = 'abc';
+        $errors = $this->service->validate($broken)['errors'];
+        $this->assertArrayHasKey('rows.1.points', $errors);
+        $this->assertArrayHasKey('rows.2.points', $errors);
+
+        $event = $this->event();
+        $this->service->import($event, $result['payload'], 1);
+        $rows = (array)$this->current($event)->event_import_rows;
+        $byId = [];
+        foreach ($rows as $r) {
+            $byId[(int)$r->game_player_id] = $r;
+        }
+        $this->assertTrue($byId[4307852203038]->points_unknown);
+        $this->assertSame(0, (int)$byId[4307852203038]->points);
+        $this->assertFalse($byId[438086712193]->points_unknown);
+
+        $this->service->publish($event, $this->current($event));
+        $standings = $this->fetchTable('EventStandings')->find()->where(['event_id' => $event->id])->all()->toList();
+        $byPlayer = [];
+        foreach ($standings as $standing) {
+            $byPlayer[(int)$standing->game_player_id] = $standing;
+        }
+        $this->assertTrue($byPlayer[4307852203038]->points_unknown);
+        $this->assertSame(0, (int)$byPlayer[4307852203038]->points);
+        $this->assertSame(0.0, (float)$byPlayer[4307852203038]->participation, 'no share of a proportional prize');
+        $this->assertFalse($byPlayer[300647954111]->points_unknown);
+    }
+
+    public function testAnNDScoreMayArriveLaterButAKnownOneNeverChanges(): void
+    {
+        $event = $this->event();
+        $first = $this->upload();
+        $first['rows'][4]['points'] = null;
+        $this->service->import($event, $this->service->validate($first)['payload'], 1);
+
+        // The score found later in another of the game's lists completes the N/D.
+        $found = $this->upload();
+        $found['rows'][4]['points'] = 40;
+        $result = $this->service->import($event, $this->service->validate($found)['payload'], 1);
+        $this->assertTrue($result['created']);
+
+        // A score the game gave never goes back to N/D, nor changes.
+        $lost = $this->upload();
+        $lost['rows'][0]['points'] = null;
+        $changed = $this->upload();
+        $changed['rows'][0]['points'] = 601;
+        foreach ([$lost, $changed] as $upload) {
+            try {
+                $this->service->import($event, $this->service->validate($upload)['payload'], 1);
+                $this->fail('A score received from the game was changed.');
+            } catch (DomainException $e) {
+                $this->assertStringContainsString('cannot change', $e->getMessage());
+            }
+        }
     }
 
     public function testImportIsRefusedForEventsThatDoNotTakeOne(): void

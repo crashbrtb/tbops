@@ -304,7 +304,11 @@ $fmt = fn ($n) => $this->Number->format((int)$n);
                                 </td>
                                 <td class="event-points">
                                     <?php /* Points come from the game and are never edited here. */ ?>
-                                    <span title="<?= h(__('Value received from the game')) ?>"><?= $fmt($row->points) ?></span>
+                                    <?php if ($row->points_unknown): ?>
+                                        <span class="text-muted" title="<?= h(__('The game did not give this score: counted as 0 for the goal and the prizes')) ?>"><?= __('N/D') ?></span>
+                                    <?php else: ?>
+                                        <span title="<?= h(__('Value received from the game')) ?>"><?= $fmt($row->points) ?></span>
+                                    <?php endif; ?>
                                     <?php if ($row->original_points !== null): ?>
                                         <small class="d-block text-warning" title="<?= h(__('Value received from the game')) ?>">
                                             <i class="fas fa-pen"></i> <?= __('was {0}', $fmt($row->original_points)) ?>
