@@ -7891,3 +7891,9 @@ msgstr "Pénalité sur l'objectif de coffres de monstres épiques, en pourcentag
 
 msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
 msgstr "Pénalité sur l'objectif de points de coffres, en pourcentage (0 = pas de pénalité). Un joueur qui manque un objectif le voit augmenté de son pourcentage au cycle suivant. Modifié dans Coffres > Objectifs."
+
+msgid "N/D"
+msgstr "N/D"
+
+msgid "The game did not give this score: counted as 0 for the goal and the prizes"
+msgstr "Le jeu n'a pas donné ce score : compté comme 0 pour l'objectif et les prix"

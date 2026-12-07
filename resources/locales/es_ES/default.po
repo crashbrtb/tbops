@@ -7891,3 +7891,9 @@ msgstr "Penalización en la meta de cofres de monstruos épicos, en porcentaje (
 
 msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
 msgstr "Penalización en la meta de puntos de cofres, en porcentaje (0 = sin penalización). Quien no alcance una meta la tiene aumentada por su porcentaje en el ciclo siguiente. Se edita en Cofres > Objetivos."
+
+msgid "N/D"
+msgstr "N/D"
+
+msgid "The game did not give this score: counted as 0 for the goal and the prizes"
+msgstr "El juego no dio esta puntuación: cuenta como 0 para la meta y los premios"

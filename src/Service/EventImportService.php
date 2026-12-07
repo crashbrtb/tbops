@@ -51,7 +51,7 @@ class EventImportService
      * Check an upload and normalise it.
      *
      * @param array<string, mixed> $data Decoded request body.
-     * @return array{errors: array<string, string>, payload: array{rows: list<array{position: int, name: string, points: int, game_player_id: int|null, power: int|null}>, game_event_name: string|null, game_event_at: \Cake\I18n\DateTime|null, capture_method: string, client_version: string|null}}
+     * @return array{errors: array<string, string>, payload: array{rows: list<array{position: int, name: string, points: int, points_unknown: bool, game_player_id: int|null, power: int|null}>, game_event_name: string|null, game_event_at: \Cake\I18n\DateTime|null, capture_method: string, client_version: string|null}}
      */
     public function validate(array $data): array
     {
@@ -77,7 +77,10 @@ class EventImportService
             }
 
             $position = $this->wholeNumber($row['position'] ?? null);
-            $points = $this->wholeNumber($row['points'] ?? null);
+            // null: the game did not give this player's score (N/D). Stored as 0 so
+            // goals and prizes count it as 0, and flagged to be shown as N/D.
+            $unknown = array_key_exists('points', $row) && $row['points'] === null;
+            $points = $unknown ? 0 : $this->wholeNumber($row['points'] ?? null);
             $name = is_string($row['name'] ?? null) ? trim($row['name']) : '';
             $playerId = $this->wholeNumber($row['player_id'] ?? $row['game_player_id'] ?? null);
             $power = $this->wholeNumber($row['power'] ?? null);
@@ -112,6 +115,7 @@ class EventImportService
                 'position' => (int)$position,
                 'name' => mb_substr($name, 0, self::MAX_NAME),
                 'points' => (int)$points,
+                'points_unknown' => $unknown,
                 'game_player_id' => $playerId,
                 'power' => $power,
             ];
@@ -159,7 +163,7 @@ class EventImportService
      * uploader may retry after a timeout without creating noise.
      *
      * @param \App\Model\Entity\Event $event Imported event.
-     * @param array{rows: list<array{position: int, name: string, points: int, game_player_id: int|null, power: int|null}>, game_event_name: string|null, game_event_at: \Cake\I18n\DateTime|null, capture_method: string, client_version: string|null} $payload From validate().
+     * @param array{rows: list<array{position: int, name: string, points: int, points_unknown: bool, game_player_id: int|null, power: int|null}>, game_event_name: string|null, game_event_at: \Cake\I18n\DateTime|null, capture_method: string, client_version: string|null} $payload From validate().
      * @param int|null $userId Who sent it.
      * @param int|null $tokenId Token it came with, when it came through the API.
      * @return array{import: \App\Model\Entity\EventImport, created: bool}
@@ -257,20 +261,34 @@ class EventImportService
             ));
         }
 
+        // null: N/D, a score the game did not give. It may arrive later (the
+        // uploader finds it in another of the game's lists); a score it gave
+        // never changes, and never goes back to N/D.
         $expected = [];
         foreach ((array)$reference->event_import_rows as $row) {
             // original_points: what the game sent, if a correction was made by
             // hand before points were locked.
-            $expected[$this->pointsKey($row->game_player_id, (int)$row->position)] = (int)($row->original_points ?? $row->points);
+            $expected[$this->pointsKey($row->game_player_id, (int)$row->position)] = $row->points_unknown
+                ? null
+                : (int)($row->original_points ?? $row->points);
         }
         $received = [];
         foreach ($payload['rows'] as $row) {
-            $received[$this->pointsKey($row['game_player_id'], (int)$row['position'])] = (int)$row['points'];
+            $received[$this->pointsKey($row['game_player_id'], (int)$row['position'])] = !empty($row['points_unknown'])
+                ? null
+                : (int)$row['points'];
         }
         ksort($expected);
         ksort($received);
 
-        if ($expected !== $received) {
+        $same = array_keys($expected) === array_keys($received);
+        foreach ($expected as $key => $points) {
+            if (!$same) {
+                break;
+            }
+            $same = $points === null || $points === $received[$key];
+        }
+        if (!$same) {
             throw new DomainException(__(
                 'The points of event #{0} were already received from the game and cannot change.',
                 $event->event_number
@@ -291,7 +309,7 @@ class EventImportService
     /**
      * Link each uploaded player to a member.
      *
-     * @param list<array{position: int, name: string, points: int, game_player_id: int|null, power: int|null}> $rows Validated rows.
+     * @param list<array{position: int, name: string, points: int, points_unknown?: bool, game_player_id: int|null, power: int|null}> $rows Validated rows.
      * @return list<array<string, mixed>> Rows ready to be saved as EventImportRow.
      */
     public function matchRows(array $rows): array
@@ -334,6 +352,7 @@ class EventImportService
                 'game_player_id' => $playerId,
                 'raw_name' => $row['name'],
                 'points' => $row['points'],
+                'points_unknown' => (bool)($row['points_unknown'] ?? false),
                 'original_points' => null,
                 'power' => $row['power'],
                 'member_id' => $member?->id,
@@ -353,7 +372,7 @@ class EventImportService
      * with that player's name, or the members table has learned their game id,
      * the draft rows get the name and the member.
      *
-     * @param list<array{position: int, name: string, points: int, game_player_id: int|null, power: int|null}> $rows Validated rows.
+     * @param list<array{position: int, name: string, points: int, points_unknown?: bool, game_player_id: int|null, power: int|null}> $rows Validated rows.
      * @return int Draft rows changed.
      */
     public function completeDrafts(array $rows): int
@@ -907,6 +926,7 @@ class EventImportService
                     'position' => (int)$row->position,
                     'player' => mb_substr($row->displayName(), 0, 50),
                     'points' => (int)$row->points,
+                    'points_unknown' => (bool)$row->points_unknown,
                     'chest_count' => 0,
                     'chest_score' => 0,
                     'participation' => $distribution['participation'][$row->id] ?? 0.0,

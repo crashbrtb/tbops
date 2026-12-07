@@ -7992,3 +7992,9 @@ msgstr "Penalidade na meta de baús de monstros épicos, em percentual (0 = sem 
 
 msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
 msgstr "Penalidade na meta de pontos de baús, em percentual (0 = sem penalidade). Quem não atingir uma meta a tem aumentada pelo seu percentual no ciclo seguinte. Editada em Baús > Metas."
+
+msgid "N/D"
+msgstr "N/D"
+
+msgid "The game did not give this score: counted as 0 for the goal and the prizes"
+msgstr "O jogo não informou esta pontuação: conta como 0 para a meta e os prêmios"

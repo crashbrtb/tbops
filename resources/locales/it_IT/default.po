@@ -7891,3 +7891,9 @@ msgstr "Penalità sull'obiettivo forzieri di mostri epici, in percentuale (0 = n
 
 msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
 msgstr "Penalità sull'obiettivo punti forzieri, in percentuale (0 = nessuna penalità). Chi manca un obiettivo lo ha aumentato della sua percentuale nel ciclo successivo. Si modifica in Forzieri > Obiettivi."
+
+msgid "N/D"
+msgstr "N/D"
+
+msgid "The game did not give this score: counted as 0 for the goal and the prizes"
+msgstr "Il gioco non ha fornito questo punteggio: conta come 0 per l'obiettivo e i premi"
