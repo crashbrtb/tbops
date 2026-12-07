@@ -1011,6 +1011,84 @@ class EventImportService
     }
 
     /**
+     * Publish the event's waiting draft when nothing needs a person: the clan
+     * prizes chosen to be split arrived, and every player is named and linked
+     * to a member (autoPublishBlocker()).
+     *
+     * Whether the tournament publishes without review is the caller's question
+     * (GameTournament::$auto_publish).
+     *
+     * @param \App\Model\Entity\Event $event Event with rewards.
+     * @return string|null Why it stays a draft, or null when it was published.
+     */
+    public function publishWithoutReview(Event $event): ?string
+    {
+        // A prize chosen to be split that did not come (or no clan result at all):
+        // published as it is, the players would not get it. A person decides.
+        $prizes = new ClanResultService();
+        $problems = $prizes->prizeProblems($event);
+        if ($problems !== null) {
+            $prizes->notifyHeld($event, $problems);
+
+            return 'clan_prizes';
+        }
+
+        $import = $this->fetchTable('EventImports')->current((int)$event->id);
+        if ($import === null) {
+            return 'empty';
+        }
+        $blocker = $this->autoPublishBlocker($import);
+        if ($blocker !== null) {
+            return $blocker;
+        }
+
+        try {
+            $this->publish($event, $import);
+        } catch (DomainException $e) {
+            // Left as a draft; the administrator finishes it from the review page.
+            return $e->getMessage();
+        }
+
+        return null;
+    }
+
+    /**
+     * The tournament's events whose ranking waits for a review, published now
+     * that the tournament publishes without review. Those that still need a
+     * person stay drafts.
+     *
+     * @param int $gameTournamentId Catalogue entry.
+     * @return array{published: int, waiting: int}
+     */
+    public function publishWaiting(int $gameTournamentId): array
+    {
+        $ids = $this->fetchTable('EventImports')->find()
+            ->select(['event_id'])
+            ->innerJoinWith('Events', fn ($q) => $q->where(['Events.game_tournament_id' => $gameTournamentId]))
+            ->where(['EventImports.status' => EventImport::STATUS_DRAFT])
+            ->distinct(['EventImports.event_id'])
+            ->all()
+            ->extract('event_id')
+            ->toList();
+        $published = 0;
+        $waiting = 0;
+        foreach ($ids as $id) {
+            /** @var \App\Model\Entity\Event $event */
+            $event = $this->fetchTable('Events')->find()->where(['Events.id' => $id])->contain(['EventRewards'])->firstOrFail();
+            if ($event->published_at !== null) {
+                continue;
+            }
+            if ($this->publishWithoutReview($event) === null) {
+                $published++;
+            } else {
+                $waiting++;
+            }
+        }
+
+        return ['published' => $published, 'waiting' => $waiting];
+    }
+
+    /**
      * Split the event's current rewards again over its published result.
      *
      * Used when an administrator edits a published tournament to add or change

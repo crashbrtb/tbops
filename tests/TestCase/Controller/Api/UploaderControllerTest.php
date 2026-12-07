@@ -457,6 +457,38 @@ class UploaderControllerTest extends TestCase
         $this->assertNull($this->fetchTable('Events')->get($this->body()['event_id'])->published_at);
     }
 
+    public function testTurningOnPublishingWithoutReviewPublishesTheRankingsWaiting(): void
+    {
+        $this->fetchTable('Members')->deleteAll([]);
+        $entry = $this->catalogueEntry(false);
+        $ready = $this->tournamentUpload(['auto_publish' => true]);
+        $ready['rows'] = $this->rosterRows(range(101, 120));
+        $this->authorize($this->adminToken);
+        $this->post('/api/v1/tournaments', json_encode($ready));
+        $readyId = $this->body()['event_id'];
+
+        $unnamed = $this->tournamentUpload(['auto_publish' => true, 'result_uid' => '9b2f6d1e-0c4a-4f7e-8a3b-5d6c7e8f9a0b',
+                                            'ended_at' => '2026-11-20T17:00:00Z']);
+        $unnamed['rows'] = $this->rosterRows(range(101, 121), [121 => 'id:121']);
+        $this->authorize($this->adminToken);
+        $this->post('/api/v1/tournaments', json_encode($unnamed));
+        $waitingId = $this->body()['event_id'];
+        $this->assertNotSame($readyId, $waitingId);
+        $this->assertNull($this->fetchTable('Events')->get($readyId)->published_at);
+
+        $this->enableCsrfToken();
+        $this->enableRetainFlashMessages();
+        $this->session(['Auth' => ['id' => 1, 'email' => 'admin@example.com']]);
+        $this->post("/game-tournaments/auto-publish/{$entry->id}", ['auto_publish' => '1']);
+
+        $this->assertRedirect(['controller' => 'GameTournaments', 'action' => 'view', $entry->id]);
+        $this->assertNotNull($this->fetchTable('Events')->get($readyId)->published_at, 'the one that needs nobody');
+        $this->assertSame(EventImport::STATUS_PUBLISHED, $this->fetchTable('EventImports')->current($readyId)->status);
+        $this->assertNull($this->fetchTable('Events')->get($waitingId)->published_at, 'a player without a name still waits');
+        $this->assertFlashMessageAt(1, '1 ranking(s) that were waiting for a review were published.');
+        $this->assertFlashMessageAt(2, '1 ranking(s) still wait for a review: open them to see what is missing.');
+    }
+
     /**
      * A clans' result as the collector sends it: the Trials of Olympus of 2026-11-06.
      *

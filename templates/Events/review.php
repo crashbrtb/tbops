@@ -31,8 +31,8 @@ $matchLabels = [
     EventImportRow::MATCH_NONE => [__('not linked'), '', 'fa-unlink'],
 ];
 $methodLabels = [
-    EventImport::METHOD_PACKET => __('EventUploader (game data)'),
-    EventImport::METHOD_OCR => __('EventUploader (screen reading)'),
+    EventImport::METHOD_PACKET => __('Game data'),
+    EventImport::METHOD_OCR => __('Screen reading'),
     EventImport::METHOD_CSV => __('CSV file'),
 ];
 $statusLabels = [
@@ -127,11 +127,7 @@ $fmt = fn ($n) => $this->Number->format((int)$n);
                     </span>
                 </p>
                 <p class="mb-1" style="font-size: 0.85rem;">
-                    <?= __('Received {0} UTC from {1}', $import->created?->format('d/m/Y H:i'), h($import->user->name ?? '-')) ?><br>
-                    <?= h($methodLabels[$import->capture_method] ?? $import->capture_method) ?>
-                    <?php if ($import->client_version): ?>
-                        &middot; v<?= h($import->client_version) ?>
-                    <?php endif; ?>
+                    <?= __('Received {0} UTC from {1}', $import->created?->format('d/m/Y H:i'), h($import->user->name ?? '-')) ?>
                     <?php if ($import->game_event_name): ?>
                         <br><?= __('In the game: {0}', h($import->game_event_name)) ?>
                     <?php endif; ?>

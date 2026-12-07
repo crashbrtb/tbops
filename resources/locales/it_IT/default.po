@@ -7897,3 +7897,15 @@ msgstr "N/D"
 
 msgid "The game did not give this score: counted as 0 for the goal and the prizes"
 msgstr "Il gioco non ha fornito questo punteggio: conta come 0 per l'obiettivo e i premi"
+
+msgid "Game data"
+msgstr "Dati del gioco"
+
+msgid "Screen reading"
+msgstr "Lettura dello schermo"
+
+msgid "{0} ranking(s) that were waiting for a review were published."
+msgstr "{0} classifica/che in attesa di revisione sono state pubblicate."
+
+msgid "{0} ranking(s) still wait for a review: open them to see what is missing."
+msgstr "{0} classifica/che sono ancora in attesa di revisione: aprile per vedere cosa manca."
