@@ -5887,3 +5887,18 @@ msgstr ""
 
 msgid "The game did not give this score: counted as 0 for the goal and the prizes"
 msgstr ""
+
+msgid "Game data"
+msgstr ""
+
+msgid "Screen reading"
+msgstr ""
+
+msgid "{0} ranking(s) that were waiting for a review were published."
+msgstr ""
+
+msgid "{0} ranking(s) still wait for a review: open them to see what is missing."
+msgstr ""
+
+msgid "The game only gives the top {0} of this tournament: whoever is not in that list has the score set to zero."
+msgstr ""

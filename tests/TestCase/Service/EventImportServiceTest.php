@@ -282,6 +282,27 @@ class EventImportServiceTest extends TestCase
         $this->assertFalse($byPlayer[300647954111]->points_unknown);
     }
 
+    public function testARankingOfTheWorldTopOnlyIsMarkedOnTheEvent(): void
+    {
+        $event = $this->event();
+        $events = $this->fetchTable('Events');
+        $top = $this->upload() + ['top_only' => 1000];
+        $this->service->import($event, $this->service->validate($top)['payload'], 1);
+        $this->assertSame(1000, $events->get($event->id)->ranking_top);
+
+        // An uploader that does not say leaves it as it is.
+        $this->service->import($event, $this->service->validate($this->upload())['payload'], 1);
+        $this->assertSame(1000, $events->get($event->id)->ranking_top);
+
+        // A ranking of every member clears it; anything but a positive whole number too.
+        foreach ([null, 'abc', 0] as $value) {
+            $events->updateAll(['ranking_top' => 1000], ['id' => $event->id]);
+            $event = $events->get($event->id);
+            $this->service->import($event, $this->service->validate($this->upload() + ['top_only' => $value])['payload'], 1);
+            $this->assertNull($events->get($event->id)->ranking_top);
+        }
+    }
+
     public function testAnNDScoreMayArriveLaterButAKnownOneNeverChanges(): void
     {
         $event = $this->event();

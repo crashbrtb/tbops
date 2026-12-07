@@ -7,6 +7,7 @@ use App\Model\Entity\EventReward;
 use App\Model\Entity\GameTournament;
 use App\Service\ClanResultService;
 use App\Service\EventGoal;
+use App\Service\EventImportService;
 use App\Service\TournamentCatalogService;
 use Cake\Http\Response;
 use Psr\Http\Message\UploadedFileInterface;
@@ -193,6 +194,8 @@ class GameTournamentsController extends AppController
     /**
      * Turn publishing without review on or off for the tournament. The page
      * asks first when something is not filled in; here it is said once more.
+     * Turned on, the rankings already waiting for a review are published too,
+     * those that need nobody (EventImportService::publishWaiting()).
      *
      * @param string|null $id Catalogue entry id.
      * @return \Cake\Http\Response|null
@@ -216,6 +219,15 @@ class GameTournamentsController extends AppController
             ));
         } else {
             $this->Flash->success(__('The rankings of "{0}" are now published without review.', $tournament->displayName()));
+        }
+        if ($enabled) {
+            $done = (new EventImportService())->publishWaiting((int)$tournament->id);
+            if ($done['published'] > 0) {
+                $this->Flash->success(__('{0} ranking(s) that were waiting for a review were published.', $done['published']));
+            }
+            if ($done['waiting'] > 0) {
+                $this->Flash->warning(__('{0} ranking(s) still wait for a review: open them to see what is missing.', $done['waiting']));
+            }
         }
 
         return $this->redirect(['action' => 'view', $tournament->id]);

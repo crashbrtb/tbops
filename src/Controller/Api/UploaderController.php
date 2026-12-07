@@ -646,38 +646,15 @@ class UploaderController extends Controller
             return $result;
         }
 
-        // A prize chosen to be split that did not come (or no clan result at all):
-        // published as it is, the players would not get it. A person decides.
-        $prizes = new ClanResultService();
-        $problems = $prizes->prizeProblems($event);
-        if ($problems !== null) {
-            $result['publish_blocked'] = 'clan_prizes';
-            $prizes->notifyHeld($event, $problems);
-
+        $blocker = $service->publishWithoutReview($event);
+        if ($blocker === 'empty') {
             return $result;
         }
-
-        $import = $this->fetchTable('EventImports')->current($event->id);
-        if ($import === null) {
-            return $result;
-        }
-
-        $blocker = $service->autoPublishBlocker($import);
         if ($blocker !== null) {
             $result['publish_blocked'] = $blocker;
 
             return $result;
         }
-
-        try {
-            $service->publish($event, $import);
-        } catch (DomainException $e) {
-            // Left as a draft; the administrator finishes it from the review page.
-            $result['publish_blocked'] = $e->getMessage();
-
-            return $result;
-        }
-
         $result['published'] = true;
 
         return $result;
