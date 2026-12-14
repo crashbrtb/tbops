@@ -476,6 +476,7 @@ $chartData = [
                                         <span class="font-weight-bold text-dark player-name-cell">
                                             <?= h($player['player']) ?>
                                         </span>
+                                        <?= $this->PlayerTitles->forName((string)$player['player']) ?>
                                         <?php if ($player['guards'] > 0): ?>
                                             <span class="guard-badge ml-2" title="<?= __('Guards level') ?>">G<?= $player['guards'] ?></span>
                                         <?php endif; ?>

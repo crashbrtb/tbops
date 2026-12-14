@@ -136,7 +136,7 @@ $itemIcon = function (array $item) use ($image, $itemIcons): string {
                             } ?>
                             <tr>
                                 <td class="text-nowrap">#<?= (int)$member['position'] ?></td>
-                                <td><?= h($member['name'] ?: '#' . $member['player_id']) ?></td>
+                                <td><?= h($member['name'] ?: '#' . $member['player_id']) ?><?= $this->PlayerTitles->forGameId($member['player_id'] ?? null) ?></td>
                                 <td class="text-right"><?= $this->Number->format((int)$member['points']) ?></td>
                             </tr>
                         <?php endforeach; ?>

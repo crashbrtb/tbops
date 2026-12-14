@@ -75,7 +75,7 @@ $this->Breadcrumbs->add([
                             <tr>
                                 <td>#<?= $this->Number->format($collectedChest->id) ?></td>
                                 <td class="font-weight-bold"><?= h($collectedChest->name) ?></td>
-                                <td><span class="badge badge-light border"><i class="fas fa-user mr-1 text-primary"></i><?= h($collectedChest->player) ?></span></td>
+                                <td><span class="badge badge-light border"><i class="fas fa-user mr-1 text-primary"></i><?= h($collectedChest->player) ?></span><?= $this->PlayerTitles->forName((string)$collectedChest->player) ?></td>
                                 <td class="text-muted"><?= h($collectedChest->source) ?></td>
                                 <td><span class="badge badge-secondary"><?= $this->Number->format($collectedChest->type) ?></span></td>
                                 <td><?= !empty($collectedChest->collected_at) ? h($collectedChest->collected_at->format('d/m/Y H:i')) : '-' ?></td>

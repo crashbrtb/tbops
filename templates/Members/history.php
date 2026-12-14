@@ -155,7 +155,7 @@ $chartData = [
             <div class="card card-info card-outline" id="player-history">
                 <div class="card-header d-flex align-items-center justify-content-between">
                     <h3 class="card-title font-weight-bold mb-0">
-                        <i class="fas fa-user text-info mr-2"></i><?= h($player->player) ?>
+                        <i class="fas fa-user text-info mr-2"></i><?= h($player->player) ?><?= $this->PlayerTitles->forName((string)$player->player) ?>
                     </h3>
                     <div class="ml-auto">
                         <?php if ($isAdmin): ?>

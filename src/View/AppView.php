@@ -50,6 +50,8 @@ class AppView extends View
         // The theme goes on the <html> element of every layout.
         $this->addHelper('SiteTheme');
         $this->addHelper('GameImage');
+        // The titles' icons go next to the players' names in many lists.
+        $this->addHelper('PlayerTitles');
     }
 
     /**

@@ -57,7 +57,7 @@ $button = 'btn btn-outline-secondary btn-xs';
             <tbody>
                 <?php foreach ($payouts as $payout): ?>
                     <tr>
-                        <td><?= h($payout->player) ?></td>
+                        <td><?= h($payout->player) ?><?= $this->PlayerTitles->forName((string)$payout->player) ?></td>
                         <td class="text-right font-weight-bold"><?= $this->silver($payout->amount) ?></td>
                         <td>
                             <span class="badge <?= $badges[$payout->status] ?? 'badge-light' ?>"><?= h($statusLabels[$payout->status] ?? $payout->status) ?></span>

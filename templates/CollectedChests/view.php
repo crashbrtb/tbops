@@ -53,7 +53,7 @@ $this->Breadcrumbs->add([
                     </tr>
                     <tr>
                         <th class="bg-light"><?= __('Player') ?></th>
-                        <td><span class="badge badge-light border font-weight-bold"><i class="fas fa-user mr-1 text-primary"></i><?= h($collectedChest->player) ?></span></td>
+                        <td><span class="badge badge-light border font-weight-bold"><i class="fas fa-user mr-1 text-primary"></i><?= h($collectedChest->player) ?></span><?= $this->PlayerTitles->forName((string)$collectedChest->player) ?></td>
                     </tr>
                     <tr>
                         <th class="bg-light"><?= __('Source') ?></th>

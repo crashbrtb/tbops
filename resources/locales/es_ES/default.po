@@ -7912,3 +7912,51 @@ msgstr "{0} clasificación(es) aún esperan revisión: ábrelas para ver qué fa
 
 msgid "The game only gives the top {0} of this tournament: whoever is not in that list has the score set to zero."
 msgstr "El juego solo da el top {0} de este torneo: quien no está en esa lista queda con la puntuación en cero."
+
+msgid "Title {0}"
+msgstr "Título {0}"
+
+msgid "Titles"
+msgstr "Títulos"
+
+msgid "Read from the game on {0}"
+msgstr "Leído del juego el {0}"
+
+msgid "The titles of this player have not been read from the game yet."
+msgstr "Los títulos de este jugador aún no se han leído del juego."
+
+msgid "Current titles"
+msgstr "Títulos actuales"
+
+msgid "No title at the moment."
+msgstr "Ningún título por ahora."
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Acquired"
+msgstr "Obtenido el"
+
+msgid "Ends"
+msgstr "Termina el"
+
+msgid "Until the game takes it away"
+msgstr "Hasta que el juego lo retire"
+
+msgid "Title history"
+msgstr "Historial de títulos"
+
+msgid "How many times the player obtained each title, as the game counts it."
+msgstr "Cuántas veces el jugador obtuvo cada título, según el recuento del juego."
+
+msgid "The game has no title history for this player."
+msgstr "El juego no tiene historial de títulos para este jugador."
+
+msgid "Times obtained"
+msgstr "Veces obtenido"
+
+msgid "Titles acquired since the site follows them"
+msgstr "Títulos obtenidos desde que el sitio los sigue"
+
+msgid "The titles were not kept: is the site migrated?"
+msgstr "Los títulos no se guardaron: ¿se migró el sitio?"

@@ -71,6 +71,19 @@ class MembersTable extends Table
             'className' => 'BankTransactions',
         ]);
 
+        // The titles the member held at the last reading and the game's count of each
+        // (on a database not migrated yet the columns are not there).
+        foreach (['titles', 'title_history'] as $column) {
+            if ($this->getSchema()->hasColumn($column)) {
+                $this->getSchema()->setColumnType($column, 'json');
+            }
+        }
+
+        $this->hasMany('MemberTitles', [
+            'foreignKey' => 'member_id',
+            'dependent' => true,
+        ]);
+
         $this->hasMany('MemberPowerSnapshots', [
             'foreignKey' => 'member_id',
             'dependent' => true,

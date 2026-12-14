@@ -288,7 +288,7 @@ $scoreColor = function ($scoreValue, $targetValue) use ($transitionStart, $start
                                                 $summary->player_name,
                                                 ['controller' => 'PlayerCycleSummaries', 'action' => 'playerHistory', urlencode($summary->player_name)],
                                                 ['class' => 'player-link', 'title' => $penaltyTitle ?? $summary->player_name]
-                                            ) ?>
+                                            ) ?><?= $this->PlayerTitles->forName((string)$summary->player_name) ?>
                                             <?php if ($summary->guard_level !== null): ?>
                                                 <span class="badge badge-light border ml-1" title="<?= h(__('Goal in this cycle: {0} chest points, {1} Epic chest points', $this->Number->format($summary->goalFor('total', (int)$minimumChestScore)), $this->Number->format($summary->goalFor('epic', (int)$minimumEpicChestScore)))) ?>"><?= \App\Service\EventGoal::levelLabel((int)$summary->guard_level) ?></span>
                                             <?php endif; ?>

@@ -374,7 +374,7 @@ if ($identity !== null) {
                                             urlencode($row['player']),
                                         ],
                                         ['class' => 'player-link', 'title' => $row['player']]
-                                    ) ?>
+                                    ) ?><?= $this->PlayerTitles->forName((string)$row['player']) ?>
                                     <?php if (array_key_exists('eligible', $row) && !$row['eligible']): ?>
                                         <span class="badge badge-light border ml-1" title="<?= h(__('Administrative account: ranked, never rewarded')) ?>"><?= __('administrative') ?></span>
                                     <?php endif; ?>

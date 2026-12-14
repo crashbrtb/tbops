@@ -5902,3 +5902,51 @@ msgstr ""
 
 msgid "The game only gives the top {0} of this tournament: whoever is not in that list has the score set to zero."
 msgstr ""
+
+msgid "Title {0}"
+msgstr ""
+
+msgid "Titles"
+msgstr ""
+
+msgid "Read from the game on {0}"
+msgstr ""
+
+msgid "The titles of this player have not been read from the game yet."
+msgstr ""
+
+msgid "Current titles"
+msgstr ""
+
+msgid "No title at the moment."
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Acquired"
+msgstr ""
+
+msgid "Ends"
+msgstr ""
+
+msgid "Until the game takes it away"
+msgstr ""
+
+msgid "Title history"
+msgstr ""
+
+msgid "How many times the player obtained each title, as the game counts it."
+msgstr ""
+
+msgid "The game has no title history for this player."
+msgstr ""
+
+msgid "Times obtained"
+msgstr ""
+
+msgid "Titles acquired since the site follows them"
+msgstr ""
+
+msgid "The titles were not kept: is the site migrated?"
+msgstr ""

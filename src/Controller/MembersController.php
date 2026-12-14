@@ -7,6 +7,7 @@ use App\Service\ClanResultService;
 use App\Service\DuplicatePlayerNameService;
 use App\Service\MemberPerformanceService;
 use App\Service\MemberPowerHistoryService;
+use App\Service\PlayerTitleService;
 use Cake\Http\Exception\NotFoundException;
 use Cake\ORM\TableRegistry;
 use Cake\I18n\FrozenTime;
@@ -125,6 +126,31 @@ class MembersController extends AppController
         $this->requireAdmin();
         $member = $this->Members->get($id, contain: ['Users']);
         $this->set(compact('member'));
+
+        // The titles the member holds, how many times the game says each was obtained,
+        // and every one the site saw them acquire.
+        $currentTitles = $titleHistory = $titleLog = [];
+        try {
+            $titles = new PlayerTitleService();
+            $catalogue = $titles->catalogue();
+            $seen = $this->fetchTable('MemberTitles')->find()
+                ->where(['member_id' => $member->id])
+                ->orderBy(['acquired_at' => 'DESC'])
+                ->limit(500)
+                ->all();
+            foreach ($seen as $entry) {
+                /** @var \App\Model\Entity\MemberTitle $entry */
+                $titleLog[] = $titles->describe((int)$entry->title_id, $catalogue) + [
+                    'acquired_at' => $entry->acquired_at,
+                    'expires_at' => $entry->expires_at,
+                ];
+            }
+            $currentTitles = $titles->current($member, $catalogue);
+            $titleHistory = $titles->gameHistory($member, $catalogue);
+        } catch (\Throwable) {
+            // A database not migrated yet: the page without the titles.
+        }
+        $this->set(compact('currentTitles', 'titleHistory', 'titleLog'));
     }
 
     /**
