@@ -207,7 +207,13 @@ return [
         'skipLog' => [],
         'log' => true,
         'trace' => true,
-        'ignoredDeprecationPaths' => ['vendor/cakephp/cakephp/src/I18n/I18n.php'],
+        'ignoredDeprecationPaths' => [
+            'vendor/cakephp/cakephp/src/I18n/I18n.php',
+            // The migrations plugin's own bridge to Phinx calls its deprecated
+            // ForeignKey::setConstraint() for every addForeignKey(): nothing a
+            // migration of ours can change, and only noise on `migrations migrate`.
+            'vendor/cakephp/migrations/src/Db/Adapter/PhinxAdapter.php',
+        ],
     ],
 
     /*
