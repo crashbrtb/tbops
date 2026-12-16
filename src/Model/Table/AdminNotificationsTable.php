@@ -6,7 +6,6 @@ namespace App\Model\Table;
 use App\Model\Entity\AdminNotification;
 use Cake\I18n\DateTime;
 use Cake\ORM\Query\SelectQuery;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -18,7 +17,7 @@ use Cake\Validation\Validator;
  * @method \App\Model\Entity\AdminNotification get(mixed $primaryKey, array|string $finder = 'all', \Psr\SimpleCache\CacheInterface|string|null $cache = null, \Closure|string|null $cacheKey = null, mixed ...$args)
  * @method \App\Model\Entity\AdminNotification|false save(\Cake\Datasource\EntityInterface $entity, array $options = [])
  */
-class AdminNotificationsTable extends Table
+class AdminNotificationsTable extends AppTable
 {
     /**
      * @param array<string, mixed> $config The configuration for the Table.

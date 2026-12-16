@@ -5,7 +5,6 @@ namespace App\Model\Table;
 
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -26,7 +25,7 @@ use Cake\Validation\Validator;
  * @method iterable<\App\Model\Entity\Member>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Member>|false deleteMany(iterable $entities, array $options = [])
  * @method iterable<\App\Model\Entity\Member>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Member> deleteManyOrFail(iterable $entities, array $options = [])
  */
-class MembersTable extends Table
+class MembersTable extends AppTable
 {
     /**
      * Initialize method
@@ -69,6 +68,19 @@ class MembersTable extends Table
         $this->hasMany('IncomingBankTransactions', [
             'foreignKey' => 'destination_member_id',
             'className' => 'BankTransactions',
+        ]);
+
+        // The titles the member held at the last reading and the game's count of each
+        // (on a database not migrated yet the columns are not there).
+        foreach (['titles', 'title_history'] as $column) {
+            if ($this->getSchema()->hasColumn($column)) {
+                $this->getSchema()->setColumnType($column, 'json');
+            }
+        }
+
+        $this->hasMany('MemberTitles', [
+            'foreignKey' => 'member_id',
+            'dependent' => true,
         ]);
 
         $this->hasMany('MemberPowerSnapshots', [

@@ -12,7 +12,6 @@ use Cake\Event\EventInterface;
 use Cake\I18n\DateTime;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 use Throwable;
 
@@ -30,7 +29,7 @@ use Throwable;
  * @method \App\Model\Entity\Event|false save(\Cake\Datasource\EntityInterface $entity, array $options = [])
  * @method \App\Model\Entity\Event saveOrFail(\Cake\Datasource\EntityInterface $entity, array $options = [])
  */
-class EventsTable extends Table
+class EventsTable extends AppTable
 {
     /**
      * Columns that never belong in a listing: the banner is hundreds of

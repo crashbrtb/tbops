@@ -13,11 +13,13 @@ use App\Service\EventImportService;
 use App\Service\JobRunRecorder;
 use App\Service\LiveTournamentService;
 use App\Service\MemberRosterService;
+use App\Service\PlayerTitleService;
 use App\Service\TournamentCatalogService;
 use Cake\Controller\Controller;
 use Cake\Event\EventInterface;
 use Cake\Http\Response;
 use Cake\I18n\DateTime;
+use Cake\Log\Log;
 use Cake\Routing\Router;
 use DomainException;
 use Throwable;
@@ -575,7 +577,10 @@ class UploaderController extends Controller
      * active member - created if new, linked to their game id, renamed and
      * their power updated - and every member not in it becomes inactive.
      *
-     * Answers `{members: {...what changed...}, received, active_members}`. A
+     * Members may carry their titles (`titles`, `title_history`) and the list what
+     * each title is (`titles`, with `with_titles`): see PlayerTitleService.
+     *
+     * Answers `{members: {...what changed...}, received, active_members, titles}`. A
      * list that is not applied changes nothing and answers 409 with `reason`:
      * `older` (something newer was already applied) or `other_clan`.
      *
@@ -608,11 +613,20 @@ class UploaderController extends Controller
             return $this->json(['error' => $message, 'reason' => $summary['reason'], 'members' => $summary], $status);
         }
 
+        // The titles each member holds, on the members the list just put in step. The
+        // list is applied already: a problem with the titles must not undo it.
+        try {
+            $titles = (new PlayerTitleService())->record($data, $checked['read_at']);
+        } catch (Throwable $e) {
+            Log::error('The titles of the member list were not kept: ' . $e->getMessage());
+            $titles = ['error' => __('The titles were not kept: is the site migrated?')];
+        }
+
         return $this->json([
             'members' => $summary,
             'received' => count($checked['rows']),
             'active_members' => $this->fetchTable('Members')->find()->where(['active' => 1])->count(),
-        ]);
+        ] + ($titles !== null ? ['titles' => $titles] : []));
     }
 
     /**

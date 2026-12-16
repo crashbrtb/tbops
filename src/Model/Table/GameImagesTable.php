@@ -3,12 +3,10 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Table;
-
 /**
  * GameImages Model: the game's own images, by their name in its Unity CDN.
  */
-class GameImagesTable extends Table
+class GameImagesTable extends AppTable
 {
     /**
      * @param array<string, mixed> $config The configuration for the Table.

@@ -6,6 +6,7 @@ namespace App\Command;
 use App\Model\Entity\Event;
 use App\Model\Entity\JobRun;
 use App\Model\Table\JobRunsTable;
+use App\Service\AuditLogService;
 use App\Service\EventScoringService;
 use App\Service\JobRunRecorder;
 use Cake\Command\Command;
@@ -28,6 +29,7 @@ use Throwable;
  * 2. Purge old collected chests based on retention configuration.
  * 3. Record the results of events whose window has closed.
  * 4. Delete monitoring history past its retention.
+ * 5. Delete audit log entries past their retention (audit_log_retention_days).
  *
  * Who is in the clan is no longer worked out from the chests: the game's own
  * list of members (MemberRosterService) decides it.
@@ -113,6 +115,8 @@ class DailyMaintenanceCommand extends Command
                 fn (): bool => $this->runFinalizeEndedEvents($io, $isDryRun)],
             'job_runs' => [null, 'Purging old monitoring history...', null,
                 fn (): bool => $this->runPurgeJobRuns($io, $isDryRun)],
+            'audit_logs' => [null, 'Purging old audit log entries...', null,
+                fn (): bool => $this->runPurgeAuditLogs($io, $isDryRun)],
         ];
 
         $results = [];
@@ -406,6 +410,36 @@ class DailyMaintenanceCommand extends Command
             $count,
             JobRunsTable::RETENTION_DAYS
         ));
+
+        return true;
+    }
+
+    /**
+     * Delete the audit log entries older than the configured retention.
+     *
+     * This is the only way an audit log entry ever leaves the table.
+     *
+     * @param \Cake\Console\ConsoleIo $io The console io
+     * @param bool $isDryRun Whether to only say what would be deleted.
+     * @return bool
+     */
+    protected function runPurgeAuditLogs(ConsoleIo $io, bool $isDryRun): bool
+    {
+        $days = AuditLogService::retentionDays();
+        if ($days === 0) {
+            $io->out('Audit log retention is 0: the audit log is kept forever.');
+
+            return true;
+        }
+
+        if ($isDryRun) {
+            $io->out(sprintf(' [DRY-RUN] Would delete audit log entries older than %d days.', $days));
+
+            return true;
+        }
+
+        $count = AuditLogService::purge();
+        $io->out(sprintf('Deleted %d audit log entry(ies) older than %d days.', $count, $days));
 
         return true;
     }

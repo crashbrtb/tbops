@@ -3,15 +3,13 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Table;
-
 /**
  * EventImportRows Model
  *
  * @property \App\Model\Table\EventImportsTable&\Cake\ORM\Association\BelongsTo $EventImports
  * @property \App\Model\Table\MembersTable&\Cake\ORM\Association\BelongsTo $Members
  */
-class EventImportRowsTable extends Table
+class EventImportRowsTable extends AppTable
 {
     /**
      * @param array<string, mixed> $config The configuration for the Table.

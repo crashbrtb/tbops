@@ -27,7 +27,10 @@ use Cake\Http\MiddlewareQueue;
 use Cake\ORM\Locator\TableLocator;
 use Cake\Routing\Middleware\AssetMiddleware;
 use Cake\Routing\Middleware\RoutingMiddleware;
+use App\Event\AuditLogListener;
+use App\Middleware\AuditContextMiddleware;
 use App\Middleware\LocaleMiddleware;
+use Cake\Event\EventManager;
 use Authentication\AuthenticationService;
 use Authentication\AuthenticationServiceInterface;
 use Authentication\AuthenticationServiceProviderInterface;
@@ -58,6 +61,9 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
         // Call parent to load bootstrap from files.
         parent::bootstrap();
         $this->addPlugin('Authentication');
+
+        // Audit log: every record saved or deleted by a signed-in user.
+        AuditLogListener::register(EventManager::instance());
         
         // Carrega o CakeLte com configurações
 
@@ -103,6 +109,8 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
             // https://book.cakephp.org/5/en/controllers/middleware.html#body-parser-middleware
             ->add(new BodyParserMiddleware())
             ->add(new AuthenticationMiddleware($this))
+            // The audit log's context lives for one request only.
+            ->add(new AuditContextMiddleware())
             
             // Cross Site Request Forgery (CSRF) Protection Middleware
             // https://book.cakephp.org/5/en/security/csrf.html#cross-site-request-forgery-csrf-middleware

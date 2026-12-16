@@ -8013,3 +8013,184 @@ msgstr "{0} ranking(s) ainda aguardam revisão: abra-os para ver o que falta."
 
 msgid "The game only gives the top {0} of this tournament: whoever is not in that list has the score set to zero."
 msgstr "O jogo só informa o top {0} deste torneio: quem não está nessa lista fica com a pontuação zerada."
+
+msgid "Title {0}"
+msgstr "Título {0}"
+
+msgid "Titles"
+msgstr "Títulos"
+
+msgid "Read from the game on {0}"
+msgstr "Lido do jogo em {0}"
+
+msgid "The titles of this player have not been read from the game yet."
+msgstr "Os títulos deste jogador ainda não foram lidos do jogo."
+
+msgid "Current titles"
+msgstr "Títulos atuais"
+
+msgid "No title at the moment."
+msgstr "Nenhum título no momento."
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Acquired"
+msgstr "Obtido em"
+
+msgid "Ends"
+msgstr "Termina em"
+
+msgid "Until the game takes it away"
+msgstr "Até o jogo retirar"
+
+msgid "Title history"
+msgstr "Histórico de títulos"
+
+msgid "How many times the player obtained each title, as the game counts it."
+msgstr "Quantas vezes o jogador obteve cada título, segundo a contagem do jogo."
+
+msgid "The game has no title history for this player."
+msgstr "O jogo não tem histórico de títulos para este jogador."
+
+msgid "Times obtained"
+msgstr "Vezes obtido"
+
+msgid "Titles acquired since the site follows them"
+msgstr "Títulos obtidos desde que o site os acompanha"
+
+msgid "The titles were not kept: is the site migrated?"
+msgstr "Os títulos não foram gravados: o site foi migrado?"
+
+
+msgid "The audit log retention must be 0 (keep forever) or at least {0} days."
+msgstr "A retenção do log de auditoria deve ser 0 (manter para sempre) ou de pelo menos {0} dias."
+
+msgid "Days the audit log (Admin > System > Audit Log) is kept. 0 keeps it forever - otherwise at least 30 days."
+msgstr "Dias que o log de auditoria (Admin > Sistema > Log de Auditoria) é mantido. 0 mantém para sempre - caso contrário, no mínimo 30 dias."
+
+msgid "(no user: system or failed login)"
+msgstr "(sem usuário: sistema ou login falhou)"
+
+msgid "Audit Log"
+msgstr "Log de Auditoria"
+
+msgid "Who created, changed or deleted what on the site, and when. Entries cannot be changed or deleted."
+msgstr "Quem criou, alterou ou excluiu o quê no site, e quando. Os registros não podem ser alterados nem excluídos."
+
+msgid "Kept forever"
+msgstr "Mantido para sempre"
+
+msgid "Kept for {0} days"
+msgstr "Mantido por {0} dias"
+
+msgid "From (UTC)"
+msgstr "De (UTC)"
+
+msgid "To (UTC)"
+msgstr "Até (UTC)"
+
+msgid "Any user"
+msgstr "Qualquer usuário"
+
+msgid "Any action"
+msgstr "Qualquer ação"
+
+msgid "Area"
+msgstr "Área"
+
+msgid "Any area"
+msgstr "Qualquer área"
+
+msgid "Record ID"
+msgstr "ID do registro"
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Record name, user, value or page"
+msgstr "Nome do registro, usuário, valor ou página"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "Showing only the changes made by one request."
+msgstr "Mostrando apenas as alterações feitas por uma requisição."
+
+msgid "Record"
+msgstr "Registro"
+
+msgid "Changes"
+msgstr "Alterações"
+
+msgid "No entries found."
+msgstr "Nenhum registro encontrado."
+
+msgid "{0} row(s)"
+msgstr "{0} linha(s)"
+
+msgid "+{0} more"
+msgstr "+{0} mais"
+
+msgid "{0} field(s)"
+msgstr "{0} campo(s)"
+
+msgid "Details"
+msgstr "Detalhes"
+
+msgid "Entries cannot be changed or deleted."
+msgstr "Os registros não podem ser alterados nem excluídos."
+
+msgid "History of this record"
+msgstr "Histórico deste registro"
+
+msgid "Page"
+msgstr "Página"
+
+msgid "Field"
+msgstr "Campo"
+
+msgid "Before"
+msgstr "Antes"
+
+msgid "After"
+msgstr "Depois"
+
+msgid "Other changes in the same request"
+msgstr "Outras alterações na mesma requisição"
+
+msgctxt "audit action"
+msgid "Created"
+msgstr "Criado"
+
+msgctxt "audit action"
+msgid "Changed"
+msgstr "Alterado"
+
+msgctxt "audit action"
+msgid "Deleted"
+msgstr "Excluído"
+
+msgctxt "audit action"
+msgid "Bulk change"
+msgstr "Alteração em lote"
+
+msgctxt "audit action"
+msgid "Bulk delete"
+msgstr "Exclusão em lote"
+
+msgctxt "audit action"
+msgid "Login"
+msgstr "Login"
+
+msgctxt "audit action"
+msgid "Failed login"
+msgstr "Login falhou"
+
+msgctxt "audit action"
+msgid "Logout"
+msgstr "Logout"
+
+msgctxt "audit action"
+msgid "Retention purge"
+msgstr "Limpeza por retenção"

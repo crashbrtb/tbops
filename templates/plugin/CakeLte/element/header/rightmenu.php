@@ -179,6 +179,9 @@ if ($isAdmin):
                     <?= $this->Html->link(__('Monitoring'), ['controller' => 'Monitoring', 'action' => 'index'], ['class' => 'dropdown-item']) ?>
                 </li>
                 <li>
+                    <?= $this->Html->link(__('Audit Log'), ['controller' => 'AuditLogs', 'action' => 'index'], ['class' => 'dropdown-item']) ?>
+                </li>
+                <li>
                     <?= $this->Html->link(__('Maintenance'), ['controller' => 'Config', 'action' => 'maintenance'], ['class' => 'dropdown-item']) ?>
                 </li>
                 <li>

@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace App\Controller;
 
+use App\Service\AuditLogService;
 use Authentication\Controller\Component\AuthenticationComponent;
 use Cake\Controller\Component\AuthComponent;
 use Cake\Controller\Controller;
@@ -74,6 +75,15 @@ class AppController extends Controller
     public function beforeFilter(EventInterface $event)
     {
         parent::beforeFilter($event);
+
+        // Who is making this request, for the audit log: every record this
+        // request saves or deletes is written down under this user.
+        AuditLogService::setContext(
+            $this->currentUserId(),
+            $this->request->clientIp(),
+            $this->request->getMethod(),
+            $this->request->getRequestTarget()
+        );
         // for all controllers in our application, make index and view actions
         // require a logged in user.whitelist all public actions to allow all users to access them
         // $this->Authentication->addUnauthenticatedActions([

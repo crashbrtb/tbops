@@ -72,6 +72,7 @@
                                 <?php else: ?>
                                     <span class="font-weight-bold"><?= h($member->player) ?></span>
                                 <?php endif; ?>
+                                <?= $this->PlayerTitles->forMember((int)$member->id) ?>
                             </td>
                             <td class="text-center font-weight-bold" style="color: <?= $balance > 0 ? 'var(--text-dark)' : 'var(--muted)' ?>;">
                                 <?= $this->silver($balance) ?>

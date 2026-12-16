@@ -3,15 +3,13 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Table;
-
 /**
  * EventFines Model: the fines of the players who missed a tournament's goal.
  *
  * @method \App\Model\Entity\EventFine newEmptyEntity()
  * @method \App\Model\Entity\EventFine get(mixed $primaryKey, array|string $finder = 'all', \Psr\SimpleCache\CacheInterface|string|null $cache = null, \Closure|string|null $cacheKey = null, mixed ...$args)
  */
-class EventFinesTable extends Table
+class EventFinesTable extends AppTable
 {
     /**
      * @param array<string, mixed> $config The configuration for the Table.

@@ -7891,3 +7891,136 @@ msgstr "Epik canavar sandığı hedefi cezası, yüzde olarak (0 = ceza yok). Sa
 
 msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
 msgstr "Sandık puanı hedefi cezası, yüzde olarak (0 = ceza yok). Bir hedefi tutturamayan oyuncunun hedefi sonraki döngüde bu yüzde kadar artırılır. Sandıklar > Hedefler'de düzenlenir."
+
+
+msgid "The audit log retention must be 0 (keep forever) or at least {0} days."
+msgstr "Denetim günlüğü saklama süresi 0 (sonsuza kadar sakla) veya en az {0} gün olmalıdır."
+
+msgid "Days the audit log (Admin > System > Audit Log) is kept. 0 keeps it forever - otherwise at least 30 days."
+msgstr "Denetim günlüğünün (Yönetim > Sistem > Denetim Günlüğü) saklandığı gün sayısı. 0 sonsuza kadar saklar - aksi halde en az 30 gün."
+
+msgid "(no user: system or failed login)"
+msgstr "(kullanıcı yok: sistem veya başarısız giriş)"
+
+msgid "Audit Log"
+msgstr "Denetim Günlüğü"
+
+msgid "Who created, changed or deleted what on the site, and when. Entries cannot be changed or deleted."
+msgstr "Sitede kimin neyi ne zaman oluşturduğu, değiştirdiği veya sildiği. Kayıtlar değiştirilemez ve silinemez."
+
+msgid "Kept forever"
+msgstr "Sonsuza kadar saklanır"
+
+msgid "Kept for {0} days"
+msgstr "{0} gün saklanır"
+
+msgid "From (UTC)"
+msgstr "Başlangıç (UTC)"
+
+msgid "To (UTC)"
+msgstr "Bitiş (UTC)"
+
+msgid "Any user"
+msgstr "Herhangi bir kullanıcı"
+
+msgid "Any action"
+msgstr "Herhangi bir işlem"
+
+msgid "Area"
+msgstr "Alan"
+
+msgid "Any area"
+msgstr "Herhangi bir alan"
+
+msgid "Record ID"
+msgstr "Kayıt ID"
+
+msgid "Text"
+msgstr "Metin"
+
+msgid "Record name, user, value or page"
+msgstr "Kayıt adı, kullanıcı, değer veya sayfa"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "Showing only the changes made by one request."
+msgstr "Yalnızca tek bir isteğin yaptığı değişiklikler gösteriliyor."
+
+msgid "Record"
+msgstr "Kayıt"
+
+msgid "Changes"
+msgstr "Değişiklikler"
+
+msgid "No entries found."
+msgstr "Kayıt bulunamadı."
+
+msgid "{0} row(s)"
+msgstr "{0} satır"
+
+msgid "+{0} more"
+msgstr "+{0} daha"
+
+msgid "{0} field(s)"
+msgstr "{0} alan"
+
+msgid "Details"
+msgstr "Ayrıntılar"
+
+msgid "Entries cannot be changed or deleted."
+msgstr "Kayıtlar değiştirilemez ve silinemez."
+
+msgid "History of this record"
+msgstr "Bu kaydın geçmişi"
+
+msgid "Page"
+msgstr "Sayfa"
+
+msgid "Field"
+msgstr "Alan"
+
+msgid "Before"
+msgstr "Önce"
+
+msgid "After"
+msgstr "Sonra"
+
+msgid "Other changes in the same request"
+msgstr "Aynı istekteki diğer değişiklikler"
+
+msgctxt "audit action"
+msgid "Created"
+msgstr "Oluşturuldu"
+
+msgctxt "audit action"
+msgid "Changed"
+msgstr "Değiştirildi"
+
+msgctxt "audit action"
+msgid "Deleted"
+msgstr "Silindi"
+
+msgctxt "audit action"
+msgid "Bulk change"
+msgstr "Toplu değişiklik"
+
+msgctxt "audit action"
+msgid "Bulk delete"
+msgstr "Toplu silme"
+
+msgctxt "audit action"
+msgid "Login"
+msgstr "Giriş"
+
+msgctxt "audit action"
+msgid "Failed login"
+msgstr "Başarısız giriş"
+
+msgctxt "audit action"
+msgid "Logout"
+msgstr "Çıkış"
+
+msgctxt "audit action"
+msgid "Retention purge"
+msgstr "Saklama temizliği"

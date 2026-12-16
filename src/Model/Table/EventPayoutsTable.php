@@ -3,15 +3,13 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Table;
-
 /**
  * EventPayouts Model: the Silver the players won in the game tournaments.
  *
  * @method \App\Model\Entity\EventPayout newEmptyEntity()
  * @method \App\Model\Entity\EventPayout get(mixed $primaryKey, array|string $finder = 'all', \Psr\SimpleCache\CacheInterface|string|null $cache = null, \Closure|string|null $cacheKey = null, mixed ...$args)
  */
-class EventPayoutsTable extends Table
+class EventPayoutsTable extends AppTable
 {
     /**
      * @param array<string, mixed> $config The configuration for the Table.

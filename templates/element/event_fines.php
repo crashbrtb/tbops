@@ -160,7 +160,7 @@ $formId = 'fine-form-' . (int)$event->id;
                     <?php foreach ($fines as $fine): ?>
                         <tr>
                             <td data-value="<?= h(mb_strtolower((string)$fine->player)) ?>">
-                                <?= h($fine->player) ?>
+                                <?= h($fine->player) ?><?= $this->PlayerTitles->forName((string)$fine->player) ?>
                                 <?php if ($fine->manual): ?>
                                     <span class="badge badge-light border ml-1" title="<?= h(__('Given by an administrator')) ?>"><?= __('manual') ?></span>
                                 <?php endif; ?>

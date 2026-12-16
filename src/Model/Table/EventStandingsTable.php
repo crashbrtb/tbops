@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -16,7 +15,7 @@ use Cake\Validation\Validator;
  * @method \App\Model\Entity\EventStanding patchEntity(\Cake\Datasource\EntityInterface $entity, array $data, array $options = [])
  * @method \App\Model\Entity\EventStanding|false save(\Cake\Datasource\EntityInterface $entity, array $options = [])
  */
-class EventStandingsTable extends Table
+class EventStandingsTable extends AppTable
 {
     /**
      * Initialize method

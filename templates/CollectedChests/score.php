@@ -334,6 +334,8 @@ $playerNameLink = function (string $player) use ($penaltyGoals, $penaltyTooltip,
             . ' title="' . h($penaltyTooltip($player)) . '">'
             . '<i class="fas fa-arrow-up"></i> ' . h($percent) . '%</span>';
     }
+    // The titles the player holds in the game, their name on hover.
+    $badges = $this->PlayerTitles->forName($player) . $badges;
     if ($badges !== '') {
         $html = '<span class="player-name-line">' . $html . $badges . '</span>';
     }

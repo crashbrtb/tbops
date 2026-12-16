@@ -19,6 +19,9 @@ use Cake\ORM\Entity;
  * @property int|null $user_id
  * @property int|null $game_player_id
  * @property bool $administrative_account
+ * @property list<array{id: int, acquired_at: string|null, expires_at: string|null}>|null $titles Titles held at the last reading
+ * @property list<array{id: int, count: int}>|null $title_history Times each title was obtained, as the game counts
+ * @property \Cake\I18n\DateTime|null $titles_read_at
  * @property \Cake\I18n\DateTime $created_at
  * @property \Cake\I18n\DateTime $modified_at
  *

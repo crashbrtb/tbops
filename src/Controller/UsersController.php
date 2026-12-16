@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use App\Model\Entity\AuditLog;
+use App\Service\AuditLogService;
 use Cake\Event\EventInterface;
 use Authentication\Authenticator\Result;
 use Cake\Http\Exception\UnauthorizedException;
@@ -189,6 +191,11 @@ class UsersController extends AppController
         $result = $this->Authentication->getResult();
         // regardless of POST or GET, redirect if user is logged in
         if ($result && $result->isValid()) {
+            if ($this->request->is('post')) {
+                AuditLogService::record(AuditLog::ACTION_LOGIN, 'Users', [], [
+                    'user_id' => $this->currentUserId(),
+                ]);
+            }
             // redirect to /articles after login success
             $redirect = $this->request->getQuery('redirect', [
                 'controller' => 'collectedChests',
@@ -199,6 +206,12 @@ class UsersController extends AppController
         }
         // display error if user submitted and authentication failed
         if ($this->request->is('post') && !$result->isValid()) {
+            // The account tried, never the password.
+            $tried = mb_substr(trim((string)$this->request->getData('email')), 0, 191);
+            AuditLogService::record(AuditLog::ACTION_LOGIN_FAILED, 'Users', [], [
+                'user_id' => null,
+                'username' => $tried !== '' ? $tried : null,
+            ]);
             $this->Flash->error(__('Invalid email or password'));
         }
     }
@@ -208,6 +221,7 @@ class UsersController extends AppController
         $result = $this->Authentication->getResult();
         // regardless of POST or GET, redirect if user is logged in
         if ($result && $result->isValid()) {
+            AuditLogService::record(AuditLog::ACTION_LOGOUT, 'Users');
             $this->Authentication->logout();
 
             return $this->redirect(['controller' => 'collectedChests', 'action' => 'score']);
@@ -320,6 +334,9 @@ class UsersController extends AppController
 
         // Set the user identity in the session
         $this->Authentication->setIdentity($user);
+        AuditLogService::record(AuditLog::ACTION_LOGIN, 'Users', ['method' => ['old' => null, 'new' => 'google']], [
+            'user_id' => (int)$user->id,
+        ]);
 
         return $this->redirect([
             'controller' => 'CollectedChests',

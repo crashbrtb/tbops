@@ -3,14 +3,12 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Table;
-
 /**
  * LiveTournaments Model: the game's Tournaments window, as last read.
  *
  * @method \App\Model\Entity\LiveTournament newEmptyEntity()
  */
-class LiveTournamentsTable extends Table
+class LiveTournamentsTable extends AppTable
 {
     /**
      * @param array<string, mixed> $config The configuration for the Table.

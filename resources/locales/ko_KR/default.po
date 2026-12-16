@@ -7891,3 +7891,136 @@ msgstr "에픽 몬스터 상자 목표의 페널티, 퍼센트(0 = 페널티 없
 
 msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
 msgstr "상자 점수 목표의 페널티, 퍼센트(0 = 페널티 없음). 목표를 달성하지 못한 플레이어는 다음 주기에 그 비율만큼 목표가 올라갑니다. 상자 > 목표에서 편집합니다."
+
+
+msgid "The audit log retention must be 0 (keep forever) or at least {0} days."
+msgstr "감사 로그 보존 기간은 0(영구 보관) 또는 최소 {0}일이어야 합니다."
+
+msgid "Days the audit log (Admin > System > Audit Log) is kept. 0 keeps it forever - otherwise at least 30 days."
+msgstr "감사 로그(관리 > 시스템 > 감사 로그)를 보관하는 일수. 0은 영구 보관 - 그 외에는 최소 30일."
+
+msgid "(no user: system or failed login)"
+msgstr "(사용자 없음: 시스템 또는 로그인 실패)"
+
+msgid "Audit Log"
+msgstr "감사 로그"
+
+msgid "Who created, changed or deleted what on the site, and when. Entries cannot be changed or deleted."
+msgstr "누가 언제 사이트에서 무엇을 생성·변경·삭제했는지. 기록은 변경하거나 삭제할 수 없습니다."
+
+msgid "Kept forever"
+msgstr "영구 보관"
+
+msgid "Kept for {0} days"
+msgstr "{0}일 보관"
+
+msgid "From (UTC)"
+msgstr "시작 (UTC)"
+
+msgid "To (UTC)"
+msgstr "종료 (UTC)"
+
+msgid "Any user"
+msgstr "모든 사용자"
+
+msgid "Any action"
+msgstr "모든 작업"
+
+msgid "Area"
+msgstr "영역"
+
+msgid "Any area"
+msgstr "모든 영역"
+
+msgid "Record ID"
+msgstr "레코드 ID"
+
+msgid "Text"
+msgstr "텍스트"
+
+msgid "Record name, user, value or page"
+msgstr "레코드 이름, 사용자, 값 또는 페이지"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "Showing only the changes made by one request."
+msgstr "하나의 요청으로 이루어진 변경만 표시합니다."
+
+msgid "Record"
+msgstr "레코드"
+
+msgid "Changes"
+msgstr "변경 내용"
+
+msgid "No entries found."
+msgstr "기록이 없습니다."
+
+msgid "{0} row(s)"
+msgstr "{0}개 행"
+
+msgid "+{0} more"
+msgstr "+{0}개 더"
+
+msgid "{0} field(s)"
+msgstr "{0}개 필드"
+
+msgid "Details"
+msgstr "상세"
+
+msgid "Entries cannot be changed or deleted."
+msgstr "기록은 변경하거나 삭제할 수 없습니다."
+
+msgid "History of this record"
+msgstr "이 레코드의 이력"
+
+msgid "Page"
+msgstr "페이지"
+
+msgid "Field"
+msgstr "필드"
+
+msgid "Before"
+msgstr "변경 전"
+
+msgid "After"
+msgstr "변경 후"
+
+msgid "Other changes in the same request"
+msgstr "같은 요청의 다른 변경"
+
+msgctxt "audit action"
+msgid "Created"
+msgstr "생성"
+
+msgctxt "audit action"
+msgid "Changed"
+msgstr "변경"
+
+msgctxt "audit action"
+msgid "Deleted"
+msgstr "삭제"
+
+msgctxt "audit action"
+msgid "Bulk change"
+msgstr "일괄 변경"
+
+msgctxt "audit action"
+msgid "Bulk delete"
+msgstr "일괄 삭제"
+
+msgctxt "audit action"
+msgid "Login"
+msgstr "로그인"
+
+msgctxt "audit action"
+msgid "Failed login"
+msgstr "로그인 실패"
+
+msgctxt "audit action"
+msgid "Logout"
+msgstr "로그아웃"
+
+msgctxt "audit action"
+msgid "Retention purge"
+msgstr "보존 기간 정리"

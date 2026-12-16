@@ -87,7 +87,7 @@ $this->Breadcrumbs->add([
                         <?php foreach ($members as $member): ?>
                             <tr class="<?= !$member->active ? 'table-secondary text-muted' : '' ?>">
                                 <td class="font-weight-bold">
-                                    <?= h($member->player) ?>
+                                    <?= h($member->player) ?><?= $this->PlayerTitles->forMember((int)$member->id) ?>
                                 </td>
                                 <td class="text-nowrap">
                                     <span class="font-weight-bold text-primary">

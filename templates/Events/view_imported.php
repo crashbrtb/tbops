@@ -234,7 +234,7 @@ foreach ($rows as $row) {
                         <tr class="<?= $rowClass ?> <?= $standing->eligible ? '' : 'is-excluded' ?>" data-player="<?= h(mb_strtolower($standing->player)) ?>">
                             <td data-value="<?= $position ?>"><span class="event-position <?= $position <= 3 ? 'rank-' . $position : '' ?>"><?= $position ?></span></td>
                             <td data-value="<?= h(mb_strtolower($standing->player)) ?>">
-                                <?= h($standing->player) ?>
+                                <?= h($standing->player) ?><?= $this->PlayerTitles->forName((string)$standing->player) ?>
                                 <?php if (!$standing->eligible): ?>
                                     <span class="event-highlight" style="margin-left: 6px;">
                                         <i class="fas fa-user-shield"></i> <?= __('No reward') ?>

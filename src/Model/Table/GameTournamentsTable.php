@@ -10,7 +10,6 @@ use Cake\Datasource\EntityInterface;
 use Cake\I18n\DateTime;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -20,7 +19,7 @@ use Cake\Validation\Validator;
  * @method \App\Model\Entity\GameTournament newEmptyEntity()
  * @method \App\Model\Entity\GameTournament get(mixed $primaryKey, array|string $finder = 'all', \Psr\SimpleCache\CacheInterface|string|null $cache = null, \Closure|string|null $cacheKey = null, mixed ...$args)
  */
-class GameTournamentsTable extends Table
+class GameTournamentsTable extends AppTable
 {
     public const MAX_DURATION_DAYS = 60;
 

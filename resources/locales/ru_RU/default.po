@@ -7891,3 +7891,136 @@ msgstr "Штраф к цели по сундукам эпических монс
 
 msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
 msgstr "Штраф к цели по очкам сундуков, в процентах (0 = без штрафа). Не выполнивший цель получает её повышенной на этот процент в следующем цикле. Редактируется в Сундуки > Цели."
+
+
+msgid "The audit log retention must be 0 (keep forever) or at least {0} days."
+msgstr "Срок хранения журнала аудита должен быть 0 (хранить всегда) или не менее {0} дней."
+
+msgid "Days the audit log (Admin > System > Audit Log) is kept. 0 keeps it forever - otherwise at least 30 days."
+msgstr "Сколько дней хранится журнал аудита (Админ > Система > Журнал аудита). 0 - хранить всегда - иначе не менее 30 дней."
+
+msgid "(no user: system or failed login)"
+msgstr "(без пользователя: система или неудачный вход)"
+
+msgid "Audit Log"
+msgstr "Журнал аудита"
+
+msgid "Who created, changed or deleted what on the site, and when. Entries cannot be changed or deleted."
+msgstr "Кто, что и когда создал, изменил или удалил на сайте. Записи нельзя изменить или удалить."
+
+msgid "Kept forever"
+msgstr "Хранится всегда"
+
+msgid "Kept for {0} days"
+msgstr "Хранится {0} дн."
+
+msgid "From (UTC)"
+msgstr "С (UTC)"
+
+msgid "To (UTC)"
+msgstr "По (UTC)"
+
+msgid "Any user"
+msgstr "Любой пользователь"
+
+msgid "Any action"
+msgstr "Любое действие"
+
+msgid "Area"
+msgstr "Раздел"
+
+msgid "Any area"
+msgstr "Любой раздел"
+
+msgid "Record ID"
+msgstr "ID записи"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Record name, user, value or page"
+msgstr "Название записи, пользователь, значение или страница"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "Showing only the changes made by one request."
+msgstr "Показаны только изменения одного запроса."
+
+msgid "Record"
+msgstr "Запись"
+
+msgid "Changes"
+msgstr "Изменения"
+
+msgid "No entries found."
+msgstr "Записи не найдены."
+
+msgid "{0} row(s)"
+msgstr "Строк: {0}"
+
+msgid "+{0} more"
+msgstr "Ещё {0}"
+
+msgid "{0} field(s)"
+msgstr "Полей: {0}"
+
+msgid "Details"
+msgstr "Подробнее"
+
+msgid "Entries cannot be changed or deleted."
+msgstr "Записи нельзя изменить или удалить."
+
+msgid "History of this record"
+msgstr "История этой записи"
+
+msgid "Page"
+msgstr "Страница"
+
+msgid "Field"
+msgstr "Поле"
+
+msgid "Before"
+msgstr "До"
+
+msgid "After"
+msgstr "После"
+
+msgid "Other changes in the same request"
+msgstr "Другие изменения того же запроса"
+
+msgctxt "audit action"
+msgid "Created"
+msgstr "Создано"
+
+msgctxt "audit action"
+msgid "Changed"
+msgstr "Изменено"
+
+msgctxt "audit action"
+msgid "Deleted"
+msgstr "Удалено"
+
+msgctxt "audit action"
+msgid "Bulk change"
+msgstr "Массовое изменение"
+
+msgctxt "audit action"
+msgid "Bulk delete"
+msgstr "Массовое удаление"
+
+msgctxt "audit action"
+msgid "Login"
+msgstr "Вход"
+
+msgctxt "audit action"
+msgid "Failed login"
+msgstr "Неудачный вход"
+
+msgctxt "audit action"
+msgid "Logout"
+msgstr "Выход"
+
+msgctxt "audit action"
+msgid "Retention purge"
+msgstr "Очистка по сроку хранения"

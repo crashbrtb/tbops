@@ -5,7 +5,6 @@ namespace App\Model\Table;
 
 use App\Model\Entity\ApiToken;
 use Cake\I18n\DateTime;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -15,7 +14,7 @@ use Cake\Validation\Validator;
  * @method \App\Model\Entity\ApiToken newEmptyEntity()
  * @method \App\Model\Entity\ApiToken get(mixed $primaryKey, array|string $finder = 'all', \Psr\SimpleCache\CacheInterface|string|null $cache = null, \Closure|string|null $cacheKey = null, mixed ...$args)
  */
-class ApiTokensTable extends Table
+class ApiTokensTable extends AppTable
 {
     /**
      * Visible start of every token, so one pasted in the wrong place is recognisable.

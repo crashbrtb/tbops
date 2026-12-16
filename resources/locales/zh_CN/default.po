@@ -7891,3 +7891,136 @@ msgstr "史诗怪物宝箱目标的惩罚百分比（0 = 不惩罚）。在 宝�
 
 msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
 msgstr "宝箱分数目标的惩罚百分比（0 = 不惩罚）。未达成目标的玩家下一周期该目标按此百分比提高。在 宝箱 > 目标 中编辑。"
+
+
+msgid "The audit log retention must be 0 (keep forever) or at least {0} days."
+msgstr "审计日志的保留期必须为 0（永久保留）或至少 {0} 天。"
+
+msgid "Days the audit log (Admin > System > Audit Log) is kept. 0 keeps it forever - otherwise at least 30 days."
+msgstr "审计日志（管理 > 系统 > 审计日志）保留的天数。0 表示永久保留 - 否则至少 30 天。"
+
+msgid "(no user: system or failed login)"
+msgstr "（无用户：系统或登录失败）"
+
+msgid "Audit Log"
+msgstr "审计日志"
+
+msgid "Who created, changed or deleted what on the site, and when. Entries cannot be changed or deleted."
+msgstr "谁在何时在网站上创建、更改或删除了什么。记录不能被更改或删除。"
+
+msgid "Kept forever"
+msgstr "永久保留"
+
+msgid "Kept for {0} days"
+msgstr "保留 {0} 天"
+
+msgid "From (UTC)"
+msgstr "从（UTC）"
+
+msgid "To (UTC)"
+msgstr "至（UTC）"
+
+msgid "Any user"
+msgstr "任意用户"
+
+msgid "Any action"
+msgstr "任意操作"
+
+msgid "Area"
+msgstr "区域"
+
+msgid "Any area"
+msgstr "任意区域"
+
+msgid "Record ID"
+msgstr "记录 ID"
+
+msgid "Text"
+msgstr "文本"
+
+msgid "Record name, user, value or page"
+msgstr "记录名称、用户、值或页面"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "Showing only the changes made by one request."
+msgstr "仅显示一次请求所做的更改。"
+
+msgid "Record"
+msgstr "记录"
+
+msgid "Changes"
+msgstr "更改"
+
+msgid "No entries found."
+msgstr "未找到记录。"
+
+msgid "{0} row(s)"
+msgstr "{0} 行"
+
+msgid "+{0} more"
+msgstr "另外 {0} 项"
+
+msgid "{0} field(s)"
+msgstr "{0} 个字段"
+
+msgid "Details"
+msgstr "详情"
+
+msgid "Entries cannot be changed or deleted."
+msgstr "记录不能被更改或删除。"
+
+msgid "History of this record"
+msgstr "此记录的历史"
+
+msgid "Page"
+msgstr "页面"
+
+msgid "Field"
+msgstr "字段"
+
+msgid "Before"
+msgstr "之前"
+
+msgid "After"
+msgstr "之后"
+
+msgid "Other changes in the same request"
+msgstr "同一请求中的其他更改"
+
+msgctxt "audit action"
+msgid "Created"
+msgstr "已创建"
+
+msgctxt "audit action"
+msgid "Changed"
+msgstr "已更改"
+
+msgctxt "audit action"
+msgid "Deleted"
+msgstr "已删除"
+
+msgctxt "audit action"
+msgid "Bulk change"
+msgstr "批量更改"
+
+msgctxt "audit action"
+msgid "Bulk delete"
+msgstr "批量删除"
+
+msgctxt "audit action"
+msgid "Login"
+msgstr "登录"
+
+msgctxt "audit action"
+msgid "Failed login"
+msgstr "登录失败"
+
+msgctxt "audit action"
+msgid "Logout"
+msgstr "退出登录"
+
+msgctxt "audit action"
+msgid "Retention purge"
+msgstr "按保留期清理"
