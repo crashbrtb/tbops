@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Table;
-
 /**
  * MemberPowerSnapshots Model: each member's power, one reading a day.
  *
@@ -15,7 +13,7 @@ use Cake\ORM\Table;
  * @method \App\Model\Entity\MemberPowerSnapshot|false save(\Cake\Datasource\EntityInterface $entity, array $options = [])
  * @method \App\Model\Entity\MemberPowerSnapshot saveOrFail(\Cake\Datasource\EntityInterface $entity, array $options = [])
  */
-class MemberPowerSnapshotsTable extends Table
+class MemberPowerSnapshotsTable extends AppTable
 {
     /**
      * @param array<string, mixed> $config The configuration for the Table.

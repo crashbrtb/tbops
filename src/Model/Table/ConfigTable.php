@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use App\Service\AuditLogService;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -25,7 +25,7 @@ use Cake\Validation\Validator;
  * @method iterable<\App\Model\Entity\Config>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Config>|false deleteMany(iterable $entities, array $options = [])
  * @method iterable<\App\Model\Entity\Config>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Config> deleteManyOrFail(iterable $entities, array $options = [])
  */
-class ConfigTable extends Table
+class ConfigTable extends AppTable
 {
     public const SECTION_GENERAL = 'general';
     public const SECTION_BANK = 'bank';
@@ -168,6 +168,29 @@ class ConfigTable extends Table
                     return true;
                 },
                 'message' => __('Retention time must be 0 (to disable automatic purge) or greater than 7 days.'),
+            ]);
+
+        // A short retention would let anyone erase the trace of their own change.
+        $validator
+            ->add('value', 'validAuditRetentionDays', [
+                'rule' => function ($value, $context) {
+                    $entity = $context['providers']['entity'] ?? null;
+                    $paramName = $context['data']['param'] ?? ($entity ? $entity->param : null);
+
+                    if ($paramName !== AuditLogService::RETENTION_PARAM) {
+                        return true;
+                    }
+                    $value = trim((string)$value);
+                    if (!ctype_digit($value)) {
+                        return false;
+                    }
+
+                    return (int)$value === 0 || (int)$value >= AuditLogService::MIN_RETENTION_DAYS;
+                },
+                'message' => __(
+                    'The audit log retention must be 0 (keep forever) or at least {0} days.',
+                    AuditLogService::MIN_RETENTION_DAYS
+                ),
             ]);
 
         return $validator;

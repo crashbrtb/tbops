@@ -3,12 +3,10 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Table;
-
 /**
  * GameItems Model: the game's items, their names and icons, for the prizes.
  */
-class GameItemsTable extends Table
+class GameItemsTable extends AppTable
 {
     /**
      * @param array<string, mixed> $config The configuration for the Table.

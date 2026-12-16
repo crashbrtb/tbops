@@ -6,7 +6,6 @@ namespace App\Model\Table;
 use ArrayObject;
 use Cake\Event\EventInterface;
 use Cake\ORM\Query\SelectQuery;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -26,7 +25,7 @@ use Cake\Validation\Validator;
  * @method iterable<\App\Model\Entity\Troop>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Troop>|false saveMany(iterable $entities, array $options = [])
  * @method iterable<\App\Model\Entity\Troop>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Troop> saveManyOrFail(iterable $entities, array $options = [])
  */
-class TroopsTable extends Table
+class TroopsTable extends AppTable
 {
     /**
      * Unit classes recognised by the calculator.

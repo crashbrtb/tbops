@@ -5,7 +5,6 @@ namespace App\Model\Table;
 
 use App\Service\GoalPenaltyService;
 use Cake\ORM\RulesChecker;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -17,7 +16,7 @@ use Cake\Validation\Validator;
  * @method \App\Model\Entity\ManualGoalPenalty get(mixed $primaryKey, array|string $finder = 'all', \Psr\SimpleCache\CacheInterface|string|null $cache = null, \Closure|string|null $cacheKey = null, mixed ...$args)
  * @method \App\Model\Entity\ManualGoalPenalty|false save(\Cake\Datasource\EntityInterface $entity, array $options = [])
  */
-class ManualGoalPenaltiesTable extends Table
+class ManualGoalPenaltiesTable extends AppTable
 {
     public const MAX_PERCENT = 1000;
 

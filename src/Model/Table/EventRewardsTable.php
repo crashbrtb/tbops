@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace App\Model\Table;
 
 use App\Model\Entity\EventReward;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -15,7 +14,7 @@ use Cake\Validation\Validator;
  * @method \App\Model\Entity\EventReward newEmptyEntity()
  * @method \App\Model\Entity\EventReward newEntity(array $data, array $options = [])
  */
-class EventRewardsTable extends Table
+class EventRewardsTable extends AppTable
 {
     /**
      * Largest quantity one reward line may hand out. Far above anything a

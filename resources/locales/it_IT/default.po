@@ -7960,3 +7960,136 @@ msgstr "Titoli ottenuti da quando il sito li segue"
 
 msgid "The titles were not kept: is the site migrated?"
 msgstr "I titoli non sono stati salvati: il sito è stato migrato?"
+
+
+msgid "The audit log retention must be 0 (keep forever) or at least {0} days."
+msgstr "La conservazione del registro di audit deve essere 0 (conservare per sempre) o di almeno {0} giorni."
+
+msgid "Days the audit log (Admin > System > Audit Log) is kept. 0 keeps it forever - otherwise at least 30 days."
+msgstr "Giorni per cui il registro di audit (Admin > Sistema > Registro di audit) viene conservato. 0 lo conserva per sempre - altrimenti almeno 30 giorni."
+
+msgid "(no user: system or failed login)"
+msgstr "(nessun utente: sistema o accesso non riuscito)"
+
+msgid "Audit Log"
+msgstr "Registro di audit"
+
+msgid "Who created, changed or deleted what on the site, and when. Entries cannot be changed or deleted."
+msgstr "Chi ha creato, modificato o eliminato cosa sul sito, e quando. Le voci non possono essere modificate né eliminate."
+
+msgid "Kept forever"
+msgstr "Conservato per sempre"
+
+msgid "Kept for {0} days"
+msgstr "Conservato per {0} giorni"
+
+msgid "From (UTC)"
+msgstr "Dal (UTC)"
+
+msgid "To (UTC)"
+msgstr "Al (UTC)"
+
+msgid "Any user"
+msgstr "Qualsiasi utente"
+
+msgid "Any action"
+msgstr "Qualsiasi azione"
+
+msgid "Area"
+msgstr "Area"
+
+msgid "Any area"
+msgstr "Qualsiasi area"
+
+msgid "Record ID"
+msgstr "ID del record"
+
+msgid "Text"
+msgstr "Testo"
+
+msgid "Record name, user, value or page"
+msgstr "Nome del record, utente, valore o pagina"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "Showing only the changes made by one request."
+msgstr "Sono mostrate solo le modifiche di una richiesta."
+
+msgid "Record"
+msgstr "Record"
+
+msgid "Changes"
+msgstr "Modifiche"
+
+msgid "No entries found."
+msgstr "Nessuna voce trovata."
+
+msgid "{0} row(s)"
+msgstr "{0} riga/e"
+
+msgid "+{0} more"
+msgstr "+{0} altri"
+
+msgid "{0} field(s)"
+msgstr "{0} campo/i"
+
+msgid "Details"
+msgstr "Dettagli"
+
+msgid "Entries cannot be changed or deleted."
+msgstr "Le voci non possono essere modificate né eliminate."
+
+msgid "History of this record"
+msgstr "Cronologia di questo record"
+
+msgid "Page"
+msgstr "Pagina"
+
+msgid "Field"
+msgstr "Campo"
+
+msgid "Before"
+msgstr "Prima"
+
+msgid "After"
+msgstr "Dopo"
+
+msgid "Other changes in the same request"
+msgstr "Altre modifiche della stessa richiesta"
+
+msgctxt "audit action"
+msgid "Created"
+msgstr "Creato"
+
+msgctxt "audit action"
+msgid "Changed"
+msgstr "Modificato"
+
+msgctxt "audit action"
+msgid "Deleted"
+msgstr "Eliminato"
+
+msgctxt "audit action"
+msgid "Bulk change"
+msgstr "Modifica di massa"
+
+msgctxt "audit action"
+msgid "Bulk delete"
+msgstr "Eliminazione di massa"
+
+msgctxt "audit action"
+msgid "Login"
+msgstr "Accesso"
+
+msgctxt "audit action"
+msgid "Failed login"
+msgstr "Accesso non riuscito"
+
+msgctxt "audit action"
+msgid "Logout"
+msgstr "Disconnessione"
+
+msgctxt "audit action"
+msgid "Retention purge"
+msgstr "Pulizia (conservazione)"

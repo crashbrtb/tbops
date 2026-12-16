@@ -5,7 +5,6 @@ namespace App\Model\Table;
 
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -28,7 +27,7 @@ use Cake\Validation\Validator;
  * @method iterable<\App\Model\Entity\RolesUser>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\RolesUser>|false deleteMany(iterable $entities, array $options = [])
  * @method iterable<\App\Model\Entity\RolesUser>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\RolesUser> deleteManyOrFail(iterable $entities, array $options = [])
  */
-class RolesUsersTable extends Table
+class RolesUsersTable extends AppTable
 {
     /**
      * Initialize method

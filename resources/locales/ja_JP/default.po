@@ -7891,3 +7891,136 @@ msgstr "エピックモンスター宝箱の目標のペナルティ(%、0 = ペ
 
 msgid "Goal penalty on the Chest Score Goal, in percent (0 = not penalized). A player who misses a goal gets it raised by its percentage in the next cycle. Edited in Chests > Goals."
 msgstr "宝箱ポイントの目標のペナルティ(%、0 = ペナルティなし)。目標を達成できなかったプレイヤーは次のサイクルでその割合だけ引き上げられます。宝箱 > 目標 で編集します。"
+
+
+msgid "The audit log retention must be 0 (keep forever) or at least {0} days."
+msgstr "監査ログの保持期間は 0（永久に保持）または {0} 日以上にしてください。"
+
+msgid "Days the audit log (Admin > System > Audit Log) is kept. 0 keeps it forever - otherwise at least 30 days."
+msgstr "監査ログ（管理 > システム > 監査ログ）を保持する日数。0 で永久に保持 - それ以外は最低 30 日。"
+
+msgid "(no user: system or failed login)"
+msgstr "（ユーザーなし：システムまたはログイン失敗）"
+
+msgid "Audit Log"
+msgstr "監査ログ"
+
+msgid "Who created, changed or deleted what on the site, and when. Entries cannot be changed or deleted."
+msgstr "サイト上で誰が何をいつ作成・変更・削除したか。記録は変更も削除もできません。"
+
+msgid "Kept forever"
+msgstr "永久に保持"
+
+msgid "Kept for {0} days"
+msgstr "{0} 日間保持"
+
+msgid "From (UTC)"
+msgstr "開始（UTC）"
+
+msgid "To (UTC)"
+msgstr "終了（UTC）"
+
+msgid "Any user"
+msgstr "すべてのユーザー"
+
+msgid "Any action"
+msgstr "すべての操作"
+
+msgid "Area"
+msgstr "領域"
+
+msgid "Any area"
+msgstr "すべての領域"
+
+msgid "Record ID"
+msgstr "レコードID"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "Record name, user, value or page"
+msgstr "レコード名、ユーザー、値またはページ"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "Showing only the changes made by one request."
+msgstr "1 つのリクエストによる変更のみを表示しています。"
+
+msgid "Record"
+msgstr "レコード"
+
+msgid "Changes"
+msgstr "変更内容"
+
+msgid "No entries found."
+msgstr "記録が見つかりません。"
+
+msgid "{0} row(s)"
+msgstr "{0} 行"
+
+msgid "+{0} more"
+msgstr "ほか {0} 件"
+
+msgid "{0} field(s)"
+msgstr "{0} 項目"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "Entries cannot be changed or deleted."
+msgstr "記録は変更も削除もできません。"
+
+msgid "History of this record"
+msgstr "このレコードの履歴"
+
+msgid "Page"
+msgstr "ページ"
+
+msgid "Field"
+msgstr "項目"
+
+msgid "Before"
+msgstr "変更前"
+
+msgid "After"
+msgstr "変更後"
+
+msgid "Other changes in the same request"
+msgstr "同じリクエストによるその他の変更"
+
+msgctxt "audit action"
+msgid "Created"
+msgstr "作成"
+
+msgctxt "audit action"
+msgid "Changed"
+msgstr "変更"
+
+msgctxt "audit action"
+msgid "Deleted"
+msgstr "削除"
+
+msgctxt "audit action"
+msgid "Bulk change"
+msgstr "一括変更"
+
+msgctxt "audit action"
+msgid "Bulk delete"
+msgstr "一括削除"
+
+msgctxt "audit action"
+msgid "Login"
+msgstr "ログイン"
+
+msgctxt "audit action"
+msgid "Failed login"
+msgstr "ログイン失敗"
+
+msgctxt "audit action"
+msgid "Logout"
+msgstr "ログアウト"
+
+msgctxt "audit action"
+msgid "Retention purge"
+msgstr "保持期間による削除"

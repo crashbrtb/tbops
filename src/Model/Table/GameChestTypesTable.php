@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Table;
-
 /**
  * GameChestTypes Model
  *
@@ -15,7 +13,7 @@ use Cake\ORM\Table;
  * The site does not fall back to a generic table on the web (see Application::bootstrap),
  * so the table needs this class to be used at all.
  */
-class GameChestTypesTable extends Table
+class GameChestTypesTable extends AppTable
 {
     /**
      * Initialize method

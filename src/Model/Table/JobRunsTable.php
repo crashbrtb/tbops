@@ -5,7 +5,6 @@ namespace App\Model\Table;
 
 use App\Model\Entity\JobRun;
 use Cake\I18n\DateTime;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -14,7 +13,7 @@ use Cake\Validation\Validator;
  * @method \App\Model\Entity\JobRun newEmptyEntity()
  * @method \App\Model\Entity\JobRun get(mixed $primaryKey, array|string $finder = 'all', \Psr\SimpleCache\CacheInterface|string|null $cache = null, \Closure|string|null $cacheKey = null, mixed ...$args)
  */
-class JobRunsTable extends Table
+class JobRunsTable extends AppTable
 {
     /**
      * How long run history is kept.

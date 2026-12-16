@@ -5,7 +5,6 @@ namespace App\Model\Table;
 
 use App\Model\Entity\ClanTournamentResult;
 use Cake\I18n\DateTime;
-use Cake\ORM\Table;
 
 /**
  * ClanTournamentResults Model: the clan's place and prizes in each tournament.
@@ -13,7 +12,7 @@ use Cake\ORM\Table;
  * @method \App\Model\Entity\ClanTournamentResult newEmptyEntity()
  * @method \App\Model\Entity\ClanTournamentResult get(mixed $primaryKey, array|string $finder = 'all', \Psr\SimpleCache\CacheInterface|string|null $cache = null, \Closure|string|null $cacheKey = null, mixed ...$args)
  */
-class ClanTournamentResultsTable extends Table
+class ClanTournamentResultsTable extends AppTable
 {
     /**
      * How far apart the clans' card and an event's end may be and still be the

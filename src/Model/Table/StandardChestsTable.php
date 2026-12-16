@@ -7,7 +7,6 @@ use ArrayObject;
 use Cake\Event\EventInterface;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -27,7 +26,7 @@ use Cake\Validation\Validator;
  * @method iterable<\App\Model\Entity\StandardChest>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\StandardChest>|false deleteMany(iterable $entities, array $options = [])
  * @method iterable<\App\Model\Entity\StandardChest>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\StandardChest> deleteManyOrFail(iterable $entities, array $options = [])
  */
-class StandardChestsTable extends Table
+class StandardChestsTable extends AppTable
 {
     /**
      * Initialize method

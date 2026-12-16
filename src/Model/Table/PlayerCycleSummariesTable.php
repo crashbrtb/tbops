@@ -8,7 +8,6 @@ use App\Service\GoalPenaltyService;
 use Cake\I18n\FrozenTime;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
-use Cake\ORM\Table;
 use Cake\ORM\TableRegistry;
 use Cake\Validation\Validator;
 
@@ -31,7 +30,7 @@ use Cake\Validation\Validator;
  *
  * @mixin \Cake\ORM\Behavior\TimestampBehavior
  */
-class PlayerCycleSummariesTable extends Table
+class PlayerCycleSummariesTable extends AppTable
 {
     /**
      * Initialize method

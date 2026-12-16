@@ -3,12 +3,10 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Table;
-
 /**
  * MemberTitles Model: every title the site saw a member acquire, with its date.
  */
-class MemberTitlesTable extends Table
+class MemberTitlesTable extends AppTable
 {
     /**
      * @param array<string, mixed> $config The configuration for the Table.

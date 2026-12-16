@@ -25,7 +25,7 @@ use Cake\Validation\Validator;
  * @method \App\Model\Entity\IncompleteChest|false save(\Cake\Datasource\EntityInterface $entity, array $options = [])
  * @method \App\Model\Entity\IncompleteChest saveOrFail(\Cake\Datasource\EntityInterface $entity, array $options = [])
  */
-class IncompleteChestsTable extends Table
+class IncompleteChestsTable extends AppTable
 {
     /**
      * What the game said about the chest, carried to the row it becomes. The game's

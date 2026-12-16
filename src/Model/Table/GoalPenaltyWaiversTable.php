@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace App\Model\Table;
 
 use Cake\ORM\RulesChecker;
-use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
@@ -16,7 +15,7 @@ use Cake\Validation\Validator;
  * @method \App\Model\Entity\GoalPenaltyWaiver get(mixed $primaryKey, array|string $finder = 'all', \Psr\SimpleCache\CacheInterface|string|null $cache = null, \Closure|string|null $cacheKey = null, mixed ...$args)
  * @method \App\Model\Entity\GoalPenaltyWaiver|false save(\Cake\Datasource\EntityInterface $entity, array $options = [])
  */
-class GoalPenaltyWaiversTable extends Table
+class GoalPenaltyWaiversTable extends AppTable
 {
     /**
      * @param array<string, mixed> $config The configuration for the Table.

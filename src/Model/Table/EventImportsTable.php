@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace App\Model\Table;
 
 use App\Model\Entity\EventImport;
-use Cake\ORM\Table;
 
 /**
  * EventImports Model
@@ -15,7 +14,7 @@ use Cake\ORM\Table;
  * @method \App\Model\Entity\EventImport newEmptyEntity()
  * @method \App\Model\Entity\EventImport|null find(string $type = 'all', mixed ...$args)
  */
-class EventImportsTable extends Table
+class EventImportsTable extends AppTable
 {
     /**
      * @param array<string, mixed> $config The configuration for the Table.

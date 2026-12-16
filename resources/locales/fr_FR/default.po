@@ -7960,3 +7960,136 @@ msgstr "Titres obtenus depuis que le site les suit"
 
 msgid "The titles were not kept: is the site migrated?"
 msgstr "Les titres n'ont pas été enregistrés : le site a-t-il été migré ?"
+
+
+msgid "The audit log retention must be 0 (keep forever) or at least {0} days."
+msgstr "La conservation du journal d'audit doit être de 0 (conserver pour toujours) ou d'au moins {0} jours."
+
+msgid "Days the audit log (Admin > System > Audit Log) is kept. 0 keeps it forever - otherwise at least 30 days."
+msgstr "Nombre de jours de conservation du journal d'audit (Admin > Système > Journal d'audit). 0 le conserve pour toujours - sinon au moins 30 jours."
+
+msgid "(no user: system or failed login)"
+msgstr "(aucun utilisateur : système ou échec de connexion)"
+
+msgid "Audit Log"
+msgstr "Journal d'audit"
+
+msgid "Who created, changed or deleted what on the site, and when. Entries cannot be changed or deleted."
+msgstr "Qui a créé, modifié ou supprimé quoi sur le site, et quand. Les entrées ne peuvent être ni modifiées ni supprimées."
+
+msgid "Kept forever"
+msgstr "Conservé pour toujours"
+
+msgid "Kept for {0} days"
+msgstr "Conservé {0} jours"
+
+msgid "From (UTC)"
+msgstr "Du (UTC)"
+
+msgid "To (UTC)"
+msgstr "Au (UTC)"
+
+msgid "Any user"
+msgstr "Tout utilisateur"
+
+msgid "Any action"
+msgstr "Toute action"
+
+msgid "Area"
+msgstr "Zone"
+
+msgid "Any area"
+msgstr "Toute zone"
+
+msgid "Record ID"
+msgstr "ID de l'enregistrement"
+
+msgid "Text"
+msgstr "Texte"
+
+msgid "Record name, user, value or page"
+msgstr "Nom de l'enregistrement, utilisateur, valeur ou page"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "Showing only the changes made by one request."
+msgstr "Seules les modifications d'une requête sont affichées."
+
+msgid "Record"
+msgstr "Enregistrement"
+
+msgid "Changes"
+msgstr "Modifications"
+
+msgid "No entries found."
+msgstr "Aucune entrée trouvée."
+
+msgid "{0} row(s)"
+msgstr "{0} ligne(s)"
+
+msgid "+{0} more"
+msgstr "+{0} de plus"
+
+msgid "{0} field(s)"
+msgstr "{0} champ(s)"
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Entries cannot be changed or deleted."
+msgstr "Les entrées ne peuvent être ni modifiées ni supprimées."
+
+msgid "History of this record"
+msgstr "Historique de cet enregistrement"
+
+msgid "Page"
+msgstr "Page"
+
+msgid "Field"
+msgstr "Champ"
+
+msgid "Before"
+msgstr "Avant"
+
+msgid "After"
+msgstr "Après"
+
+msgid "Other changes in the same request"
+msgstr "Autres modifications de la même requête"
+
+msgctxt "audit action"
+msgid "Created"
+msgstr "Créé"
+
+msgctxt "audit action"
+msgid "Changed"
+msgstr "Modifié"
+
+msgctxt "audit action"
+msgid "Deleted"
+msgstr "Supprimé"
+
+msgctxt "audit action"
+msgid "Bulk change"
+msgstr "Modification en masse"
+
+msgctxt "audit action"
+msgid "Bulk delete"
+msgstr "Suppression en masse"
+
+msgctxt "audit action"
+msgid "Login"
+msgstr "Connexion"
+
+msgctxt "audit action"
+msgid "Failed login"
+msgstr "Échec de connexion"
+
+msgctxt "audit action"
+msgid "Logout"
+msgstr "Déconnexion"
+
+msgctxt "audit action"
+msgid "Retention purge"
+msgstr "Purge (conservation)"
