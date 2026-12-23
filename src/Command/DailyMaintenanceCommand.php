@@ -301,6 +301,17 @@ class DailyMaintenanceCommand extends Command
             $unprocessedFound++;
             $io->out(sprintf('Found unprocessed cycle: %s to %s', $cycleStart->format('Y-m-d'), $cycleEnd->format('Y-m-d')));
 
+            // Closing before the collector caught up leaves its late chests out of every cycle.
+            // Not a problem: a later run closes the cycle, and the newer cycles wait behind it.
+            $blocker = $playerCycleSummariesTable->closingBlocker($cycleEnd);
+            if ($blocker !== null) {
+                $io->out(' Waiting to close this cycle: ' . $blocker);
+                break;
+            }
+            if (FrozenTime::now()->greaterThan($cycleEnd->addHours($playerCycleSummariesTable::CLOSE_WAIT_LIMIT_HOURS))) {
+                $io->warning(sprintf(' Closing cycle %s without checking the collector: it ended over %d hours ago, so any chest of it still in the game has expired and is lost.', $cycleStart->format('Y-m-d'), $playerCycleSummariesTable::CLOSE_WAIT_LIMIT_HOURS));
+            }
+
             if ($isDryRun) {
                 $io->out(' [DRY-RUN] Would process summaries for this cycle.');
                 continue;

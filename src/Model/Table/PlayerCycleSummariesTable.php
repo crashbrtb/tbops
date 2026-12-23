@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use App\Model\Entity\JobRun;
 use App\Service\ChestGoalService;
 use App\Service\GoalPenaltyService;
 use Cake\I18n\FrozenTime;
@@ -204,6 +205,64 @@ class PlayerCycleSummariesTable extends AppTable
         }
 
         return ['processed' => $processedCount, 'errors' => $errorCount, 'skipped' => false];
+    }
+
+    /**
+     * How long past its end a cycle waits for the collector before it is closed anyway.
+     *
+     * A clan gift expires in the game 20 hours after it was generated. Past
+     * that, a chest of the cycle the collector has not brought is lost: no
+     * later run can bring it, so waiting longer cannot change the result.
+     */
+    public const CLOSE_WAIT_LIMIT_HOURS = 20;
+
+    /**
+     * Why the cycle that ends at $cycleEnd must not be summarized yet, or null when it can be.
+     *
+     * collected_at is when the game generated the gift, on the collector's
+     * clock, not when the chest reached this table. When the collector is late
+     * or down, it brings the chests generated before the end of the cycle only
+     * after the end. A summary written before then leaves them out of every
+     * cycle, because the next cycle starts after $cycleEnd. On 2026-12-04 and
+     * 2026-12-10 the cycle was summarized while the collector was down, and
+     * players who had reached the goal were fined.
+     *
+     * The cycle waits for two things:
+     * - a chest generated after $cycleEnd. It is on the same clock as
+     *   collected_at, so the comparison holds whatever time zone the collector
+     *   runs in, and the collector reads every gift waiting in the game on each
+     *   run, so once a newer chest has arrived the older ones have too;
+     * - the newest collector run succeeded, when collector runs are recorded.
+     *   A run still going, failed or partial may have left chests in the game.
+     *
+     * After CLOSE_WAIT_LIMIT_HOURS, the lifetime of a gift in the game, the
+     * cycle is closed anyway: whatever the collector has not brought by then
+     * has expired and is lost.
+     *
+     * @param \Cake\I18n\FrozenTime $cycleEnd Last second of the cycle, as the cycle queries compare it.
+     * @return string|null Reason to wait, ready to show; null when the cycle can be summarized.
+     */
+    public function closingBlocker(FrozenTime $cycleEnd): ?string
+    {
+        if (FrozenTime::now()->greaterThan($cycleEnd->addHours(self::CLOSE_WAIT_LIMIT_HOURS))) {
+            return null;
+        }
+
+        $newer = TableRegistry::getTableLocator()->get('CollectedChests')->find()
+            ->where(['collected_at >' => $cycleEnd])
+            ->count();
+        if ($newer === 0) {
+            return __('No chest generated after {0} has been collected yet: the collector has not caught up with the end of the cycle.', $cycleEnd->format('Y-m-d H:i:s'));
+        }
+
+        /** @var \App\Model\Table\JobRunsTable $jobRuns */
+        $jobRuns = TableRegistry::getTableLocator()->get('JobRuns');
+        $last = $jobRuns->latest('collector');
+        if ($last !== null && $last->status !== JobRun::STATUS_SUCCESS) {
+            return __('The last collector run ({0}) ended as "{1}", so chests may still be waiting in the game.', $last->started_at?->format('Y-m-d H:i'), $last->status);
+        }
+
+        return null;
     }
 
     /**
