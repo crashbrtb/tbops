@@ -321,6 +321,15 @@ class PlayerCycleSummariesController extends AppController
 
         $forceReprocess = (bool)$this->request->getQuery('force_reprocess');
 
+        // Same wait as the daily maintenance: closing before the collector caught up
+        // leaves its late chests out of every cycle. force_reprocess is the administrator's way past it.
+        $blocker = $playerCycleSummariesTable->closingBlocker($cycleEnd);
+        if ($blocker !== null && !$forceReprocess) {
+            $this->Flash->warning(__('Cycle {0} - {1} cannot be closed yet. {2}', $cycleStart->format('Y-m-d'), $cycleEnd->format('Y-m-d'), $blocker));
+
+            return $this->redirect(['action' => 'index']);
+        }
+
         // Delegar o processamento para a Table model
         $result = $playerCycleSummariesTable->processCycleForDateRange(
             $cycleStart,
